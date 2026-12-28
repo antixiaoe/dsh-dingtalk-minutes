@@ -6,7 +6,7 @@ Checked on 2026-12-28.
 
 - DeepSeek Harness `0.3.0-rc.5` on macOS.
 - Node.js syntax checks for all Host, Client, storage, synchronization, and strict Remote modules.
-- Sixteen automated tests covering pagination, storage and reload, local organization, concurrent updates, ASR pagination, audio range responses, content-type and empty-file rejection, allowlist handling, prototype-safety, and strict Remote descriptor shape.
+- Seventeen automated tests covering pagination, storage and reload, local organization, concurrent updates, ASR pagination, audio range responses, content-type and empty-file rejection, allowlist handling, prototype-safety, strict Remote descriptor shape, and the browser Remote request envelope.
 - Host plugin installed and active.
 - The actual `dsh-dingtalk-minutes-0.1.0.tgz` npm artifact installed and activated successfully through the DSH plugin manager.
 - `dingtalk_minutes` Agent tool registered and status/search operations exercised.

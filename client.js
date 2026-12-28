@@ -1766,7 +1766,7 @@ window.__ModuleLoader__.load({
     }
 
     async function callHost(ctx, endpoint, payload) {
-      const result = await ctx.connection.rpc.call('/api', `dingtalkMinutes/${endpoint}`, payload);
+      const result = await ctx.connection.rpc.call('/api', `dingtalkMinutes/${endpoint}`, { args: payload });
       if (!result || result.ok !== true) {
         const hostError = result && result.error ? result.error : {};
         const error = new Error(hostError.message || `DingTalk Minutes ${endpoint} request failed`);
