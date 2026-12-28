@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DingTalk minutes",
+    "description": "Sync DingTalk A1 recording metadata, transcript summaries, and available full ASR and AI summaries to local files by device SN. Open DingTalk minutes in the left sidebar to configure an internal-app AppKey, AppSecret, and device SN, then search, categorize, tag, and play downloaded audio. Full ASR also needs an operator UnionId with access to the minutes. Credentials stay in the DSH local credential store. Audio download permission or an organization allowlist may be required, and full-minutes API eligibility must be verified on the real device. A transcript summary is never presented as a full transcript. Disabling the plugin stops automatic sync and retains the local archive.",
+    "detail": "docs/DETAIL.md"
+  }
+}

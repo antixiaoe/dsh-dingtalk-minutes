@@ -1,0 +1,92 @@
+{
+  "name": "dsh-dingtalk-minutes",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "icon.svg",
+  "description": "Sync DingTalk A1 recordings, transcripts, and AI summaries to a local searchable dashboard.",
+  "license": "MIT",
+  "author": "antixiaoe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antixiaoe/dsh-dingtalk-minutes.git"
+  },
+  "homepage": "https://github.com/antixiaoe/dsh-dingtalk-minutes#readme",
+  "bugs": {
+    "url": "https://github.com/antixiaoe/dsh-dingtalk-minutes/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "dingtalk",
+    "a1",
+    "meeting-minutes",
+    "asr",
+    "recording"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "typert.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "PRIVACY.md",
+    "COMPATIBILITY.md",
+    "PUBLISHING.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "docs",
+    "screenshots.json",
+    "tests",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-responsive"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.5",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check index.js && node --check client.js && node --check typert.js && node --check lib/store.js && node --check lib/dingtalk.js && node --check lib/sync.js && node --check lib/audio.js",
+    "prepack": "npm run check && npm test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

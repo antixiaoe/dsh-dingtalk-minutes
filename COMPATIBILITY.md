@@ -1,0 +1,26 @@
+# Compatibility evidence
+
+Checked on 2026-12-28.
+
+## Verified
+
+- DeepSeek Harness `0.3.0-rc.5` on macOS.
+- Node.js syntax checks for all Host, Client, storage, synchronization, and strict Remote modules.
+- Sixteen automated tests covering pagination, storage and reload, local organization, concurrent updates, ASR pagination, audio range responses, content-type and empty-file rejection, allowlist handling, prototype-safety, and strict Remote descriptor shape.
+- Host plugin installed and active.
+- The actual `dsh-dingtalk-minutes-0.1.0.tgz` npm artifact installed and activated successfully through the DSH plugin manager.
+- `dingtalk_minutes` Agent tool registered and status/search operations exercised.
+- Strict Host Remote descriptor registered (`remoteReady: true` in the status diagnostic).
+- Client `main` and `sidebar.panellist` registrations active in the connected Web GUI.
+
+## Not yet verified
+
+- Real DingTalk organization authentication, permissions, and device SN behavior.
+- Original audio download with an organization allowlist.
+- Full ASR access using an operator UnionId.
+- A1 Pro compatibility with the public `deviceType=A1` APIs.
+- Assistant `openFileId` mapping for every recording source.
+- Visual and keyboard operation through an actual rendered browser session; screen/accessibility permission was unavailable during development.
+- Public npm registry download and installation before the first npm release; the local tarball installation is verified separately above.
+
+The package declares `engines.dsh: ^0.3.0-rc.5` and Node.js 22 or newer. Compatibility with later DSH major versions must be tested before widening the range.
