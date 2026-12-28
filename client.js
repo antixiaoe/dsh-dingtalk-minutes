@@ -299,7 +299,7 @@ window.__ModuleLoader__.load({
         line-height: 1.5;
       }
       .dtm-container { width: 100%; max-width: 1500px; margin: 0 auto; }
-      .dtm-root button, .dtm-root input, .dtm-root select { font: inherit; }
+      .dtm-root button, .dtm-root input, .dtm-root select { font-family: inherit; }
       .dtm-root button, .dtm-root input, .dtm-root select, .dtm-root audio { max-width: 100%; }
       .dtm-root button { cursor: pointer; }
       .dtm-root button:disabled { cursor: not-allowed; opacity: 0.55; }
@@ -604,6 +604,267 @@ window.__ModuleLoader__.load({
       }
     `;
 
+    // Visual language adapted from the compact, token-driven dsh-context dashboards.
+    const visualCssText = `
+      .dtm-root {
+        padding: 12px 14px 18px;
+        background: var(--dsw-alias-bg-base);
+        font-family: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      body:not([data-ds-dark-theme]) .dtm-root {
+        background: color-mix(in srgb, var(--dsw-alias-bg-layer-2) 62%, var(--dsw-alias-bg-base));
+      }
+      .dtm-container { max-width: none; container: dtm / inline-size; }
+      .dtm-header { gap: 16px; margin-bottom: 16px; padding: 10px 2px 0; }
+      .dtm-heading { gap: 10px; }
+      .dtm-brand {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 10px;
+        border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, var(--dsw-alias-border-l1));
+        background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-layer-1));
+      }
+      .dtm-title { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; }
+      .dtm-subtitle { margin-top: 1px; color: var(--dsw-alias-label-tertiary); font-size: 12px; }
+      .dtm-actions { gap: 6px; }
+      .dtm-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 28px;
+        padding: 3px 11px;
+        border: 0.5px solid var(--dsw-alias-border-l2);
+        border-radius: 999px;
+        color: var(--dsw-alias-label-secondary);
+        background: var(--dsw-alias-bg-layer-2);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 18px;
+        transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      }
+      .dtm-button:hover:not(:disabled) {
+        border-color: var(--dsw-alias-label-secondary);
+        color: var(--dsw-alias-label-primary);
+        background: var(--dsw-alias-interactive-bg-hover);
+      }
+      .dtm-button-primary {
+        border-color: transparent;
+        color: var(--dsw-alias-label-primary-foreground);
+        background: var(--dsw-alias-button-primary-fill);
+      }
+      .dtm-button-primary:hover:not(:disabled) {
+        border-color: transparent;
+        color: var(--dsw-alias-label-primary-foreground);
+        background: var(--dsw-alias-button-primary-hover);
+        opacity: 1;
+      }
+      .dtm-button-small { min-height: 24px; padding: 2px 9px; font-size: 11px; }
+      .dtm-card {
+        border: 0.5px solid var(--dsw-alias-border-l2);
+        border-radius: 10px;
+        background: var(--dsw-alias-bg-layer-1);
+        box-shadow: none;
+      }
+      body:not([data-ds-dark-theme]) .dtm-card {
+        border-radius: 12px;
+        box-shadow: var(--dsw-shadow-lv1, none), var(--dsw-shadow-lv1-blur, none);
+      }
+      .dtm-stats { gap: 8px; margin-bottom: 10px; }
+      .dtm-stat {
+        padding: 9px 12px;
+        border-color: transparent;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 84%, var(--dsw-alias-bg-layer-2));
+      }
+      body:not([data-ds-dark-theme]) .dtm-stat { border-radius: 8px; box-shadow: var(--dsw-shadow-lv1, none); }
+      .dtm-stat-label { color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 600; }
+      .dtm-stat-value { margin-top: 0; font-size: 20px; line-height: 26px; font-weight: 600; }
+      .dtm-toolbar { align-items: center; gap: 8px; margin-bottom: 10px; padding: 10px 12px; }
+      .dtm-toolbar .dtm-field { gap: 0; }
+      .dtm-toolbar .dtm-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+      .dtm-input, .dtm-select {
+        min-height: 30px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        border-color: var(--dsw-alias-border-l2);
+        background: var(--dsw-alias-bg-layer-2);
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .dtm-input:focus, .dtm-select:focus { border-color: var(--dsw-alias-state-business-primary); }
+      .dtm-settings { margin-bottom: 10px; padding: 14px 16px; }
+      .dtm-section-title { margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+      .dtm-section-description { margin-bottom: 12px; font-size: 12px; }
+      .dtm-settings-grid { gap: 10px 12px; }
+      .dtm-label { color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 500; }
+      .dtm-alert {
+        margin-bottom: 8px;
+        padding: 9px 12px;
+        border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 32%, transparent);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 6%, var(--dsw-alias-bg-layer-1));
+        font-size: 12px;
+      }
+      .dtm-alert-error {
+        border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 32%, transparent);
+        background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 6%, var(--dsw-alias-bg-layer-1));
+      }
+      .dtm-alert-success {
+        border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 32%, transparent);
+        background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 6%, var(--dsw-alias-bg-layer-1));
+      }
+      .dtm-alert-title { font-weight: 600; }
+      .dtm-progress-wrap { margin: -4px 0 12px; }
+      .dtm-progress-label { font-size: 11px; }
+      .dtm-progress { height: 3px; }
+      .dtm-sync-meta { gap: 5px 12px; margin-bottom: 10px; font-size: 11px; }
+      .dtm-workspace { grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.4fr); gap: 10px; }
+      .dtm-panel-header { min-height: 42px; padding: 9px 12px; }
+      .dtm-panel-title { font-size: 13px; font-weight: 600; }
+      .dtm-count { padding: 1px 7px; border-radius: 999px; background: var(--dsw-alias-bg-layer-2); font-size: 10px; }
+      .dtm-list { padding: 5px; }
+      .dtm-list-item { border: 0; }
+      .dtm-record {
+        margin-bottom: 2px;
+        padding: 10px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+      .dtm-record:hover { border-color: var(--dsw-alias-border-l2); background: var(--dsw-alias-interactive-bg-hover); }
+      .dtm-record-selected, .dtm-record-selected:hover {
+        border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, transparent);
+        background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-layer-1));
+      }
+      .dtm-record-title { margin-bottom: 4px; font-size: 13px; line-height: 1.45; font-weight: 600; }
+      .dtm-record-meta { gap: 3px 8px; margin-bottom: 5px; color: var(--dsw-alias-label-tertiary); font-size: 11px; }
+      .dtm-category {
+        display: inline-flex;
+        padding: 0 6px;
+        border-radius: 999px;
+        color: var(--dsw-alias-brand-text);
+        background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);
+        font-size: 10px;
+      }
+      .dtm-preview { margin-top: 6px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.55; }
+      .dtm-badges { gap: 8px; margin-top: 6px; }
+      .dtm-badge {
+        min-height: 0;
+        padding: 0;
+        gap: 4px;
+        border: 0;
+        border-radius: 0;
+        color: var(--dsw-alias-label-tertiary);
+        background: transparent;
+        font-size: 10px;
+      }
+      .dtm-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.75; }
+      .dtm-badge-success { border: 0; color: var(--dsw-alias-state-success-primary); background: transparent; }
+      .dtm-badge-warn { border: 0; color: var(--dsw-alias-state-warn-primary); background: transparent; }
+      .dtm-badge-error { border: 0; color: var(--dsw-alias-state-error-primary); background: transparent; }
+      .dtm-row-error { font-size: 11px; }
+      .dtm-pagination { padding: 8px 10px; }
+      .dtm-detail-content { padding: 16px 18px; }
+      .dtm-detail-heading { font-size: 18px; line-height: 26px; font-weight: 600; }
+      .dtm-detail-subheading { margin-bottom: 12px; font-size: 11px; }
+      .dtm-detail-section { margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+      .dtm-detail-section:first-child { padding-top: 0; border-top: 0; }
+      .dtm-tabs {
+        display: inline-flex;
+        max-width: 100%;
+        gap: 2px;
+        padding: 1px;
+        border: 0.5px solid var(--dsw-alias-border-l2);
+        border-radius: 6px;
+        background: var(--dsw-alias-bg-layer-2);
+      }
+      .dtm-tab {
+        padding: 3px 8px;
+        border: 0;
+        border-radius: 5px;
+        color: var(--dsw-alias-label-secondary);
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 500;
+      }
+      .dtm-tab:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
+      .dtm-tab-active, .dtm-tab-active:hover { border: 0; color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-button-primary-fill); }
+      .dtm-transcript {
+        max-height: 320px;
+        margin-top: 10px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: var(--dsw-alias-bg-layer-2);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .dtm-missing { padding: 16px 0; font-size: 12px; }
+      .dtm-info-grid { gap: 8px 16px; margin-top: 8px; }
+      .dtm-info-term { font-size: 11px; }
+      .dtm-info-value { font-size: 12px; }
+      .dtm-edit-grid { gap: 8px; margin-top: 10px; }
+      .dtm-file-row { padding: 6px 0; font-size: 11px; }
+      .dtm-files-summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+      .dtm-files-summary::-webkit-details-marker { display: none; }
+      .dtm-files-summary::before { content: '›'; color: var(--dsw-alias-label-secondary); transition: transform 150ms ease; }
+      .dtm-files[open] .dtm-files-summary::before { transform: rotate(90deg); }
+      .dtm-files-body { padding-top: 8px; }
+      .dtm-empty { min-height: 220px; padding: 28px 20px; }
+      .dtm-empty-title { font-size: 14px; font-weight: 600; }
+      .dtm-empty-description { font-size: 12px; line-height: 1.6; }
+      @media (max-width: 1100px) {
+        .dtm-toolbar { grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(120px, 0.45fr)); }
+      }
+      @media (max-width: 899px) {
+        .dtm-workspace { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 620px) {
+        .dtm-root { padding: 8px 8px 14px; }
+        .dtm-header { padding-top: 6px; }
+        .dtm-title { font-size: 19px; }
+        .dtm-toolbar { grid-template-columns: minmax(0, 1fr); }
+        .dtm-detail-content { padding: 14px; }
+      }
+      @container dtm (max-width: 1100px) {
+        .dtm-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .dtm-settings-grid { grid-template-columns: 1fr; }
+        .dtm-toolbar { grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(120px, 0.45fr)); }
+        .dtm-clear-button { grid-column: 1 / -1; justify-self: start; }
+      }
+      @container dtm (max-width: 899px) {
+        .dtm-workspace { grid-template-columns: minmax(0, 1fr); }
+        .dtm-detail-panel { min-height: 250px; }
+        .dtm-workspace.dtm-has-detail .dtm-list-panel { display: none; }
+        .dtm-workspace:not(.dtm-has-detail) .dtm-detail-panel { display: none; }
+        .dtm-back-button { display: inline-flex; }
+      }
+      @container dtm (max-width: 620px) {
+        .dtm-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .dtm-actions { width: 100%; }
+        .dtm-actions .dtm-button-primary { flex: 1; }
+        .dtm-title { font-size: 19px; }
+        .dtm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dtm-toolbar { grid-template-columns: minmax(0, 1fr); }
+        .dtm-clear-button { grid-column: auto; }
+        .dtm-info-grid, .dtm-edit-grid { grid-template-columns: minmax(0, 1fr); }
+        .dtm-file-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+        .dtm-alert { flex-direction: column; }
+        .dtm-detail-content { padding: 14px; }
+      }
+    `;
+
     function MinutesIcon(props) {
       const size = props && props.size ? props.size : 24;
       return h('svg', {
@@ -771,29 +1032,45 @@ window.__ModuleLoader__.load({
       const t = props.t;
       const selected = props.selected;
       const audioKind = stateKind(record.audioState);
+      const titleId = `dtm-${record.id}-title`;
+      const metaId = `dtm-${record.id}-meta`;
+      const statusId = `dtm-${record.id}-status`;
+      const previewId = `dtm-${record.id}-preview`;
       const audioTone = record.hasAudio ? 'success' : audioKind === 'whitelist' ? 'warn' : audioKind === 'error' ? 'error' : '';
       const audioLabel = record.hasAudio ? t('audioReady') : audioKind === 'whitelist' ? t('audioWhitelist') : t('audioMissing');
       const transcriptLabel = record.hasTranscript ? t('transcriptReady') : record.hasTranscriptSummary ? t('transcriptSummaryOnly') : t('transcriptNone');
+      const showAudio = record.hasAudio || audioKind === 'whitelist' || audioKind === 'error';
+      const showTranscript = record.hasTranscript || record.hasTranscriptSummary;
+      const showSummary = record.hasSummary;
+      const statusText = [
+        record.hasAudio ? t('audioReady') : audioKind === 'whitelist' ? t('audioWhitelist') : t('audioMissing'),
+        record.hasTranscript ? t('transcriptReady') : record.hasTranscriptSummary ? t('transcriptSummaryOnly') : t('transcriptNone'),
+        record.hasSummary ? t('summaryReady') : t('summaryNone'),
+        record.syncError ? `${t('syncError')}: ${record.syncError}` : '',
+      ].filter(Boolean).join(', ');
+      const describedBy = [metaId, statusId, ...(record.preview ? [previewId] : [])].join(' ');
       return h('li', { className: 'dtm-list-item' },
         h('button', {
           type: 'button',
           className: `dtm-record${selected ? ' dtm-record-selected' : ''}`,
           onClick: () => props.onSelect(record.id),
           'aria-current': selected ? 'true' : undefined,
-          'aria-label': record.title || t('untitled'),
+          'aria-labelledby': titleId,
+          'aria-describedby': describedBy,
         },
-          h('span', { className: 'dtm-record-title' }, record.title || t('untitled')),
-          h('span', { className: 'dtm-record-meta' },
+          h('span', { className: 'dtm-record-title', id: titleId }, record.title || t('untitled')),
+          h('span', { className: 'dtm-record-meta', id: metaId },
             h('time', { dateTime: record.startedAt || undefined }, formatDate(record.startedAt, props.language, t('unknownValue'))),
             h('span', null, formatClockDuration(record.durationMs)),
             h('span', { className: 'dtm-category' }, record.category || t('uncategorized')),
           ),
-          h('span', { className: 'dtm-badges' },
-            h(Badge, { tone: audioTone, label: audioLabel }),
-            h(Badge, { tone: record.hasTranscript ? 'success' : record.hasTranscriptSummary ? 'warn' : '', label: transcriptLabel }),
-            h(Badge, { tone: record.hasSummary ? 'success' : '', label: record.hasSummary ? t('summaryReady') : t('summaryNone') }),
-          ),
-          record.preview ? h('span', { className: 'dtm-preview' }, record.preview) : null,
+          h('span', { className: 'dtm-sr-only', id: statusId }, statusText),
+          showAudio || showTranscript || showSummary ? h('span', { className: 'dtm-badges' },
+            showAudio ? h(Badge, { tone: audioTone, label: audioLabel }) : null,
+            showTranscript ? h(Badge, { tone: record.hasTranscript ? 'success' : 'warn', label: transcriptLabel }) : null,
+            showSummary ? h(Badge, { tone: 'success', label: t('summaryReady') }) : null,
+          ) : null,
+          record.preview ? h('span', { className: 'dtm-preview', id: previewId }, record.preview) : null,
           record.syncError ? h('span', { className: 'dtm-row-error' }, `${t('syncError')}: ${record.syncError}`) : null,
         ),
       );
@@ -940,13 +1217,17 @@ window.__ModuleLoader__.load({
             h('button', { type: 'submit', className: 'dtm-button dtm-edit-button', disabled: props.savingMetadata }, props.savingMetadata ? t('savingMetadata') : t('saveMetadata')),
           ),
         ),
-        h('section', { className: 'dtm-detail-section', 'aria-labelledby': `${uid}-files-title` },
-          h('h3', { className: 'dtm-section-title', id: `${uid}-files-title` }, t('localFiles')),
-          h('p', { className: 'dtm-section-description' }, t('localFilesDescription')),
-          fileRows.length ? h('ul', { className: 'dtm-file-list' }, fileRows.map((row) => h('li', { className: 'dtm-file-row', key: row[0] },
-            h('span', { className: 'dtm-file-label' }, t(row[0])),
-            h('code', { className: 'dtm-code' }, row[1]),
-          ))) : h('p', { className: 'dtm-missing' }, t('localFilesEmpty')),
+        h('section', { className: 'dtm-detail-section' },
+          h('details', { className: 'dtm-files' },
+            h('summary', { className: 'dtm-files-summary' }, h('span', { className: 'dtm-section-title' }, t('localFiles'))),
+            h('div', { className: 'dtm-files-body' },
+              h('p', { className: 'dtm-section-description' }, t('localFilesDescription')),
+              fileRows.length ? h('ul', { className: 'dtm-file-list' }, fileRows.map((row) => h('li', { className: 'dtm-file-row', key: row[0] },
+                h('span', { className: 'dtm-file-label' }, t(row[0])),
+                h('code', { className: 'dtm-code' }, row[1]),
+              ))) : h('p', { className: 'dtm-missing' }, t('localFilesEmpty')),
+            ),
+          ),
         ),
       );
     }
@@ -960,7 +1241,10 @@ window.__ModuleLoader__.load({
       const language = localeSnapshot.active || 'zh';
       const t = React.useMemo(() => locale.bind(NAMESPACE), [locale]);
       const uid = `dtm-${React.useId().replace(/:/g, '')}`;
-      const narrow = props.useMediaQuery('(max-width: 899px)');
+      const viewportNarrow = props.useMediaQuery('(max-width: 899px)');
+      const [containerElement, setContainerElement] = React.useState(null);
+      const [containerWidth, setContainerWidth] = React.useState(null);
+      const narrow = containerWidth === null ? viewportNarrow : containerWidth < 900;
 
       const [status, setStatus] = React.useState(null);
       const [statusError, setStatusError] = React.useState('');
@@ -1015,6 +1299,18 @@ window.__ModuleLoader__.load({
           listInFlight.current = 0;
         };
       }, []);
+
+      React.useEffect(() => {
+        if (!containerElement || typeof ResizeObserver === 'undefined') return undefined;
+        const updateWidth = () => setContainerWidth(Math.round(containerElement.getBoundingClientRect().width));
+        updateWidth();
+        const observer = new ResizeObserver((entries) => {
+          const width = entries[0]?.contentRect.width;
+          if (Number.isFinite(width)) setContainerWidth(Math.round(width));
+        });
+        observer.observe(containerElement);
+        return () => observer.disconnect();
+      }, [containerElement]);
 
       React.useEffect(() => {
         selectedIdRef.current = selectedId;
@@ -1267,11 +1563,11 @@ window.__ModuleLoader__.load({
       const initialLoading = !status && !records.length && statusLoading && listLoading;
 
       return h('div', { className: 'dtm-root' },
-        h('style', null, cssText),
-        h('div', { className: 'dtm-container' },
+        h('style', null, cssText + visualCssText),
+        h('div', { className: 'dtm-container', ref: setContainerElement },
           h('header', { className: 'dtm-header' },
             h('div', { className: 'dtm-heading' },
-              h('div', { className: 'dtm-brand' }, h(MinutesIcon, { size: 27 })),
+              h('div', { className: 'dtm-brand' }, h(MinutesIcon, { size: 21 })),
               h('div', null,
                 h('h1', { className: 'dtm-title' }, t('title')),
                 h('p', { className: 'dtm-subtitle' }, t('subtitle')),
@@ -1361,8 +1657,8 @@ window.__ModuleLoader__.load({
               ['statsSummary', formatNumber(counts.withSummary, language, t('unknownValue'), Boolean(status))],
               ['statsDuration', status ? formatLongDuration(counts.totalDurationMs, t) : t('unknownValue')],
             ].map((item) => h('div', { className: 'dtm-card dtm-stat', key: item[0] },
-              h('div', { className: 'dtm-stat-label' }, t(item[0])),
               h('div', { className: 'dtm-stat-value' }, item[1]),
+              h('div', { className: 'dtm-stat-label' }, t(item[0])),
             )),
           ),
           h('div', { className: 'dtm-capabilities' },
