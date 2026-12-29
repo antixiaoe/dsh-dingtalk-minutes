@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+- Add verified support for DeepSeek Harness `0.4.0-rc.1` while retaining the tested `0.3.0-rc.5` range.
+- Widen Cordis and Schemastery peer ranges for the current runtime; no plugin API migration was required by the installed 0.4 upgrade guides.
+
 ## 0.1.0 — 2026-12-28
 
 Initial public-package candidate.

@@ -1,10 +1,11 @@
 # Compatibility evidence
 
-Checked on 2026-12-28.
+Checked on 2026-12-28 and 2026-12-29.
 
 ## Verified
 
 - DeepSeek Harness `0.3.0-rc.5` on macOS.
+- DeepSeek Harness `0.4.0-rc.1` on macOS with the 0.1.1 compatibility range.
 - Node.js syntax checks for all Host, Client, storage, synchronization, and strict Remote modules.
 - Seventeen automated tests covering pagination, storage and reload, local organization, concurrent updates, ASR pagination, audio range responses, content-type and empty-file rejection, allowlist handling, prototype-safety, strict Remote descriptor shape, and the browser Remote request envelope.
 - Host plugin installed and active.
@@ -23,4 +24,4 @@ Checked on 2026-12-28.
 - Visual and keyboard operation through an actual rendered browser session; screen/accessibility permission was unavailable during development.
 - Public npm registry download and installation before the first npm release; the local tarball installation is verified separately above.
 
-The package declares `engines.dsh: ^0.3.0-rc.5` and Node.js 22 or newer. Compatibility with later DSH major versions must be tested before widening the range.
+The package declares `engines.dsh: ^0.3.0-rc.5 || ^0.4.0-rc.1` and Node.js 22 or newer. Compatibility with later DSH major versions must be tested before widening the range.

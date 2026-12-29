@@ -1,6 +1,6 @@
 {
   "name": "dsh-dingtalk-minutes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "./index.js",
   "icon": "icon.svg",
@@ -57,7 +57,7 @@
   ],
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -75,10 +75,10 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.5",
-    "@deepseek-ai/schemastery": "~3.20.1"
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.5 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.5 || ^0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.20.1"
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
