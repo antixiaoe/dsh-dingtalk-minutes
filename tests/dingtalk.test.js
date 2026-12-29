@@ -63,6 +63,24 @@ test('checks organization-visible device details without returning user ids', as
   assert.equal(devices[0].userId, undefined)
 })
 
+test('reads A1-series device models without exposing union ids', async () => {
+  const client = new DingTalkClient(connection(), { fetch: async (url, init) => {
+    if (String(url).endsWith('/v1.0/oauth2/accessToken')) return json({ accessToken: 'token', expireIn: 7200 })
+    if (String(url).endsWith('/v1.0/dvi/a1/devices/info/query')) {
+      assert.deepEqual(JSON.parse(init.body), { sn: 'SN-1' })
+      return json({ result: { device: {
+        sn: 'SN-1', deviceName: 'DingTalk A1 Pro', deviceModel: 'A1 Pro', bindingStatus: 'bound',
+        bindTimestamp: 1757907965000, unionId: 'private-union',
+      } } })
+    }
+    throw new Error(`Unexpected ${url}`)
+  } })
+  const devices = await client.a1DeviceDetails('SN-1')
+  assert.equal(devices[0].deviceModel, 'A1 Pro')
+  assert.equal(devices[0].bindingStatus, 'bound')
+  assert.equal(devices[0].unionId, undefined)
+})
+
 test('uses the official whitelisted download-info endpoint', async () => {
   const calls = []
   const client = new DingTalkClient(connection(), { fetch: async (url, init) => {

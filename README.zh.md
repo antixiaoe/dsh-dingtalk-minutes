@@ -12,6 +12,9 @@
 
 - 企业内部应用 AppKey/AppSecret 鉴权，凭证写入 DSH 本机凭据存储，不写入插件配置或源码。
 - `POST /v1.0/dvi/device/list` 检测设备对企业应用的可见性，只返回脱敏 SN、设备名和绑定时间，不返回 userId。
+- 设备型号支持自动识别、A1 和 A1 Pro；A1 Pro 可通过 `POST /v1.0/dvi/a1/devices/info/query` 读取真实 `deviceModel`，不返回 unionId。
+- 设置页回显已保存的 AppKey、SN、UnionId 和型号，AppSecret 永不回显；后台刷新不会覆盖尚未保存的编辑。
+- 标题旁支持今天、近 7 天、近 30 天（默认）筛选；仅在 npm 存在更高版本时显示新版本气泡。
 - `POST /v1.0/dvi/device/audio/list` 分页发现录音，按 `fileId` 去重，周期性滚动对账。
 - `GET /v1.0/dvi/transcripts/summary` 保存听记概要 Markdown。
 - `GET /v1.0/minutes/flashMinutes/{taskUuid}/textInfos` 在提供操作者 UnionId 且接口获授权时，分页保存完整 ASR、发言人和原始时间字段。
@@ -35,6 +38,7 @@
 
 | 权限 | 用途 |
 | --- | --- |
+| `Dvi.A1Device.Read` | A1 系列企业设备详情与真实型号识别 |
 | `Dvi.AudioDevice.Read` | 检测设备 SN 对企业应用是否可见 |
 | `Dvi.Device.Audio.Read` | 分页读取设备录音列表 |
 | `Dvi.Audio.Analysis.Read` | 读取听记概要 |
@@ -63,7 +67,7 @@
 
 启用后点击左侧导航的**钉钉听记**。
 
-1. 在设置卡中填写 AppKey、AppSecret、设备 SN 并保存；需要完整 ASR 时再填写操作者 UnionId。
+1. 在设置卡中填写 AppKey、AppSecret、设备 SN，选择自动识别、A1 或 A1 Pro 并保存；需要完整 ASR 时再填写操作者 UnionId。
 2. 点击**检测设备**确认 SN 对企业应用可见；插件会自动处理 accessToken，无需手工生成。
 3. 点击**立即同步**执行全量对账。后台自动同步滚动查询最近 90 天（可配置），因为钉钉按设备录音开始时间而非上传时间过滤；滚动对账可避免设备离线后晚上传的录音被短增量窗口漏掉。
 4. 在列表中搜索或按月份、分类筛选；选择一条记录查看概要、AI 总结和可用音频。

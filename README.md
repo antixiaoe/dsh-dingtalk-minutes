@@ -12,6 +12,9 @@ An unofficial community plugin that synchronizes accessible DingTalk A1 recordin
 
 - Reconcile recordings by device SN and deduplicate them by `fileId`.
 - Check device visibility through the enterprise app without exposing user IDs or requiring manual access-token handling.
+- Select auto-detection, A1, or A1 Pro; A1-series checks return the actual `deviceModel` without exposing union IDs.
+- Reveal saved AppKey, SN, UnionId, and model in settings without exposing AppSecret or overwriting unsaved edits.
+- Filter records with context-inspired Today / 7-day / 30-day controls and show an update bubble only when npm has a newer release.
 - Save audio, Markdown, original ASR paragraph fields, AI summaries, and a local index.
 - Search full text and filter by month or custom category.
 - Edit local categories and tags without allowing later syncs to overwrite them.
@@ -30,8 +33,8 @@ Open **DingTalk minutes** in the left sidebar after activation.
 ## Configure and synchronize
 
 1. Create or select a DingTalk **internal enterprise application**.
-2. Request `Dvi.AudioDevice.Read`, `Dvi.Device.Audio.Read`, `Dvi.Audio.Analysis.Read`, and `Minutes.Content.Read` where applicable.
-3. Enter the application AppKey, AppSecret, and device SN in the dashboard. Do not put the AppSecret in chat or `cordis.patch.yml`.
+2. Request `Dvi.A1Device.Read`, `Dvi.AudioDevice.Read`, `Dvi.Device.Audio.Read`, `Dvi.Audio.Analysis.Read`, and `Minutes.Content.Read` where applicable.
+3. Enter the application AppKey, AppSecret, and device SN, then select auto-detection, A1, or A1 Pro. Do not put the AppSecret in chat or `cordis.patch.yml`.
 4. To request full ASR, also enter an operator UnionId with access to the corresponding minutes.
 5. Select **Check device** to verify SN visibility; the plugin obtains and refreshes access tokens automatically.
 6. Select **Sync now** for a full reconciliation. Automatic rolling reconciliation runs while the Harness Host is running.
@@ -45,6 +48,7 @@ Original audio download may require a DingTalk organization allowlist. Full-minu
 | Credentials | AppKey, AppSecret, SN, and optional UnionId are resolved through the DSH credential store. Status responses expose only configured booleans. |
 | Local archive | Defaults to `~/.dsh/dingtalk-minutes`; `dataDir` can override it. Contains an index and per-record audio, JSON, and Markdown files. |
 | DingTalk API | Connects to `https://api.dingtalk.com` for tokens, recording lists, transcripts, summaries, and download information. |
+| Version checks | Reads only the public `https://registry.npmjs.org/dsh-dingtalk-minutes/latest` metadata. No device or user data is sent with this request. |
 | Audio bytes | Downloads HTTPS signed URLs returned by DingTalk. An advanced authorized `audioUrlTemplate` is available but normally left blank. |
 | Local audio route | Requires an authenticated Harness Peer, resolves only known record IDs, and supports HTTP Range playback. |
 | Telemetry | None. The plugin does not send archive content to DeepSeek or a third-party analytics service. |

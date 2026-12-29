@@ -60,7 +60,7 @@ function remoteMethod(method, parameters = []) {
 }
 
 const invocations = [
-  remoteMethod('status'),
+  remoteMethod('status', [parameter('status', 'request')]),
   remoteMethod('list', [parameter('list', 'request')]),
   remoteMethod('get', [parameter('get', 'id', 'id')]),
   remoteMethod('sync', [parameter('sync', 'request')]),

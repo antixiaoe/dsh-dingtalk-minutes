@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4 — 2026-12-29
+
+- Show saved AppKey, SN, UnionId, and model in settings while never exposing AppSecret; preserve unsaved edits during background refreshes.
+- Add context-inspired Today / 7-day / 30-day date-range filtering and an npm-backed update bubble shown only for newer releases.
+
+## 0.1.3 — 2026-12-29
+
+- Add auto-detect, A1, and A1 Pro model choices that can be saved independently of credential changes.
+- Use the official A1-series enterprise device-detail endpoint for Pro diagnostics and display the returned `deviceModel` and binding status.
+- Keep the documented `deviceType=A1` recording API behavior and omit union IDs from diagnostic results.
+
 ## 0.1.2 — 2026-12-29
 
 - Add a dashboard **Check device** action and matching Agent `check-device` operation using the organization device-details API.

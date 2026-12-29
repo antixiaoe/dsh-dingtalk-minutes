@@ -4,6 +4,7 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const NAMESPACE = 'dingtalk.minutes';
+    const CURRENT_VERSION = '0.1.4';
     const PAGE_SIZE = 25;
     const POLL_MS = 15000;
 
@@ -18,6 +19,11 @@ window.__ModuleLoader__.load({
         'refresh': '刷新',
         'refreshing': '正在刷新',
         'settings': '设置',
+        'dateRange': '时间范围',
+        'rangeToday': '今天',
+        'range7d': '近 7 天',
+        'range30d': '近 30 天（默认）',
+        'updateAvailable': '发现新版本',
         'checkDevice': '检测设备',
         'checkingDevice': '正在检测',
         'deviceCheckPassed': '设备对企业应用可见',
@@ -31,6 +37,10 @@ window.__ModuleLoader__.load({
         'appKey': 'AppKey',
         'appSecret': 'AppSecret',
         'deviceSn': '设备 SN',
+        'deviceModel': '设备型号（用于设备检测）',
+        'deviceModelAuto': '自动识别（推荐）',
+        'deviceModelA1': 'DingTalk A1',
+        'deviceModelA1Pro': 'DingTalk A1 Pro',
         'unionId': '操作者 UnionId（可选，用于完整 ASR）',
         'appKeyPlaceholder': '已保存时留空可保留原值',
         'appSecretPlaceholder': '已保存时留空可保留原值',
@@ -163,6 +173,11 @@ window.__ModuleLoader__.load({
         'refresh': 'Refresh',
         'refreshing': 'Refreshing',
         'settings': 'Settings',
+        'dateRange': 'Date range',
+        'rangeToday': 'Today',
+        'range7d': 'Last 7 days',
+        'range30d': 'Last 30 days (default)',
+        'updateAvailable': 'New version available',
         'checkDevice': 'Check device',
         'checkingDevice': 'Checking',
         'deviceCheckPassed': 'The device is visible to the enterprise app',
@@ -176,6 +191,10 @@ window.__ModuleLoader__.load({
         'appKey': 'AppKey',
         'appSecret': 'AppSecret',
         'deviceSn': 'Device SN',
+        'deviceModel': 'Device model (for device checks)',
+        'deviceModelAuto': 'Auto-detect (recommended)',
+        'deviceModelA1': 'DingTalk A1',
+        'deviceModelA1Pro': 'DingTalk A1 Pro',
         'unionId': 'Operator UnionId (optional, for full ASR)',
         'appKeyPlaceholder': 'Leave blank to keep the saved value',
         'appSecretPlaceholder': 'Leave blank to keep the saved value',
@@ -330,6 +349,27 @@ window.__ModuleLoader__.load({
         margin-bottom: 20px;
       }
       .dtm-heading { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .dtm-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .dtm-range-select {
+        appearance: none;
+        padding: 3px 10px;
+        border: 0.5px solid var(--dsw-alias-border-l2);
+        border-radius: 999px;
+        color: var(--dsw-alias-label-secondary);
+        background: var(--dsw-alias-bg-layer-2);
+        font: inherit;
+        font-size: 11px;
+        line-height: 18px;
+        cursor: pointer;
+      }
+      .dtm-range-select:hover { border-color: var(--dsw-alias-label-secondary); color: var(--dsw-alias-label-primary); }
+      .dtm-range-select:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+      .dtm-update-pill {
+        border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 35%, transparent);
+        color: var(--dsw-alias-state-warn-primary);
+        background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 8%, var(--dsw-alias-bg-layer-1));
+        text-decoration: none;
+      }
       .dtm-brand {
         display: grid;
         place-items: center;
@@ -976,6 +1016,33 @@ window.__ModuleLoader__.load({
       return String(value || '').trim().toLowerCase();
     }
 
+    function dateRangeStart(range) {
+      const now = new Date();
+      if (range === 'today') return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const days = range === '7d' ? 7 : 30;
+      return now.getTime() - days * 86400000;
+    }
+
+    function isNewerVersion(candidate, current) {
+      const parse = (value) => {
+        if (typeof value !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(value)) return null;
+        const separator = value.indexOf('-');
+        const main = separator < 0 ? value : value.slice(0, separator);
+        const pre = separator < 0 ? '' : value.slice(separator + 1);
+        return { numbers: main.split('.').map(Number), pre };
+      };
+      const left = parse(candidate);
+      const right = parse(current);
+      if (!left || !right) return false;
+      for (let index = 0; index < 3; index += 1) {
+        if (left.numbers[index] !== right.numbers[index]) return left.numbers[index] > right.numbers[index];
+      }
+      if (left.pre === right.pre) return false;
+      if (!left.pre) return Boolean(right.pre);
+      if (!right.pre) return false;
+      return left.pre > right.pre;
+    }
+
     function stateKind(value) {
       const state = normalizeState(value);
       if (state.includes('whitelist') || state.includes('allowlist')) return 'whitelist';
@@ -1272,6 +1339,8 @@ window.__ModuleLoader__.load({
       const [query, setQuery] = React.useState('');
       const [category, setCategory] = React.useState('');
       const [month, setMonth] = React.useState('');
+      const [dateRange, setDateRange] = React.useState('30d');
+      const [updateInfo, setUpdateInfo] = React.useState(null);
       const [offset, setOffset] = React.useState(0);
       const [selectedId, setSelectedId] = React.useState(null);
       const [detail, setDetail] = React.useState(null);
@@ -1286,6 +1355,7 @@ window.__ModuleLoader__.load({
       const [appKey, setAppKey] = React.useState('');
       const [appSecret, setAppSecret] = React.useState('');
       const [sn, setSn] = React.useState('');
+      const [deviceModelChoice, setDeviceModelChoice] = React.useState('auto');
       const [unionId, setUnionId] = React.useState('');
       const [savingSettings, setSavingSettings] = React.useState(false);
       const [editCategory, setEditCategory] = React.useState('');
@@ -1304,6 +1374,7 @@ window.__ModuleLoader__.load({
       const listPanelRef = React.useRef(null);
       const detailPanelRef = React.useRef(null);
       const narrowDetailWasOpen = React.useRef(false);
+      const settingsDirty = React.useRef(false);
 
       React.useEffect(() => {
         mounted.current = true;
@@ -1334,6 +1405,33 @@ window.__ModuleLoader__.load({
       }, [selectedId]);
 
       React.useEffect(() => {
+        let cancelled = false;
+        async function checkLatestVersion() {
+          try {
+            const response = await fetch('https://registry.npmjs.org/dsh-dingtalk-minutes/latest', {
+              headers: { accept: 'application/vnd.npm.install-v1+json' },
+              signal: AbortSignal.timeout(10000),
+            });
+            if (response.status === 404 || !response.ok) return;
+            const data = await response.json();
+            if (!cancelled && data && isNewerVersion(data.version, CURRENT_VERSION)) {
+              setUpdateInfo({ version: data.version, url: `https://www.npmjs.com/package/dsh-dingtalk-minutes/v/${encodeURIComponent(data.version)}` });
+            }
+          } catch { /* Offline checks leave the update affordance hidden. */ }
+        }
+        void checkLatestVersion();
+        return () => { cancelled = true; };
+      }, []);
+
+      React.useEffect(() => {
+        if (settingsDirty.current || !status || !status.settings) return;
+        setAppKey(status.settings.appKey || '');
+        setSn(status.settings.sn || '');
+        setUnionId(status.settings.unionId || '');
+        setDeviceModelChoice(status.settings.deviceModel || 'auto');
+      }, [status && status.settings]);
+
+      React.useEffect(() => {
         const open = narrow && Boolean(selectedId);
         if (open) detailPanelRef.current?.focus();
         else if (narrow && narrowDetailWasOpen.current) listPanelRef.current?.focus();
@@ -1346,7 +1444,7 @@ window.__ModuleLoader__.load({
         statusInFlight.current = sequence;
         if (!silent) setStatusLoading(true);
         try {
-          const value = await rpc('status', {});
+          const value = await rpc('status', { request: { includeSettings: true } });
           if (!mounted.current || sequence !== statusSequence.current) return null;
           setStatus(value || {});
           setStatusError('');
@@ -1368,7 +1466,7 @@ window.__ModuleLoader__.load({
         if (!settings.silent) setListLoading(true);
         try {
           const value = await rpc('list', {
-            request: { query, category, month, offset, limit: PAGE_SIZE },
+            request: { query, category, month, fromTimestamp: dateRangeStart(dateRange), offset, limit: PAGE_SIZE },
           });
           if (!mounted.current || sequence !== listSequence.current) return null;
           const nextRecords = asArray(value && value.records);
@@ -1399,7 +1497,7 @@ window.__ModuleLoader__.load({
           if (listInFlight.current === sequence) listInFlight.current = 0;
           if (mounted.current && sequence === listSequence.current) setListLoading(false);
         }
-      }, [rpc, query, category, month, offset, narrow]);
+      }, [rpc, query, category, month, offset, narrow, dateRange]);
 
       React.useEffect(() => {
         const timer = setTimeout(() => {
@@ -1482,6 +1580,13 @@ window.__ModuleLoader__.load({
         setDetail(null);
       }
 
+      function changeDateRange(value) {
+        setDateRange(value);
+        setOffset(0);
+        setSelectedId(null);
+        setDetail(null);
+      }
+
       function clearFilters() {
         setSearchInput('');
         setQuery('');
@@ -1534,7 +1639,10 @@ window.__ModuleLoader__.load({
           const result = await rpc('checkDevice', {});
           if (!mounted.current || sequence !== deviceCheckSequence.current) return;
           if (result && result.visible) {
-            const names = asArray(result.devices).map(device => device.deviceName || device.sn).filter(Boolean).join(', ');
+            const names = asArray(result.devices).map(device => {
+              const label = [device.deviceName, device.deviceModel].filter(Boolean).join(' · ');
+              return label || device.sn;
+            }).filter(Boolean).join(', ');
             setDeviceCheck({
               type: 'success', title: t('deviceCheckPassed'),
               message: `${names ? `${names}. ` : ''}${t('deviceCheckNext')}`,
@@ -1554,7 +1662,8 @@ window.__ModuleLoader__.load({
       async function handleSaveSettings(event) {
         event.preventDefault();
         if (savingSettings) return;
-        if (![appKey, appSecret, sn, unionId].some((value) => value.trim())) {
+        const modelChanged = deviceModelChoice !== (status && status.deviceModel ? status.deviceModel : 'auto');
+        if (![appKey, appSecret, sn, unionId].some((value) => value.trim()) && !modelChanged) {
           setNotice({ type: 'error', message: t('credentialsEmpty') });
           return;
         }
@@ -1564,9 +1673,16 @@ window.__ModuleLoader__.load({
         setDeviceChecking(false);
         setDeviceCheck(null);
         try {
-          const savedStatus = await rpc('configure', { request: { appKey, appSecret, sn, unionId } });
+          const savedStatus = await rpc('configure', { request: { appKey, appSecret, sn, deviceModel: deviceModelChoice, unionId } });
           if (!mounted.current) return;
           setStatus(savedStatus || {});
+          settingsDirty.current = false;
+          if (savedStatus && savedStatus.settings) {
+            setAppKey(savedStatus.settings.appKey || '');
+            setSn(savedStatus.settings.sn || '');
+            setUnionId(savedStatus.settings.unionId || '');
+            setDeviceModelChoice(savedStatus.settings.deviceModel || 'auto');
+          }
           setAppSecret('');
           setNotice({ type: 'success', message: t('noticeCredentialsSaved') });
           if (savedStatus && savedStatus.configured && savedStatus.snConfigured) setShowSettings(false);
@@ -1615,11 +1731,21 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dtm-heading' },
               h('div', { className: 'dtm-brand' }, h(MinutesIcon, { size: 21 })),
               h('div', null,
-                h('h1', { className: 'dtm-title' }, t('title')),
+                h('div', { className: 'dtm-title-line' },
+                  h('h1', { className: 'dtm-title' }, t('title')),
+                  h('select', { className: 'dtm-range-select', value: dateRange, onChange: (event) => changeDateRange(event.target.value), 'aria-label': t('dateRange') },
+                    h('option', { value: 'today' }, t('rangeToday')),
+                    h('option', { value: '7d' }, t('range7d')),
+                    h('option', { value: '30d' }, t('range30d')),
+                  ),
+                ),
                 h('p', { className: 'dtm-subtitle' }, t('subtitle')),
               ),
             ),
             h('div', { className: 'dtm-actions' },
+              updateInfo ? h('a', {
+                className: 'dtm-button dtm-update-pill', href: updateInfo.url, target: '_blank', rel: 'noreferrer',
+              }, `${t('updateAvailable')} v${updateInfo.version}`) : null,
               status && status.configured && status.snConfigured ? h('button', {
                 type: 'button', className: 'dtm-button', onClick: () => setShowSettings((value) => !value),
               }, settingsVisible ? t('closeSettings') : t('settings')) : null,
@@ -1667,7 +1793,7 @@ window.__ModuleLoader__.load({
                   h('input', {
                     id: `${uid}-app-key`, className: 'dtm-input', type: 'text', value: appKey,
                     placeholder: t('appKeyPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => setAppKey(event.target.value),
+                    onChange: (event) => { settingsDirty.current = true; setAppKey(event.target.value); },
                   }),
                 ),
                 h('div', { className: 'dtm-field' },
@@ -1675,7 +1801,7 @@ window.__ModuleLoader__.load({
                   h('input', {
                     id: `${uid}-app-secret`, className: 'dtm-input', type: 'password', value: appSecret,
                     placeholder: t('appSecretPlaceholder'), autoComplete: 'new-password',
-                    onChange: (event) => setAppSecret(event.target.value),
+                    onChange: (event) => { settingsDirty.current = true; setAppSecret(event.target.value); },
                   }),
                 ),
                 h('div', { className: 'dtm-field' },
@@ -1683,15 +1809,26 @@ window.__ModuleLoader__.load({
                   h('input', {
                     id: `${uid}-device-sn`, className: 'dtm-input', type: 'text', value: sn,
                     placeholder: t('deviceSnPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => setSn(event.target.value),
+                    onChange: (event) => { settingsDirty.current = true; setSn(event.target.value); },
                   }),
                 ),
-                h('div', { className: 'dtm-field' },
-                  h('label', { className: 'dtm-label', htmlFor: `${uid}-union-id` }, t('unionId')),
+              h('div', { className: 'dtm-field' },
+                h('label', { className: 'dtm-label', htmlFor: `${uid}-device-model` }, t('deviceModel')),
+                h('select', {
+                  id: `${uid}-device-model`, className: 'dtm-select', value: deviceModelChoice,
+                  onChange: (event) => { settingsDirty.current = true; setDeviceModelChoice(event.target.value); },
+                },
+                  h('option', { value: 'auto' }, t('deviceModelAuto')),
+                  h('option', { value: 'A1' }, t('deviceModelA1')),
+                  h('option', { value: 'A1Pro' }, t('deviceModelA1Pro')),
+                ),
+              ),
+              h('div', { className: 'dtm-field' },
+                h('label', { className: 'dtm-label', htmlFor: `${uid}-union-id` }, t('unionId')),
                   h('input', {
                     id: `${uid}-union-id`, className: 'dtm-input', type: 'text', value: unionId,
                     placeholder: t('unionIdPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => setUnionId(event.target.value),
+                    onChange: (event) => { settingsDirty.current = true; setUnionId(event.target.value); },
                   }),
                 ),
               ),

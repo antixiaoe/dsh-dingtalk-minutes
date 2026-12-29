@@ -15,6 +15,7 @@ const CONNECTION_REFS = {
   appKey: 'DINGTALK_APP_KEY',
   appSecret: 'DINGTALK_APP_SECRET',
   sn: 'DINGTALK_A1_SN',
+  deviceModel: 'DINGTALK_DEVICE_MODEL',
   unionId: 'DINGTALK_UNION_ID',
 }
 
@@ -127,12 +128,13 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     return Object.fromEntries(Object.keys(CONNECTION_REFS).map((key, index) => [key, values[index]?.value?.trim() || '']))
   }
 
-  async status() {
+  async status(request) {
     const connection = await this.connection()
     const remote = this.ctx.get('typert')?.local.get('dingtalkMinutes/status')
-    return {
+    const result = {
       configured: Boolean(connection.appKey && connection.appSecret),
       snConfigured: Boolean(connection.sn),
+      deviceModel: connection.deviceModel || 'auto',
       unionIdConfigured: Boolean(connection.unionId),
       dataDir: this.dataDir,
       autoSync: this.config.autoSync,
@@ -141,7 +143,17 @@ export default class DingTalkMinutesService extends TypertRemoteService {
       capabilities: { ...this.syncEngine.capabilities },
       counts: this.store.counts(),
       remoteReady: remote?.result?.mode === 'strict',
+      version: '0.1.4',
     }
+    if (request?.includeSettings === true) {
+      result.settings = {
+        appKey: connection.appKey,
+        sn: connection.sn,
+        deviceModel: connection.deviceModel || 'auto',
+        unionId: connection.unionId,
+      }
+    }
+    return result
   }
 
   list(request) {
@@ -167,18 +179,41 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     if (!connection.appKey || !connection.appSecret) throw new Error('请先保存 AppKey 和 AppSecret')
     if (!connection.sn) throw new Error('请先保存设备 SN')
     const client = new DingTalkClient(connection, { timeoutMs: this.config.requestTimeoutMs })
-    const devices = await client.deviceDetails(connection.sn)
+    const requestedModel = connection.deviceModel || 'auto'
+    let devices = []
+    let source = '/v1.0/dvi/device/list'
+    let seriesError = null
+    if (requestedModel !== 'A1') {
+      try {
+        devices = await client.a1DeviceDetails(connection.sn)
+        source = '/v1.0/dvi/a1/devices/info/query'
+      } catch (error) {
+        if (requestedModel === 'A1Pro') throw error
+        seriesError = error.message
+      }
+    }
+    if (devices.length === 0) {
+      devices = await client.deviceDetails(connection.sn)
+      if (devices.length > 0) source = '/v1.0/dvi/device/list'
+    }
     return {
       visible: devices.length > 0,
       checkedAt: new Date().toISOString(),
+      requestedModel,
+      source,
+      seriesError,
       devices: devices.map(device => ({
-        sn: maskSn(device.sn), deviceName: device.deviceName, bindTimestamp: device.bindTimestamp,
+        sn: maskSn(device.sn), deviceName: device.deviceName, deviceModel: device.deviceModel || '',
+        bindingStatus: device.bindingStatus || '', bindTimestamp: device.bindTimestamp,
       })),
     }
   }
 
   async configure(request) {
     if (!request || typeof request !== 'object') throw new Error('配置请求无效')
+    if (request.deviceModel !== undefined && !['auto', 'A1', 'A1Pro'].includes(request.deviceModel)) {
+      throw new Error('设备型号无效')
+    }
     const updates = []
     for (const [key, ref] of Object.entries(CONNECTION_REFS)) {
       const value = request[key]
@@ -188,7 +223,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     }
     if (updates.length === 0) throw new Error('没有可保存的配置变更')
     for (const [ref, value] of updates) await this.ctx.credentials.set(ref, value)
-    return this.status()
+    return this.status({ includeSettings: true })
   }
 
   async update(request) {

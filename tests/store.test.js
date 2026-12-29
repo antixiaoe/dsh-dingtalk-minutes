@@ -87,3 +87,13 @@ test('rejects special record ids and empty audio without changing object prototy
   await assert.rejects(store.saveAudio(id, new Response(new Uint8Array()), { extension: 'mp3' }))
   assert.equal(store.get(id).hasAudio, false)
 })
+
+test('filters local records by inclusive start and exclusive end timestamps', async t => {
+  const { store, remote } = await fixture(t)
+  await store.upsertRemote({ ...remote, fileId: 'file-old', startedAt: '2026-11-01T00:00:00.000Z' })
+  await store.setSync({ running: false })
+  const boundary = Date.parse('2026-12-20T00:00:00.000Z')
+  assert.equal(store.list({ fromTimestamp: boundary }).total, 1)
+  assert.equal(store.list({ toTimestamp: boundary }).total, 1)
+  assert.equal(store.list({ fromTimestamp: boundary, toTimestamp: Date.parse('2026-12-29T00:00:00.000Z') }).total, 1)
+})

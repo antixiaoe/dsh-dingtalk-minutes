@@ -18,6 +18,7 @@ The plugin connects to:
 
 - `https://api.dingtalk.com` for access tokens and DingTalk OpenAPI requests.
 - HTTPS signed media URLs returned by DingTalk or an explicitly configured authorized `audioUrlTemplate`.
+- `https://registry.npmjs.org` for the public latest-version manifest only; no device or user data accompanies this request.
 
 It does not include telemetry, analytics, advertising, remote update code, shell execution, or install-time scripts. Meeting content is not sent to DeepSeek or an analytics service by this plugin.
 
