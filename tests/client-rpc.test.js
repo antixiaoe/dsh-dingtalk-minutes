@@ -51,8 +51,9 @@ test('dashboard Remote calls wrap named parameters in exactly one args field', a
   const dashboard = main.component({})
   await dashboard.props.rpc('status', {})
   await dashboard.props.rpc('list', { request: { query: 'weekly', limit: 25 } })
+  await dashboard.props.rpc('checkDevice', {})
 
-  assert.equal(calls.length, 2)
+  assert.equal(calls.length, 3)
   assert.equal(calls[0].channel, '/api')
   assert.equal(calls[0].endpoint, 'dingtalkMinutes/status')
   assert.deepEqual(Object.keys(calls[0].payload), ['args'])
@@ -61,4 +62,7 @@ test('dashboard Remote calls wrap named parameters in exactly one args field', a
   assert.deepEqual(Object.keys(calls[1].payload), ['args'])
   assert.equal(calls[1].payload.args.request.query, 'weekly')
   assert.equal(calls[1].payload.args.request.limit, 25)
+  assert.equal(calls[2].endpoint, 'dingtalkMinutes/checkDevice')
+  assert.deepEqual(Object.keys(calls[2].payload), ['args'])
+  assert.deepEqual(Object.keys(calls[2].payload.args), [])
 })

@@ -18,6 +18,13 @@ window.__ModuleLoader__.load({
         'refresh': '刷新',
         'refreshing': '正在刷新',
         'settings': '设置',
+        'checkDevice': '检测设备',
+        'checkingDevice': '正在检测',
+        'deviceCheckPassed': '设备对企业应用可见',
+        'deviceCheckNext': '设备检测通过，可继续点击“立即同步”验证录音接口。',
+        'deviceCheckEmpty': '钉钉没有返回该设备',
+        'deviceCheckEmptyHelp': '请核对 SN、组织绑定和设备对企业接口的开放范围。',
+        'deviceCheckFailed': '设备检测失败',
         'closeSettings': '收起设置',
         'settingsTitle': '连接钉钉听记',
         'settingsDescription': '填写钉钉开放平台应用凭据与 A1/A1 Pro 设备 SN。保存后即可同步本机听记。',
@@ -156,6 +163,13 @@ window.__ModuleLoader__.load({
         'refresh': 'Refresh',
         'refreshing': 'Refreshing',
         'settings': 'Settings',
+        'checkDevice': 'Check device',
+        'checkingDevice': 'Checking',
+        'deviceCheckPassed': 'The device is visible to the enterprise app',
+        'deviceCheckNext': 'Device check passed. Use “Sync now” to verify recording API access.',
+        'deviceCheckEmpty': 'DingTalk returned no matching device',
+        'deviceCheckEmptyHelp': 'Check the SN, organization binding, and device API availability.',
+        'deviceCheckFailed': 'Device check failed',
         'closeSettings': 'Hide settings',
         'settingsTitle': 'Connect DingTalk Minutes',
         'settingsDescription': 'Enter your DingTalk Open Platform app credentials and A1/A1 Pro device SN, then sync your minutes to this computer.',
@@ -1266,6 +1280,8 @@ window.__ModuleLoader__.load({
       const [detailReload, setDetailReload] = React.useState(0);
       const [activeTab, setActiveTab] = React.useState('summary');
       const [syncing, setSyncing] = React.useState(false);
+      const [deviceChecking, setDeviceChecking] = React.useState(false);
+      const [deviceCheck, setDeviceCheck] = React.useState(null);
       const [showSettings, setShowSettings] = React.useState(false);
       const [appKey, setAppKey] = React.useState('');
       const [appSecret, setAppSecret] = React.useState('');
@@ -1280,6 +1296,7 @@ window.__ModuleLoader__.load({
       const mounted = React.useRef(false);
       const selectedIdRef = React.useRef(null);
       const statusSequence = React.useRef(0);
+      const deviceCheckSequence = React.useRef(0);
       const listSequence = React.useRef(0);
       const detailSequence = React.useRef(0);
       const statusInFlight = React.useRef(0);
@@ -1508,6 +1525,32 @@ window.__ModuleLoader__.load({
         else setNotice({ type: 'error', message: t('refreshFailed') });
       }
 
+      async function handleCheckDevice() {
+        if (deviceChecking) return;
+        const sequence = ++deviceCheckSequence.current;
+        setDeviceChecking(true);
+        setDeviceCheck(null);
+        try {
+          const result = await rpc('checkDevice', {});
+          if (!mounted.current || sequence !== deviceCheckSequence.current) return;
+          if (result && result.visible) {
+            const names = asArray(result.devices).map(device => device.deviceName || device.sn).filter(Boolean).join(', ');
+            setDeviceCheck({
+              type: 'success', title: t('deviceCheckPassed'),
+              message: `${names ? `${names}. ` : ''}${t('deviceCheckNext')}`,
+            });
+          } else {
+            setDeviceCheck({ type: 'warning', title: t('deviceCheckEmpty'), message: t('deviceCheckEmptyHelp') });
+          }
+        } catch (error) {
+          if (mounted.current && sequence === deviceCheckSequence.current) {
+            setDeviceCheck({ type: 'error', title: t('deviceCheckFailed'), message: messageOf(error) });
+          }
+        } finally {
+          if (mounted.current && sequence === deviceCheckSequence.current) setDeviceChecking(false);
+        }
+      }
+
       async function handleSaveSettings(event) {
         event.preventDefault();
         if (savingSettings) return;
@@ -1517,6 +1560,9 @@ window.__ModuleLoader__.load({
         }
         setSavingSettings(true);
         setNotice(null);
+        deviceCheckSequence.current += 1;
+        setDeviceChecking(false);
+        setDeviceCheck(null);
         try {
           const savedStatus = await rpc('configure', { request: { appKey, appSecret, sn, unionId } });
           if (!mounted.current) return;
@@ -1577,6 +1623,9 @@ window.__ModuleLoader__.load({
               status && status.configured && status.snConfigured ? h('button', {
                 type: 'button', className: 'dtm-button', onClick: () => setShowSettings((value) => !value),
               }, settingsVisible ? t('closeSettings') : t('settings')) : null,
+              status && status.configured && status.snConfigured ? h('button', {
+                type: 'button', className: 'dtm-button', onClick: handleCheckDevice, disabled: deviceChecking,
+              }, deviceChecking ? t('checkingDevice') : t('checkDevice')) : null,
               h('button', {
                 type: 'button', className: 'dtm-button', onClick: handleRefresh,
                 disabled: statusLoading && !status || listLoading && !records.length,
@@ -1597,6 +1646,10 @@ window.__ModuleLoader__.load({
             onDismiss: () => setNotice(null),
             dismissLabel: t('dismiss'),
           }, notice.message) : null,
+          deviceCheck ? h(Alert, {
+            type: deviceCheck.type, title: deviceCheck.title,
+            onDismiss: () => setDeviceCheck(null), dismissLabel: t('dismiss'),
+          }, deviceCheck.message) : null,
           statusError ? h(Alert, {
             type: 'error', title: t('statusLoadFailed'), onRetry: () => refreshStatus(false), retryLabel: t('retry'),
           }, statusError) : null,

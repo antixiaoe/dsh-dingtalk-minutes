@@ -48,6 +48,21 @@ test('reads transcript summary and ordered AI summaries separately', async () =>
   assert.match(summary.text, /## 结论[\s\S]*## 待办/)
 })
 
+test('checks organization-visible device details without returning user ids', async () => {
+  const client = new DingTalkClient(connection(), { fetch: async (url, init) => {
+    if (String(url).endsWith('/v1.0/oauth2/accessToken')) return json({ accessToken: 'token', expireIn: 7200 })
+    if (String(url).endsWith('/v1.0/dvi/device/list')) {
+      assert.deepEqual(JSON.parse(init.body), { deviceType: 'A1', snList: ['SN-1'] })
+      return json({ result: [{ sn: 'SN-1', deviceName: 'DingTalk A1', userId: 'private-user', bindTimestamp: '1757907965000' }] })
+    }
+    throw new Error(`Unexpected ${url}`)
+  } })
+  const devices = await client.deviceDetails('SN-1')
+  assert.equal(devices.length, 1)
+  assert.equal(devices[0].deviceName, 'DingTalk A1')
+  assert.equal(devices[0].userId, undefined)
+})
+
 test('uses the official whitelisted download-info endpoint', async () => {
   const calls = []
   const client = new DingTalkClient(connection(), { fetch: async (url, init) => {

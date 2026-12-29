@@ -6,6 +6,7 @@ import { stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { audioResponse } from './lib/audio.js'
+import { DingTalkClient } from './lib/dingtalk.js'
 import { LocalStore } from './lib/store.js'
 import { SyncEngine } from './lib/sync.js'
 import { TYPERT } from './typert.js'
@@ -24,6 +25,13 @@ function resolveDataDir(configured) {
     return path.resolve(value)
   }
   return path.join(os.homedir(), '.dsh', 'dingtalk-minutes')
+}
+
+function maskSn(value) {
+  const text = String(value || '')
+  if (!text) return ''
+  if (text.length <= 4) return '••••'
+  return `${text.slice(0, 4)}…${text.slice(-2)}`
 }
 
 function exposeRemote(serviceClass, method) {
@@ -154,6 +162,21 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     return this.syncEngine.run({ full: true, ...(request || {}) })
   }
 
+  async checkDevice() {
+    const connection = await this.connection()
+    if (!connection.appKey || !connection.appSecret) throw new Error('请先保存 AppKey 和 AppSecret')
+    if (!connection.sn) throw new Error('请先保存设备 SN')
+    const client = new DingTalkClient(connection, { timeoutMs: this.config.requestTimeoutMs })
+    const devices = await client.deviceDetails(connection.sn)
+    return {
+      visible: devices.length > 0,
+      checkedAt: new Date().toISOString(),
+      devices: devices.map(device => ({
+        sn: maskSn(device.sn), deviceName: device.deviceName, bindTimestamp: device.bindTimestamp,
+      })),
+    }
+  }
+
   async configure(request) {
     if (!request || typeof request !== 'object') throw new Error('配置请求无效')
     const updates = []
@@ -178,7 +201,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
       name: 'dingtalk_minutes',
       description: 'Read, synchronize, search, or organize the local DingTalk A1 recording archive. Credential setup is available only in the dashboard.',
       parameters: {
-        action: { type: 'string', required: true, description: 'One of: status, sync, search, get, organize.' },
+        action: { type: 'string', required: true, description: 'One of: status, check-device, sync, search, get, organize.' },
         id: { type: 'string', description: 'Record id for get or organize.' },
         query: { type: 'string', description: 'Optional full-text search query.' },
         category: { type: 'string', description: 'Category filter for search or new category for organize.' },
@@ -193,6 +216,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
       execute: async args => {
         let result
         if (args.action === 'status') result = await this.status()
+        else if (args.action === 'check-device') result = await this.checkDevice()
         else if (args.action === 'sync') result = await this.sync({})
         else if (args.action === 'search') result = this.list({ query: args.query, category: args.category, limit: Math.min(args.limit || 20, 50) })
         else if (args.action === 'get') result = boundedDetail(await this.get(args.id))
@@ -206,4 +230,4 @@ export default class DingTalkMinutesService extends TypertRemoteService {
   }
 }
 
-for (const method of ['status', 'list', 'get', 'sync', 'configure', 'update']) exposeRemote(DingTalkMinutesService, method)
+for (const method of ['status', 'list', 'get', 'sync', 'checkDevice', 'configure', 'update']) exposeRemote(DingTalkMinutesService, method)

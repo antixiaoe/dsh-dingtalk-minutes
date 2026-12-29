@@ -64,11 +64,12 @@ const invocations = [
   remoteMethod('list', [parameter('list', 'request')]),
   remoteMethod('get', [parameter('get', 'id', 'id')]),
   remoteMethod('sync', [parameter('sync', 'request')]),
+  remoteMethod('checkDevice'),
   remoteMethod('configure', [parameter('configure', 'request')]),
   remoteMethod('update', [parameter('update', 'request')]),
 ]
 
-const members = ['status', 'list', 'get', 'sync', 'configure', 'update'].map(name => ({
+const members = ['status', 'list', 'get', 'sync', 'checkDevice', 'configure', 'update'].map(name => ({
   kind: 'method',
   name,
   signature: `${name}(...args: unknown[]): Promise<unknown> | unknown`,

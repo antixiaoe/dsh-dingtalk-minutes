@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-29
+
+- Add a dashboard **Check device** action and matching Agent `check-device` operation using the organization device-details API.
+- Handle access tokens automatically and return only masked SN, device name, and bind timestamp; user IDs are not exposed.
+- Add device API and Remote-envelope regression coverage.
+
 ## 0.1.1 — 2026-12-29
 
 - Add verified support for DeepSeek Harness `0.4.0-rc.1` while retaining the tested `0.3.0-rc.5` range.

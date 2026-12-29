@@ -11,11 +11,12 @@ An unofficial community plugin that synchronizes accessible DingTalk A1 recordin
 ## Features
 
 - Reconcile recordings by device SN and deduplicate them by `fileId`.
+- Check device visibility through the enterprise app without exposing user IDs or requiring manual access-token handling.
 - Save audio, Markdown, original ASR paragraph fields, AI summaries, and a local index.
 - Search full text and filter by month or custom category.
 - Edit local categories and tags without allowing later syncs to overwrite them.
 - Browse a responsive dashboard with desktop list/detail layout and narrow-screen navigation.
-- Use the `dingtalk_minutes` Agent tool for status, sync, search, detail, and organization.
+- Use the `dingtalk_minutes` Agent tool for status, device checks, sync, search, detail, and organization.
 - Keep credentials in the DSH credential store; no telemetry or analytics are included.
 
 ## Install
@@ -29,10 +30,11 @@ Open **DingTalk minutes** in the left sidebar after activation.
 ## Configure and synchronize
 
 1. Create or select a DingTalk **internal enterprise application**.
-2. Request `Dvi.Device.Audio.Read`, `Dvi.Audio.Analysis.Read`, and `Minutes.Content.Read` where applicable.
+2. Request `Dvi.AudioDevice.Read`, `Dvi.Device.Audio.Read`, `Dvi.Audio.Analysis.Read`, and `Minutes.Content.Read` where applicable.
 3. Enter the application AppKey, AppSecret, and device SN in the dashboard. Do not put the AppSecret in chat or `cordis.patch.yml`.
 4. To request full ASR, also enter an operator UnionId with access to the corresponding minutes.
-5. Select **Sync now** for a full reconciliation. Automatic rolling reconciliation runs while the Harness Host is running.
+5. Select **Check device** to verify SN visibility; the plugin obtains and refreshes access tokens automatically.
+6. Select **Sync now** for a full reconciliation. Automatic rolling reconciliation runs while the Harness Host is running.
 
 Original audio download may require a DingTalk organization allowlist. Full-minutes API eligibility and A1 Pro compatibility must be verified against the real organization and device.
 
