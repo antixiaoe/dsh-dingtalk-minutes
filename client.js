@@ -4,7 +4,7 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const NAMESPACE = 'dingtalk.minutes';
-    const CURRENT_VERSION = '0.1.4';
+    const CURRENT_VERSION = '0.1.5';
     const PAGE_SIZE = 25;
     const POLL_MS = 15000;
 
@@ -23,6 +23,14 @@ window.__ModuleLoader__.load({
         'rangeToday': '今天',
         'range7d': '近 7 天',
         'range30d': '近 30 天（默认）',
+        'rangeStart': '开始日期',
+        'rangeEnd': '结束日期',
+        'rangeClose': '关闭日期选择',
+        'previousMonth': '上个月',
+        'nextMonth': '下个月',
+        'applyRange': '应用日期范围',
+        'rangeIncomplete': '请选择起止日期',
+        'weekdays': ['一', '二', '三', '四', '五', '六', '日'],
         'updateAvailable': '发现新版本',
         'checkDevice': '检测设备',
         'checkingDevice': '正在检测',
@@ -177,6 +185,14 @@ window.__ModuleLoader__.load({
         'rangeToday': 'Today',
         'range7d': 'Last 7 days',
         'range30d': 'Last 30 days (default)',
+        'rangeStart': 'Start date',
+        'rangeEnd': 'End date',
+        'rangeClose': 'Close date picker',
+        'previousMonth': 'Previous month',
+        'nextMonth': 'Next month',
+        'applyRange': 'Apply range',
+        'rangeIncomplete': 'Select a start and end date',
+        'weekdays': ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
         'updateAvailable': 'New version available',
         'checkDevice': 'Check device',
         'checkingDevice': 'Checking',
@@ -878,6 +894,83 @@ window.__ModuleLoader__.load({
       .dtm-empty { min-height: 220px; padding: 28px 20px; }
       .dtm-empty-title { font-size: 14px; font-weight: 600; }
       .dtm-empty-description { font-size: 12px; line-height: 1.6; }
+      .dtm-dp { position: relative; flex: none; }
+      .dtm-dp-trigger { gap: 6px; padding: 3px 12px; font-size: 12px; line-height: 18px; white-space: nowrap; }
+      .dtm-dp-trigger-on { border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, transparent); color: var(--dsw-alias-brand-primary); }
+      .dtm-dp-half { flex: none; font-variant-numeric: tabular-nums; }
+      .dtm-dp-half-empty, .dtm-dp-sep { color: var(--dsw-alias-label-tertiary); }
+      .dtm-dp-backdrop {
+        position: fixed;
+        z-index: 200;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: default;
+      }
+      .dtm-dp-popover {
+        position: absolute;
+        z-index: 300;
+        top: calc(100% + 6px);
+        right: 0;
+        width: 276px;
+        max-width: calc(100vw - 16px);
+        padding: 10px;
+        border: 0.5px solid var(--dsw-alias-border-l2);
+        border-radius: 10px;
+        color: var(--dsw-alias-label-primary);
+        background: var(--dsw-alias-bg-layer-1);
+        box-shadow: var(--dsw-shadow-lv2, none);
+        outline: none;
+      }
+      .dtm-dp-nav { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+      .dtm-dp-month { flex: 1 1 auto; text-align: center; font-size: 12px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+      .dtm-dp-navbtn {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        color: var(--dsw-alias-label-secondary);
+        background: transparent;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .dtm-dp-navbtn:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
+      .dtm-dp-navbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+      .dtm-dp-wds, .dtm-dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+      .dtm-dp-wd { padding: 2px 0; text-align: center; color: var(--dsw-alias-label-tertiary); font-size: 10px; line-height: 18px; }
+      .dtm-dp-grid { row-gap: 2px; }
+      .dtm-dp-cell {
+        width: 28px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        color: var(--dsw-alias-label-primary);
+        background: transparent;
+        font: inherit;
+        font-size: 11px;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+      .dtm-dp-cell:hover { background: var(--dsw-alias-interactive-bg-hover); }
+      .dtm-dp-cell:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+      .dtm-dp-outside { opacity: 0.45; }
+      .dtm-dp-in { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent); }
+      .dtm-dp-in:hover { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent); }
+      .dtm-dp-edge, .dtm-dp-edge:hover { color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-button-primary-fill); font-weight: 500; }
+      .dtm-dp-today { box-shadow: inset 0 0 0 1px var(--dsw-alias-label-secondary); }
+      .dtm-dp-future, .dtm-dp-future:hover { opacity: 0.4; cursor: not-allowed; background: transparent; }
+      .dtm-dp-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+      .dtm-dp-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 0.5px solid var(--dsw-alias-border-l2); }
+      .dtm-dp-hint { flex: 1 1 auto; min-width: 0; color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       @media (max-width: 1100px) {
         .dtm-toolbar { grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(120px, 0.45fr)); }
       }
@@ -1017,10 +1110,39 @@ window.__ModuleLoader__.load({
     }
 
     function dateRangeStart(range) {
+      if (range === 'custom') return null;
       const now = new Date();
       if (range === 'today') return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       const days = range === '7d' ? 7 : 30;
       return now.getTime() - days * 86400000;
+    }
+
+    function dateRangeEnd(range, customRange) {
+      if (range === 'custom') return customRangeEnd(customRange);
+      if (range === 'today') {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        return tomorrow.getTime();
+      }
+      return null;
+    }
+
+    function dateInputValue(value) {
+      const date = value instanceof Date ? value : new Date(value);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function customRangeStart(range) {
+      return new Date(`${range.start}T00:00:00`).getTime();
+    }
+
+    function customRangeEnd(range) {
+      const end = new Date(`${range.end}T00:00:00`);
+      end.setDate(end.getDate() + 1);
+      return end.getTime();
     }
 
     function isNewerVersion(candidate, current) {
@@ -1313,6 +1435,108 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function DateRangePicker(props) {
+      const [open, setOpen] = React.useState(false);
+      const [month, setMonth] = React.useState(() => new Date(`${props.customRange.start.slice(0, 7)}-01T00:00:00`));
+      const [draftStart, setDraftStart] = React.useState(props.customRange.start);
+      const [draftEnd, setDraftEnd] = React.useState(props.customRange.end);
+      const triggerRef = React.useRef(null);
+      const popoverRef = React.useRef(null);
+      const t = props.t;
+      const today = dateInputValue(new Date());
+
+      function openPicker() {
+        setDraftStart(props.customRange.start);
+        setDraftEnd(props.customRange.end);
+        setMonth(new Date(`${props.customRange.start.slice(0, 7)}-01T00:00:00`));
+        setOpen(true);
+      }
+
+      function closePicker() {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+
+      React.useEffect(() => {
+        if (open) popoverRef.current?.focus();
+      }, [open]);
+
+      function shiftMonth(amount) {
+        setMonth(current => new Date(current.getFullYear(), current.getMonth() + amount, 1));
+      }
+
+      function selectDay(value) {
+        if (!draftStart || (draftStart && draftEnd) || value < draftStart) {
+          setDraftStart(value);
+          setDraftEnd('');
+        } else {
+          setDraftEnd(value);
+        }
+      }
+
+      const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
+      const leading = (firstDay.getDay() + 6) % 7;
+      const gridStart = new Date(firstDay);
+      gridStart.setDate(gridStart.getDate() - leading);
+      const days = Array.from({ length: 42 }, (_, index) => {
+        const date = new Date(gridStart);
+        date.setDate(date.getDate() + index);
+        return { value: dateInputValue(date), day: date.getDate(), currentMonth: date.getMonth() === month.getMonth() };
+      });
+      const inRange = value => draftStart && draftEnd && value >= draftStart && value <= draftEnd;
+      const isEdge = value => value === draftStart || value === draftEnd;
+      const isComplete = Boolean(draftStart && draftEnd);
+      const currentMonthIndex = month.getFullYear() * 12 + month.getMonth();
+      const todayMonthIndex = new Date().getFullYear() * 12 + new Date().getMonth();
+      const custom = props.range === 'custom';
+      const quickLabel = t(props.range === 'today' ? 'rangeToday' : props.range === '7d' ? 'range7d' : 'range30d');
+
+      return h('div', { className: 'dtm-dp' },
+        h('button', {
+          type: 'button', ref: triggerRef, className: `dtm-button dtm-dp-trigger${open ? ' dtm-dp-trigger-on' : ''}`,
+          onClick: () => open ? closePicker() : openPicker(),
+          'aria-expanded': open, 'aria-haspopup': 'dialog', 'aria-label': t('dateRange'),
+        },
+          h('span', { className: `dtm-dp-half${custom && props.customRange.start ? '' : ' dtm-dp-half-empty'}` }, custom ? props.customRange.start || t('rangeStart') : quickLabel),
+          custom ? h('span', { className: 'dtm-dp-sep', 'aria-hidden': 'true' }, '→') : null,
+          custom ? h('span', { className: `dtm-dp-half${props.customRange.end ? '' : ' dtm-dp-half-empty'}` }, props.customRange.end || t('rangeEnd')) : null,
+          h('span', { 'aria-hidden': 'true' }, '⌄'),
+        ),
+        open ? h('button', { type: 'button', className: 'dtm-dp-backdrop', 'aria-label': t('rangeClose'), onClick: closePicker }) : null,
+        open ? h('div', {
+          className: 'dtm-dp-popover', role: 'dialog', 'aria-modal': 'false', 'aria-label': t('dateRange'),
+          ref: popoverRef, tabIndex: -1, onKeyDown: event => { if (event.key === 'Escape') closePicker(); },
+        },
+          h('div', { className: 'dtm-dp-nav' },
+            h('button', { type: 'button', className: 'dtm-dp-navbtn', onClick: () => shiftMonth(-1), 'aria-label': t('previousMonth') }, '‹'),
+            h('div', { className: 'dtm-dp-month' }, `${month.getFullYear()}/${String(month.getMonth() + 1).padStart(2, '0')}`),
+            h('button', { type: 'button', className: 'dtm-dp-navbtn', onClick: () => shiftMonth(1), disabled: currentMonthIndex >= todayMonthIndex, 'aria-label': t('nextMonth') }, '›'),
+          ),
+          h('div', { className: 'dtm-dp-wds', 'aria-hidden': 'true' }, t('weekdays').map(day => h('span', { className: 'dtm-dp-wd', key: day }, day))),
+          h('div', { className: 'dtm-dp-grid' }, days.map(day => {
+            const future = day.value > today;
+            const edge = isEdge(day.value);
+            return h('button', {
+              key: day.value, type: 'button', disabled: future,
+              className: `dtm-dp-cell${day.currentMonth ? '' : ' dtm-dp-outside'}${future ? ' dtm-dp-future' : ''}${inRange(day.value) ? ' dtm-dp-in' : ''}${edge ? ' dtm-dp-edge' : ''}${day.value === today ? ' dtm-dp-today' : ''}`,
+              onClick: () => selectDay(day.value),
+              'aria-label': day.value, 'aria-pressed': edge,
+            }, day.day);
+          })),
+          h('div', { className: 'dtm-dp-quick' },
+            ['today', '7d', '30d'].map(value => h('button', {
+              key: value, type: 'button', className: `dtm-button dtm-button-small${props.range === value ? ' dtm-button-primary' : ''}`,
+              onClick: () => { props.onQuickRange(value); closePicker(); },
+            }, t(`range${value === 'today' ? 'Today' : value === '7d' ? '7d' : '30d'}`))),
+          ),
+          h('div', { className: 'dtm-dp-foot' },
+            h('span', { className: 'dtm-dp-hint' }, isComplete ? `${draftStart} → ${draftEnd}` : t('rangeIncomplete')),
+            h('button', { type: 'button', className: 'dtm-button dtm-button-small', disabled: !isComplete, onClick: () => { props.onCustomRange({ start: draftStart, end: draftEnd }); closePicker(); } }, t('applyRange')),
+          ),
+        ) : null,
+      );
+    }
+
     function DashboardView(props) {
       const rpc = props.rpc;
       const locale = props.locale;
@@ -1340,6 +1564,9 @@ window.__ModuleLoader__.load({
       const [category, setCategory] = React.useState('');
       const [month, setMonth] = React.useState('');
       const [dateRange, setDateRange] = React.useState('30d');
+      const [customRange, setCustomRange] = React.useState(() => ({
+        start: dateInputValue(Date.now() - 30 * 86400000), end: dateInputValue(new Date()),
+      }));
       const [updateInfo, setUpdateInfo] = React.useState(null);
       const [offset, setOffset] = React.useState(0);
       const [selectedId, setSelectedId] = React.useState(null);
@@ -1466,7 +1693,12 @@ window.__ModuleLoader__.load({
         if (!settings.silent) setListLoading(true);
         try {
           const value = await rpc('list', {
-            request: { query, category, month, fromTimestamp: dateRangeStart(dateRange), offset, limit: PAGE_SIZE },
+            request: {
+              query, category, month,
+              fromTimestamp: dateRange === 'custom' ? customRangeStart(customRange) : dateRangeStart(dateRange),
+              toTimestamp: dateRangeEnd(dateRange, customRange),
+              offset, limit: PAGE_SIZE,
+            },
           });
           if (!mounted.current || sequence !== listSequence.current) return null;
           const nextRecords = asArray(value && value.records);
@@ -1497,7 +1729,7 @@ window.__ModuleLoader__.load({
           if (listInFlight.current === sequence) listInFlight.current = 0;
           if (mounted.current && sequence === listSequence.current) setListLoading(false);
         }
-      }, [rpc, query, category, month, offset, narrow, dateRange]);
+      }, [rpc, query, category, month, offset, narrow, dateRange, customRange]);
 
       React.useEffect(() => {
         const timer = setTimeout(() => {
@@ -1585,6 +1817,11 @@ window.__ModuleLoader__.load({
         setOffset(0);
         setSelectedId(null);
         setDetail(null);
+      }
+
+      function applyCustomRange(value) {
+        setCustomRange(value);
+        changeDateRange('custom');
       }
 
       function clearFilters() {
@@ -1731,14 +1968,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dtm-heading' },
               h('div', { className: 'dtm-brand' }, h(MinutesIcon, { size: 21 })),
               h('div', null,
-                h('div', { className: 'dtm-title-line' },
-                  h('h1', { className: 'dtm-title' }, t('title')),
-                  h('select', { className: 'dtm-range-select', value: dateRange, onChange: (event) => changeDateRange(event.target.value), 'aria-label': t('dateRange') },
-                    h('option', { value: 'today' }, t('rangeToday')),
-                    h('option', { value: '7d' }, t('range7d')),
-                    h('option', { value: '30d' }, t('range30d')),
-                  ),
-                ),
+                h('h1', { className: 'dtm-title' }, t('title')),
                 h('p', { className: 'dtm-subtitle' }, t('subtitle')),
               ),
             ),
@@ -1756,6 +1986,10 @@ window.__ModuleLoader__.load({
                 type: 'button', className: 'dtm-button', onClick: handleRefresh,
                 disabled: statusLoading && !status || listLoading && !records.length,
               }, statusLoading || listLoading ? t('refreshing') : t('refresh')),
+              h(DateRangePicker, {
+                range: dateRange, customRange,
+                onQuickRange: changeDateRange, onCustomRange: applyCustomRange, t,
+              }),
               h('button', {
                 type: 'button', className: 'dtm-button dtm-button-primary', onClick: handleSync,
                 disabled: syncRunning || !status && statusLoading,

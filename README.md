@@ -14,7 +14,7 @@ An unofficial community plugin that synchronizes accessible DingTalk A1 recordin
 - Check device visibility through the enterprise app without exposing user IDs or requiring manual access-token handling.
 - Select auto-detection, A1, or A1 Pro; A1-series checks return the actual `deviceModel` without exposing union IDs.
 - Reveal saved AppKey, SN, UnionId, and model in settings without exposing AppSecret or overwriting unsaved edits.
-- Filter records with context-inspired Today / 7-day / 30-day controls and show an update bubble only when npm has a newer release.
+- Filter records with a right-aligned calendar popover supporting month navigation, custom start/end dates, range highlighting, and Today / 7-day / 30-day shortcuts; show an update bubble only when npm has a newer release.
 - Save audio, Markdown, original ASR paragraph fields, AI summaries, and a local index.
 - Search full text and filter by month or custom category.
 - Edit local categories and tags without allowing later syncs to overwrite them.

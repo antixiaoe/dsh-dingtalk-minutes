@@ -143,7 +143,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
       capabilities: { ...this.syncEngine.capabilities },
       counts: this.store.counts(),
       remoteReady: remote?.result?.mode === 'strict',
-      version: '0.1.4',
+      version: '0.1.5',
     }
     if (request?.includeSettings === true) {
       result.settings = {

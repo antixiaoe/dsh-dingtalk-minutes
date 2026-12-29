@@ -14,7 +14,7 @@
 - `POST /v1.0/dvi/device/list` 检测设备对企业应用的可见性，只返回脱敏 SN、设备名和绑定时间，不返回 userId。
 - 设备型号支持自动识别、A1 和 A1 Pro；A1 Pro 可通过 `POST /v1.0/dvi/a1/devices/info/query` 读取真实 `deviceModel`，不返回 unionId。
 - 设置页回显已保存的 AppKey、SN、UnionId 和型号，AppSecret 永不回显；后台刷新不会覆盖尚未保存的编辑。
-- 标题旁支持今天、近 7 天、近 30 天（默认）筛选；仅在 npm 存在更高版本时显示新版本气泡。
+- 右侧日期气泡支持月份切换、自定义起止日期和范围高亮，并提供今天、近 7 天、近 30 天（默认）快捷选项；仅在 npm 存在更高版本时显示新版本气泡。
 - `POST /v1.0/dvi/device/audio/list` 分页发现录音，按 `fileId` 去重，周期性滚动对账。
 - `GET /v1.0/dvi/transcripts/summary` 保存听记概要 Markdown。
 - `GET /v1.0/minutes/flashMinutes/{taskUuid}/textInfos` 在提供操作者 UnionId 且接口获授权时，分页保存完整 ASR、发言人和原始时间字段。

@@ -9,7 +9,7 @@ Checked on 2026-12-28 and 2026-12-29.
 - Node.js syntax checks for all Host, Client, storage, synchronization, and strict Remote modules.
 - Twenty automated tests covering pagination, storage and reload, local organization, concurrent updates, ASR pagination, date-range filtering, generic and A1-series device details, audio range responses, content-type and empty-file rejection, allowlist handling, prototype-safety, strict Remote descriptor shape, and browser Remote request envelopes.
 - Host plugin installed and active.
-- Actual npm artifacts through `dsh-dingtalk-minutes-0.1.4.tgz` installed and activated successfully through the DSH plugin manager.
+- Actual npm artifacts through `dsh-dingtalk-minutes-0.1.5.tgz` installed and activated successfully through the DSH plugin manager.
 - `dingtalk_minutes` Agent tool registered and status/search operations exercised.
 - Strict Host Remote descriptor registered (`remoteReady: true` in the status diagnostic).
 - Client `main` and `sidebar.panellist` registrations active in the connected Web GUI.

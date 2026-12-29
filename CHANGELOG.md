@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-29
+
+- Replace the native range dropdown with a right-aligned context-inspired calendar popover featuring month navigation, start/end selection, and range highlighting.
+
 ## 0.1.4 — 2026-12-29
 
 - Show saved AppKey, SN, UnionId, and model in settings while never exposing AppSecret; preserve unsaved edits during background refreshes.
