@@ -4,7 +4,7 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const NAMESPACE = 'dingtalk.minutes';
-    const CURRENT_VERSION = '0.1.5';
+    const CURRENT_VERSION = '0.4.3';
     const PAGE_SIZE = 25;
     const POLL_MS = 15000;
 
@@ -32,34 +32,28 @@ window.__ModuleLoader__.load({
         'rangeIncomplete': '请选择起止日期',
         'weekdays': ['一', '二', '三', '四', '五', '六', '日'],
         'updateAvailable': '发现新版本',
-        'checkDevice': '检测设备',
-        'checkingDevice': '正在检测',
-        'deviceCheckPassed': '设备对企业应用可见',
-        'deviceCheckNext': '设备检测通过，可继续点击“立即同步”验证录音接口。',
-        'deviceCheckEmpty': '钉钉没有返回该设备',
-        'deviceCheckEmptyHelp': '请核对 SN、组织绑定和设备对企业接口的开放范围。',
-        'deviceCheckFailed': '设备检测失败',
-        'closeSettings': '收起设置',
-        'settingsTitle': '连接钉钉听记',
-        'settingsDescription': '填写钉钉开放平台应用凭据与 A1/A1 Pro 设备 SN。保存后即可同步本机听记。',
-        'appKey': 'AppKey',
-        'appSecret': 'AppSecret',
-        'deviceSn': '设备 SN',
-        'deviceModel': '设备型号（用于设备检测）',
-        'deviceModelAuto': '自动识别（推荐）',
-        'deviceModelA1': 'DingTalk A1',
-        'deviceModelA1Pro': 'DingTalk A1 Pro',
-        'unionId': '操作者 UnionId（可选，用于完整 ASR）',
-        'appKeyPlaceholder': '已保存时留空可保留原值',
-        'appSecretPlaceholder': '已保存时留空可保留原值',
-        'deviceSnPlaceholder': '已保存时留空可保留原值',
-        'unionIdPlaceholder': '填写有权限的操作者 UnionId；空白保留原值',
-        'saveCredentials': '保存凭据',
-        'savingCredentials': '正在保存',
-        'credentialsSecurity': '密钥只写入 DSH 本机凭据存储；空白字段保留已存值，不会清空原值。',
-        'configurationIncomplete': '请先补全应用凭据和设备 SN。',
-        'configurationReady': '应用凭据与设备 SN 已配置。',
-        'snMissing': '应用凭据已配置，但仍需设备 SN。',
+        'closeSettings': '收起连接卡片',
+        'settingsTitle': '连接个人钉钉',
+        'settingsDescription': '使用个人钉钉账号扫码授权，即可将听记同步到本机。',
+        'connectDingTalk': '连接钉钉',
+        'reloginDingTalk': '重新登录钉钉',
+        'startingLogin': '正在发起登录',
+        'waitingForQr': '请使用钉钉扫描二维码完成登录。',
+        'validatingLogin': '正在验证登录状态…',
+        'cancelLogin': '取消登录',
+        'cancellingLogin': '正在取消',
+        'disconnectDingTalk': '断开连接',
+        'disconnecting': '正在断开',
+        'loginCancelled': '登录已取消，可重新发起。',
+        'loginReady': '个人钉钉已连接。',
+        'connectionError': '钉钉连接失败',
+        'authMissing': '尚未连接个人钉钉账号。',
+        'authValid': '个人钉钉账号已连接。',
+        'authExpired': '登录已过期，请重新登录。',
+        'authError': '钉钉连接异常。',
+        'authExpiresAt': '登录有效期至',
+        'authCheckedAt': '最近检查',
+        'noticeDisconnected': '已断开个人钉钉连接，本地档案仍可浏览。',
         'dataDir': '本机数据目录',
         'automaticSync': '后台自动同步间隔',
         'automaticSyncDisabled': '后台自动同步已关闭',
@@ -73,7 +67,7 @@ window.__ModuleLoader__.load({
         'minutesUnit': '分钟',
         'secondsShort': '秒',
         'searchLabel': '全文搜索',
-        'searchPlaceholder': '搜索标题、转写或总结',
+        'searchPlaceholder': '搜索标题、备注、标签、转写或总结',
         'categoryLabel': '分类',
         'allCategories': '全部分类',
         'monthLabel': '月份',
@@ -89,7 +83,7 @@ window.__ModuleLoader__.load({
         'retry': '重试',
         'dismiss': '关闭提示',
         'emptyTitle': '还没有同步到本机的听记',
-        'emptyDescription': '完成设置并点击“立即同步”，录音、转写与 AI 纪要会显示在这里。',
+        'emptyDescription': '连接个人钉钉并点击“立即同步”，录音、转写与 AI 纪要会显示在这里。',
         'noResultsTitle': '没有匹配的听记',
         'noResultsDescription': '请调整搜索词、分类或月份筛选。',
         'selectTitle': '选择一条听记',
@@ -108,10 +102,6 @@ window.__ModuleLoader__.load({
         'lastSync': '上次同步完成',
         'lastSyncNever': '尚未完成同步',
         'lastSyncError': '上次同步错误',
-        'capabilityAudioWhitelist': '原始音频下载权限或组织白名单未满足。请检查应用权限，并向钉钉确认 A1 音频下载业务白名单；其他可读取内容仍可同步。',
-        'capabilityTranscriptRequiresUnionId': '尚未填写操作者 UnionId，当前无法请求完整 ASR。可在设置中可选填写；转写概要仍不是完整逐字稿。',
-        'capabilityTranscriptUnknown': '已填写操作者 UnionId，完整 ASR 的公开权限与适用性仍需实际同步验证。请查看各记录返回的实际转写状态。',
-        'capabilityTranscriptPermissionDenied': '完整 ASR 请求被钉钉拒绝。请检查操作者 UnionId 是否正确，以及该操作者是否有权访问对应听记。',
         'capabilityTranscriptUnavailable': '当前服务不提供完整 ASR 转写。转写概要仅是摘要，界面不会将它当作完整逐字稿。',
         'capabilitySummaryUnavailable': '当前设备或服务不提供 AI 总结，已有其他内容仍可正常查看。',
         'audioSection': '本地音频',
@@ -120,7 +110,9 @@ window.__ModuleLoader__.load({
         'audioPending': '音频尚未同步完成，可稍后刷新或再次同步。',
         'audioFailed': '音频同步失败，请查看同步错误并重试。',
         'audioNeedsWhitelist': '音频下载权限或组织白名单未满足，当前无法下载。',
-        'tabSummary': 'AI 总结',
+        'tabSummary': 'AI 总结原文',
+        'tabChapters': '章节',
+        'chaptersMissing': '暂无章节。钉钉生成章节后，下次同步会显示在这里。',
         'tabTranscript': '完整 ASR',
         'tabTranscriptSummary': '转写概要',
         'summaryMissing': '暂无 AI 总结。',
@@ -142,33 +134,75 @@ window.__ModuleLoader__.load({
         'detailsSection': '记录信息',
         'startedAt': '开始时间',
         'duration': '时长',
-        'category': '自定义分类',
+        'category': '分类',
+        'categoryMeeting': '会议',
+        'categoryInterview': '访谈',
+        'categoryCourse': '课程',
+        'categoryInspiration': '灵感',
+        'categoryOther': '其他',
+        'legacyCategory': '旧分类',
+        'quickCategory': '快捷选择分类',
+        'note': '备注',
+        'addNote': '添加备注',
+        'editNote': '编辑备注',
+        'notePlaceholder': '显示在卡片上的本地备注',
+        'addTags': '添加标签',
+        'editTags': '编辑标签',
+        'openRecord': '打开听记详情',
+        'save': '保存',
+        'cancel': '取消',
         'tags': '标签',
         'speakers': '说话人',
         'tagsPlaceholder': '用逗号分隔多个标签',
-        'categoryPlaceholder': '输入自定义分类',
-        'saveMetadata': '保存分类和标签',
+        'saveMetadata': '保存本地整理',
         'savingMetadata': '正在保存',
         'localFiles': '本机文件路径',
         'localFilesDescription': '以下为本机存储位置，仅供参考，不能从此处直接打开。',
         'fileAudio': '音频',
         'fileTranscript': '完整转写',
         'fileTranscriptSummary': '转写概要',
-        'fileSummary': 'AI 总结',
+        'fileSummary': 'AI 总结原文',
+        'fileSummaryJson': '章节数据',
         'fileMetadata': '元数据',
         'localFilesEmpty': '未提供本机文件路径。',
         'statusLoadFailed': '状态加载失败',
         'listLoadFailed': '记录加载失败',
         'detailLoadFailed': '详情加载失败',
         'refreshFailed': '刷新失败，请重试。',
-        'configureFirst': '请先完成凭据与设备 SN 设置。',
+        'configureFirst': '请先连接个人钉钉账号。',
         'noticeSyncFinished': '同步请求已完成，状态与记录已刷新。',
         'noticeSyncPartial': '同步已结束，但仍有项目失败；请查看记录状态和上次同步错误。',
-        'credentialsEmpty': '请填写至少一项需要保存的连接信息。',
         'backToList': '返回听记列表',
-        'noticeCredentialsSaved': '凭据已保存。',
-        'noticeMetadataSaved': '分类和标签已保存。',
+        'noticeMetadataSaved': '本地分类、标签和备注已保存。',
         'noticeRefreshFinished': '已刷新。',
+        'statsGenerated': '重新总结',
+        'statsActiveDays': '活跃天数',
+        'recordingBars': '近期录音时长',
+        'recordingBarsDescription': '按录音开始日期聚合，显示当前筛选下最近 14 个活跃日。',
+        'activityHeatmap': '录音活跃热力图',
+        'activityHeatmapDescription': '每格代表一天，格内数字为录音条数；完整日期和时长见辅助说明。',
+        'noChartData': '当前筛选下暂无录音活动。',
+        'recordingsUnit': '条',
+        'tabGeneratedSummary': '重新总结',
+        'tabVisualSummary': '图文总结',
+        'resummarize': '重新总结',
+        'startingSummary': '正在新建会话',
+        'summaryPending': '总结会话已受理，正在等待工具保存结果；这不代表总结已完成。',
+        'summaryWaiting': '等待保存',
+        'summaryAccepted': '已在 DINGTALK 工作区新建会话并提交提示词，正在等待总结保存。',
+        'summarySaved': 'AI 总结和图文总结已保存到本机。',
+        'summarySource': '本次总结来源',
+        'summarySourceFallback': '当前没有完整 ASR，将只依据现有概要或钉钉摘要重新整理，不能视为完整录音理解。',
+        'summarySourceMissing': '该记录没有可用于总结的文本，请先同步转写或摘要。',
+        'summarySessionUnavailable': '当前 DSH 版本不支持自动新建总结会话，请升级后再试。',
+        'workspaceUnavailable': '无法读取 DSH 工作区，请升级或重新加载后再试。',
+        'workspaceMissing': '未找到唯一的 DINGTALK 工作区，请先创建后再试。',
+        'workspaceMultiple': '找到多个名为 DINGTALK 的工作区，为避免写入错误位置，已取消操作。',
+        'generatedSummaryMissing': '尚无重新总结结果。点击上方“重新总结”后，结果会保存在本机。',
+        'visualSummaryMissing': '尚无图文总结。',
+        'fileGeneratedSummary': '重新总结 Markdown',
+        'fileGeneratedSummaryJson': '重新总结 JSON',
+        'fileVisualSummary': '图文总结 SVG',
         'unknownValue': '—',
       },
       en: {
@@ -194,34 +228,28 @@ window.__ModuleLoader__.load({
         'rangeIncomplete': 'Select a start and end date',
         'weekdays': ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
         'updateAvailable': 'New version available',
-        'checkDevice': 'Check device',
-        'checkingDevice': 'Checking',
-        'deviceCheckPassed': 'The device is visible to the enterprise app',
-        'deviceCheckNext': 'Device check passed. Use “Sync now” to verify recording API access.',
-        'deviceCheckEmpty': 'DingTalk returned no matching device',
-        'deviceCheckEmptyHelp': 'Check the SN, organization binding, and device API availability.',
-        'deviceCheckFailed': 'Device check failed',
-        'closeSettings': 'Hide settings',
-        'settingsTitle': 'Connect DingTalk Minutes',
-        'settingsDescription': 'Enter your DingTalk Open Platform app credentials and A1/A1 Pro device SN, then sync your minutes to this computer.',
-        'appKey': 'AppKey',
-        'appSecret': 'AppSecret',
-        'deviceSn': 'Device SN',
-        'deviceModel': 'Device model (for device checks)',
-        'deviceModelAuto': 'Auto-detect (recommended)',
-        'deviceModelA1': 'DingTalk A1',
-        'deviceModelA1Pro': 'DingTalk A1 Pro',
-        'unionId': 'Operator UnionId (optional, for full ASR)',
-        'appKeyPlaceholder': 'Leave blank to keep the saved value',
-        'appSecretPlaceholder': 'Leave blank to keep the saved value',
-        'deviceSnPlaceholder': 'Leave blank to keep the saved value',
-        'unionIdPlaceholder': 'UnionId of an authorized operator; blank keeps the saved value',
-        'saveCredentials': 'Save credentials',
-        'savingCredentials': 'Saving',
-        'credentialsSecurity': 'Credentials are written only to the DSH local credential store. Blank fields retain their saved values.',
-        'configurationIncomplete': 'Complete the app credentials and device SN first.',
-        'configurationReady': 'App credentials and device SN are configured.',
-        'snMissing': 'App credentials are configured, but a device SN is still required.',
+        'closeSettings': 'Hide connection card',
+        'settingsTitle': 'Connect your personal DingTalk',
+        'settingsDescription': 'Scan a QR code with your personal DingTalk account to authorize syncing minutes to this computer.',
+        'connectDingTalk': 'Connect DingTalk',
+        'reloginDingTalk': 'Relogin with DingTalk',
+        'startingLogin': 'Starting login',
+        'waitingForQr': 'Scan the QR code with DingTalk to finish logging in.',
+        'validatingLogin': 'Validating your login…',
+        'cancelLogin': 'Cancel login',
+        'cancellingLogin': 'Cancelling',
+        'disconnectDingTalk': 'Disconnect',
+        'disconnecting': 'Disconnecting',
+        'loginCancelled': 'Login was cancelled. You can start again.',
+        'loginReady': 'Your personal DingTalk is connected.',
+        'connectionError': 'DingTalk connection failed',
+        'authMissing': 'No personal DingTalk account is connected.',
+        'authValid': 'Your personal DingTalk account is connected.',
+        'authExpired': 'Your login has expired. Relogin to continue syncing.',
+        'authError': 'There is a problem with the DingTalk connection.',
+        'authExpiresAt': 'Login expires',
+        'authCheckedAt': 'Last checked',
+        'noticeDisconnected': 'Personal DingTalk disconnected. Your local archive is still available.',
         'dataDir': 'Local data directory',
         'automaticSync': 'Background sync interval',
         'automaticSyncDisabled': 'Background automatic sync is off',
@@ -235,7 +263,7 @@ window.__ModuleLoader__.load({
         'minutesUnit': 'min',
         'secondsShort': 'sec',
         'searchLabel': 'Full-text search',
-        'searchPlaceholder': 'Search titles, transcripts, or summaries',
+        'searchPlaceholder': 'Search titles, notes, tags, transcripts, or summaries',
         'categoryLabel': 'Category',
         'allCategories': 'All categories',
         'monthLabel': 'Month',
@@ -251,7 +279,7 @@ window.__ModuleLoader__.load({
         'retry': 'Retry',
         'dismiss': 'Dismiss notification',
         'emptyTitle': 'No minutes synced to this computer yet',
-        'emptyDescription': 'Finish setup and select “Sync now”. Recordings, transcripts, and AI minutes will appear here.',
+        'emptyDescription': 'Connect your personal DingTalk and select “Sync now”. Recordings, transcripts, and AI minutes will appear here.',
         'noResultsTitle': 'No matching minutes',
         'noResultsDescription': 'Try a different search, category, or month filter.',
         'selectTitle': 'Select a minute',
@@ -270,10 +298,6 @@ window.__ModuleLoader__.load({
         'lastSync': 'Last sync completed',
         'lastSyncNever': 'No sync has completed yet',
         'lastSyncError': 'Last sync error',
-        'capabilityAudioWhitelist': 'Audio download permission or the organization allowlist is not satisfied. Check application permissions and confirm the A1 audio allowlist with DingTalk; other readable content can still sync.',
-        'capabilityTranscriptRequiresUnionId': 'No operator UnionId is configured, so full ASR cannot be requested. You can add one in Settings. A transcript summary is not a verbatim transcript.',
-        'capabilityTranscriptUnknown': 'An operator UnionId is configured, but full ASR permission and applicability still need a real sync to verify. Check each record for its actual transcript state.',
-        'capabilityTranscriptPermissionDenied': 'DingTalk denied the full ASR request. Check that the operator UnionId is correct and authorized to access the corresponding minutes.',
         'capabilityTranscriptUnavailable': 'The current service does not provide full ASR transcripts. A transcript summary is only an abstract and is never presented as a full transcript.',
         'capabilitySummaryUnavailable': 'The current device or service does not provide AI summaries. Other available content remains accessible.',
         'audioSection': 'Local audio',
@@ -282,7 +306,9 @@ window.__ModuleLoader__.load({
         'audioPending': 'Audio has not finished syncing. Refresh or sync again later.',
         'audioFailed': 'Audio sync failed. Check the sync error and try again.',
         'audioNeedsWhitelist': 'Audio download permission or the organization allowlist is not satisfied, so audio cannot be downloaded.',
-        'tabSummary': 'AI summary',
+        'tabSummary': 'Original AI minutes',
+        'tabChapters': 'Chapters',
+        'chaptersMissing': 'No chapters are available. Chapters appear after DingTalk generates them and the next sync completes.',
         'tabTranscript': 'Full ASR',
         'tabTranscriptSummary': 'Transcript summary',
         'summaryMissing': 'No AI summary is available.',
@@ -304,33 +330,75 @@ window.__ModuleLoader__.load({
         'detailsSection': 'Minute details',
         'startedAt': 'Started',
         'duration': 'Duration',
-        'category': 'Custom category',
+        'category': 'Category',
+        'categoryMeeting': 'Meeting',
+        'categoryInterview': 'Interview',
+        'categoryCourse': 'Course',
+        'categoryInspiration': 'Inspiration',
+        'categoryOther': 'Other',
+        'legacyCategory': 'Legacy category',
+        'quickCategory': 'Quick category selection',
+        'note': 'Note',
+        'addNote': 'Add note',
+        'editNote': 'Edit note',
+        'notePlaceholder': 'Local note shown on the card',
+        'addTags': 'Add tags',
+        'editTags': 'Edit tags',
+        'openRecord': 'Open minute details',
+        'save': 'Save',
+        'cancel': 'Cancel',
         'tags': 'Tags',
         'speakers': 'Speakers',
         'tagsPlaceholder': 'Separate multiple tags with commas',
-        'categoryPlaceholder': 'Enter a custom category',
-        'saveMetadata': 'Save category and tags',
+        'saveMetadata': 'Save local organization',
         'savingMetadata': 'Saving',
         'localFiles': 'Local file paths',
         'localFilesDescription': 'These local paths are informational and cannot be opened directly from this panel.',
         'fileAudio': 'Audio',
         'fileTranscript': 'Full transcript',
         'fileTranscriptSummary': 'Transcript summary',
-        'fileSummary': 'AI summary',
+        'fileSummary': 'Original AI minutes',
+        'fileSummaryJson': 'Chapter data',
         'fileMetadata': 'Metadata',
         'localFilesEmpty': 'No local file paths were provided.',
         'statusLoadFailed': 'Could not load status',
         'listLoadFailed': 'Could not load minutes',
         'detailLoadFailed': 'Could not load minute details',
         'refreshFailed': 'Refresh failed. Try again.',
-        'configureFirst': 'Finish credential and device SN setup first.',
+        'configureFirst': 'Connect your personal DingTalk account first.',
         'noticeSyncFinished': 'The sync request finished. Status and records have been refreshed.',
         'noticeSyncPartial': 'Sync finished with incomplete items. Check record states and the latest sync error.',
-        'credentialsEmpty': 'Enter at least one connection value to save.',
         'backToList': 'Back to minutes list',
-        'noticeCredentialsSaved': 'Credentials saved.',
-        'noticeMetadataSaved': 'Category and tags saved.',
+        'noticeMetadataSaved': 'Local category, tags, and note saved.',
         'noticeRefreshFinished': 'Refreshed.',
+        'statsGenerated': 'Regenerated',
+        'statsActiveDays': 'Active days',
+        'recordingBars': 'Recent recording duration',
+        'recordingBarsDescription': 'Grouped by recording start date, showing the latest 14 active days in the current filters.',
+        'activityHeatmap': 'Recording activity',
+        'activityHeatmapDescription': 'Each cell is one day. Numbers show recording counts; full dates and durations are available as accessible labels.',
+        'noChartData': 'No recording activity matches the current filters.',
+        'recordingsUnit': 'recordings',
+        'tabGeneratedSummary': 'Regenerated',
+        'tabVisualSummary': 'Visual summary',
+        'resummarize': 'Regenerate summary',
+        'startingSummary': 'Creating session',
+        'summaryPending': 'The session accepted the prompt. Waiting for the tool to save results; this does not mean generation is complete.',
+        'summaryWaiting': 'Waiting to save',
+        'summaryAccepted': 'A new DINGTALK workspace session accepted the prompt. Waiting for the summary to be saved.',
+        'summarySaved': 'The AI summary and visual summary have been saved locally.',
+        'summarySource': 'Summary source',
+        'summarySourceFallback': 'Full ASR is unavailable. This will reorganize only the existing abstract or DingTalk summary, not provide a full understanding of the recording.',
+        'summarySourceMissing': 'This record has no text available for summarization. Sync a transcript or summary first.',
+        'summarySessionUnavailable': 'This DSH version cannot create summary sessions automatically. Upgrade and try again.',
+        'workspaceUnavailable': 'Could not read DSH workspaces. Upgrade or reload and try again.',
+        'workspaceMissing': 'No unique DINGTALK workspace was found. Create one and try again.',
+        'workspaceMultiple': 'Multiple workspaces are named DINGTALK. The operation was cancelled to avoid using the wrong one.',
+        'generatedSummaryMissing': 'No regenerated summary yet. Select “Regenerate summary” above to save one locally.',
+        'visualSummaryMissing': 'No visual summary is available.',
+        'fileGeneratedSummary': 'Regenerated Markdown',
+        'fileGeneratedSummaryJson': 'Regenerated JSON',
+        'fileVisualSummary': 'Visual summary SVG',
         'unknownValue': '—',
       },
     };
@@ -366,6 +434,20 @@ window.__ModuleLoader__.load({
       }
       .dtm-heading { display: flex; align-items: center; gap: 14px; min-width: 0; }
       .dtm-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .dtm-version-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border: 1px solid var(--dsw-alias-border-l2);
+        border-radius: 999px;
+        color: var(--dsw-alias-label-secondary);
+        background: var(--dsw-alias-bg-layer-2);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
       .dtm-range-select {
         appearance: none;
         padding: 3px 10px;
@@ -525,6 +607,7 @@ window.__ModuleLoader__.load({
       .dtm-list-item { border-bottom: 1px solid var(--dsw-alias-border-l1); }
       .dtm-list-item:last-child { border-bottom: 0; }
       .dtm-record {
+        position: relative;
         display: block;
         width: 100%;
         padding: 14px 15px;
@@ -540,9 +623,33 @@ window.__ModuleLoader__.load({
         border-left-color: var(--dsw-alias-brand-primary);
         background: var(--dsw-alias-bg-layer-2);
       }
+      .dtm-record-open {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+      }
+      .dtm-record-content { position: relative; z-index: 1; pointer-events: none; }
+      .dtm-record-content button, .dtm-record-content input,
+      .dtm-record-content select, .dtm-record-content form { pointer-events: auto; }
+      .dtm-record-title-row { display: flex; align-items: flex-start; gap: 6px; min-width: 0; margin-bottom: 5px; }
+      .dtm-record-title-row .dtm-record-title { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+      .dtm-note-button { flex: 0 0 auto; }
+      .dtm-inline-editor { display: flex; align-items: center; flex: 1 1 100%; gap: 6px; width: 100%; min-width: 0; margin: 3px 0 6px; }
+      .dtm-inline-editor .dtm-input { flex: 1 1 160px; min-width: 0; }
+      .dtm-inline-editor-actions { display: flex; flex: 0 0 auto; gap: 4px; }
       .dtm-record-title { display: block; margin-bottom: 5px; font-weight: 600; overflow-wrap: anywhere; }
-      .dtm-record-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 7px; color: var(--dsw-alias-label-secondary); font-size: 12px; }
+      .dtm-record-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 7px; color: var(--dsw-alias-label-secondary); font-size: 12px; }
       .dtm-category { color: var(--dsw-alias-brand-primary); }
+      .dtm-category-select { width: auto; min-height: 22px; padding: 0 4px; border: 0; color: var(--dsw-alias-brand-primary); background: transparent; font-size: 11px; cursor: pointer; }
+      .dtm-tags-trigger { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 24px; margin: 3px 0; padding: 0; border: 0; color: var(--dsw-alias-label-secondary); background: transparent; text-align: left; }
+      .dtm-tag { display: inline-flex; max-width: 100%; padding: 1px 6px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 999px; background: var(--dsw-alias-bg-layer-1); font-size: 10px; overflow-wrap: anywhere; }
+      .dtm-tags-empty { color: var(--dsw-alias-brand-primary); font-size: 11px; }
       .dtm-preview {
         display: -webkit-box;
         margin: 7px 0 0;
@@ -580,6 +687,7 @@ window.__ModuleLoader__.load({
       .dtm-detail-section { margin-top: 20px; }
       .dtm-detail-section:first-child { margin-top: 0; }
       .dtm-audio { display: block; width: 100%; margin-top: 10px; accent-color: var(--dsw-alias-brand-primary); }
+      .dtm-audio-meta { display: flex; justify-content: flex-end; margin-top: 5px; color: var(--dsw-alias-label-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
       .dtm-tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--dsw-alias-border-l2); }
       .dtm-tab {
         flex: 0 0 auto;
@@ -611,6 +719,7 @@ window.__ModuleLoader__.load({
       .dtm-info-term { color: var(--dsw-alias-label-secondary); font-size: 12px; }
       .dtm-info-value { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
       .dtm-edit-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 10px; margin-top: 12px; }
+      .dtm-edit-note { grid-column: 1 / -1; }
       .dtm-edit-button { margin-top: 12px; }
       .dtm-file-list { margin: 10px 0 0; padding: 0; list-style: none; }
       .dtm-file-row { display: grid; grid-template-columns: minmax(90px, 0.28fr) minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--dsw-alias-border-l1); font-size: 12px; }
@@ -642,6 +751,46 @@ window.__ModuleLoader__.load({
         white-space: nowrap;
         border: 0;
       }
+      .dtm-overview { display: grid; grid-template-columns: minmax(230px, 0.78fr) minmax(280px, 1.05fr) minmax(320px, 1.17fr); gap: 10px; margin-bottom: 14px; }
+      .dtm-metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .dtm-chart { min-width: 0; padding: 14px; }
+      .dtm-chart-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+      .dtm-chart-title { margin: 0; font-size: 13px; font-weight: 650; }
+      .dtm-chart-meta { color: var(--dsw-alias-label-secondary); font-size: 10px; white-space: nowrap; }
+      .dtm-chart-empty { min-height: 120px; margin: 0; display: grid; place-items: center; color: var(--dsw-alias-label-secondary); font-size: 12px; text-align: center; }
+      .dtm-bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); align-items: end; gap: 3px; min-height: 150px; }
+      .dtm-bar-column { display: grid; grid-template-rows: 18px 104px 18px; align-items: end; min-width: 0; text-align: center; }
+      .dtm-bar-value { overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 9px; line-height: 14px; white-space: nowrap; }
+      .dtm-bar-track { display: flex; align-items: flex-end; justify-content: center; height: 104px; }
+      .dtm-bar-fill { display: block; width: min(16px, 72%); min-height: 5px; border-radius: 4px 4px 2px 2px; background: var(--dsw-alias-brand-primary); }
+      .dtm-bar-day { overflow: hidden; color: var(--dsw-alias-label-tertiary); font-size: 8px; line-height: 14px; white-space: nowrap; }
+      .dtm-heatmap { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; justify-content: start; gap: 4px; min-height: 122px; }
+      .dtm-heat-cell { display: grid; place-items: center; min-width: 0; border-radius: 3px; color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-layer-2); font-size: 8px; line-height: 1; font-variant-numeric: tabular-nums; }
+      .dtm-heat-0 { background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 10%, var(--dsw-alias-bg-layer-2)); box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l1); }
+      .dtm-heat-1 { color: var(--dsw-alias-label-primary-foreground); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, var(--dsw-alias-bg-layer-2)); }
+      .dtm-heat-2 { color: var(--dsw-alias-label-primary-foreground); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 55%, var(--dsw-alias-bg-layer-2)); }
+      .dtm-heat-3 { color: var(--dsw-alias-label-primary-foreground); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 75%, var(--dsw-alias-bg-layer-2)); }
+      .dtm-heat-4 { color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-brand-primary); }
+      .dtm-heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 8px; color: var(--dsw-alias-label-tertiary); font-size: 9px; }
+      .dtm-heat-legend .dtm-heat-cell { width: 12px; height: 12px; }
+      .dtm-list-filters { display: grid; gap: 10px; padding: 12px; border-bottom: 1px solid var(--dsw-alias-border-l1); }
+      .dtm-category-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+      .dtm-category-chip { min-height: 25px; padding: 2px 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 999px; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-layer-2); font-size: 11px; }
+      .dtm-category-chip-active { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-button-primary-fill); }
+      .dtm-filter-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+      .dtm-filter-row > .dtm-select { flex: 1 1 45%; min-width: 0; }
+      .dtm-filter-row .dtm-dp { flex: 1 1 55%; min-width: 0; }
+      .dtm-filter-row .dtm-dp-trigger { width: 100%; min-width: 0; }
+      .dtm-filter-row .dtm-dp-half { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .dtm-detail-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .dtm-detail-title-row .dtm-detail-heading { min-width: 0; }
+      .dtm-summary-button { flex: 0 0 auto; }
+      .dtm-summary-status { padding: 10px 12px; border-radius: 8px; background: var(--dsw-alias-bg-layer-2); }
+      .dtm-summary-source, .dtm-summary-fallback, .dtm-summary-pending, .dtm-summary-saved { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+      .dtm-summary-fallback, .dtm-summary-pending { margin-top: 4px; color: var(--dsw-alias-label-secondary); }
+      .dtm-summary-saved { margin-top: 4px; color: var(--dsw-alias-state-success-primary); }
+      .dtm-summary-status .dtm-alert { margin: 8px 0 0; }
+      .dtm-visual-summary { display: block; width: 100%; height: auto; margin-top: 12px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: #f4f5f2; }
       @media (max-width: 1100px) {
         .dtm-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .dtm-settings-grid { grid-template-columns: 1fr; }
@@ -649,6 +798,8 @@ window.__ModuleLoader__.load({
         .dtm-clear-button { grid-column: 1 / -1; justify-self: start; }
       }
       @media (max-width: 899px) {
+        .dtm-overview { grid-template-columns: minmax(0, 1fr); }
+        .dtm-metric-grid { grid-column: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .dtm-workspace { grid-template-columns: minmax(0, 1fr); }
         .dtm-detail-panel { min-height: 250px; }
         .dtm-workspace.dtm-has-detail .dtm-list-panel { display: none; }
@@ -661,10 +812,14 @@ window.__ModuleLoader__.load({
         .dtm-actions { width: 100%; }
         .dtm-actions .dtm-button-primary { flex: 1; }
         .dtm-title { font-size: 21px; }
+        .dtm-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .dtm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .dtm-toolbar { grid-template-columns: minmax(0, 1fr); }
         .dtm-clear-button { grid-column: auto; }
         .dtm-info-grid, .dtm-edit-grid { grid-template-columns: minmax(0, 1fr); }
+        .dtm-inline-editor { align-items: stretch; flex-wrap: wrap; }
+        .dtm-inline-editor .dtm-input { flex-basis: 100%; }
+        .dtm-inline-editor-actions { width: 100%; }
         .dtm-file-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
         .dtm-alert { flex-direction: column; }
       }
@@ -754,6 +909,7 @@ window.__ModuleLoader__.load({
       body:not([data-ds-dark-theme]) .dtm-stat { border-radius: 8px; box-shadow: var(--dsw-shadow-lv1, none); }
       .dtm-stat-label { color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 600; }
       .dtm-stat-value { margin-top: 0; font-size: 20px; line-height: 26px; font-weight: 600; }
+      .dtm-stat-duration { font-size: 16px; letter-spacing: -0.2px; white-space: nowrap; }
       .dtm-toolbar { align-items: center; gap: 8px; margin-bottom: 10px; padding: 10px 12px; }
       .dtm-toolbar .dtm-field { gap: 0; }
       .dtm-toolbar .dtm-label {
@@ -818,7 +974,12 @@ window.__ModuleLoader__.load({
         border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, transparent);
         background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-layer-1));
       }
+      .dtm-record-title-row { margin-bottom: 4px; }
       .dtm-record-title { margin-bottom: 4px; font-size: 13px; line-height: 1.45; font-weight: 600; }
+      .dtm-record-title-row .dtm-record-title { margin-bottom: 0; }
+      .dtm-note-button { min-height: 22px; padding: 1px 7px; font-size: 10px; }
+      .dtm-inline-editor .dtm-input { min-height: 26px; padding: 3px 7px; font-size: 11px; }
+      .dtm-inline-editor-actions .dtm-button { min-height: 24px; }
       .dtm-record-meta { gap: 3px 8px; margin-bottom: 5px; color: var(--dsw-alias-label-tertiary); font-size: 11px; }
       .dtm-category {
         display: inline-flex;
@@ -828,6 +989,10 @@ window.__ModuleLoader__.load({
         background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);
         font-size: 10px;
       }
+      .dtm-category-select { min-height: 20px; padding: 0 5px; line-height: 18px; }
+      .dtm-tags-trigger { margin: 4px 0 2px; }
+      .dtm-tag { border-color: var(--dsw-alias-border-l2); color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-layer-2); }
+      .dtm-tags-empty { color: var(--dsw-alias-brand-text); }
       .dtm-preview { margin-top: 6px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.55; }
       .dtm-badges { gap: 8px; margin-top: 6px; }
       .dtm-badge {
@@ -872,14 +1037,45 @@ window.__ModuleLoader__.load({
       .dtm-tab:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
       .dtm-tab-active, .dtm-tab-active:hover { border: 0; color: var(--dsw-alias-label-primary-foreground); background: var(--dsw-alias-button-primary-fill); }
       .dtm-transcript {
-        max-height: 320px;
+        max-height: min(560px, 60vh);
         margin-top: 10px;
         padding: 12px 14px;
         border-radius: 8px;
         background: var(--dsw-alias-bg-layer-2);
         font-size: 13px;
         line-height: 1.55;
+        white-space: normal;
       }
+      .dtm-markdown { color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+      .dtm-markdown > :first-child { margin-top: 0; }
+      .dtm-markdown > :last-child { margin-bottom: 0; }
+      .dtm-markdown h1, .dtm-markdown h2, .dtm-markdown h3, .dtm-markdown h4, .dtm-markdown h5, .dtm-markdown h6 {
+        margin: 20px 0 9px;
+        color: var(--dsw-alias-label-primary);
+        font-weight: 650;
+        line-height: 1.4;
+      }
+      .dtm-markdown h1 { font-size: 20px; }
+      .dtm-markdown h2 { padding-bottom: 6px; border-bottom: 1px solid var(--dsw-alias-border-l1); font-size: 17px; }
+      .dtm-markdown h3 { font-size: 15px; }
+      .dtm-markdown h4, .dtm-markdown h5, .dtm-markdown h6 { font-size: 13px; }
+      .dtm-markdown p { margin: 0 0 12px; line-height: 1.8; }
+      .dtm-markdown strong { color: var(--dsw-alias-label-primary); font-weight: 650; }
+      .dtm-markdown ul, .dtm-markdown ol { margin: 0 0 14px; padding-left: 23px; }
+      .dtm-markdown li { margin: 5px 0; padding-left: 2px; line-height: 1.7; }
+      .dtm-markdown li::marker { color: var(--dsw-alias-brand-primary); }
+      .dtm-markdown blockquote { margin: 0 0 14px; padding: 8px 12px; border-left: 3px solid var(--dsw-alias-brand-primary); border-radius: 0 7px 7px 0; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); }
+      .dtm-markdown blockquote p { margin: 0; }
+      .dtm-markdown a { color: var(--dsw-alias-brand-primary); text-decoration: underline; text-underline-offset: 2px; }
+      .dtm-markdown code { padding: 1px 5px; border-radius: 4px; background: var(--dsw-alias-bg-layer-1); font-family: var(--dsw-font-family-mono, ui-monospace, monospace); font-size: 0.92em; }
+      .dtm-markdown-code { margin: 0 0 14px; padding: 12px; overflow: auto; border: 1px solid var(--dsw-alias-border-l1); border-radius: 7px; background: var(--dsw-alias-bg-layer-1); white-space: pre-wrap; }
+      .dtm-markdown-code code { padding: 0; background: transparent; }
+      .dtm-markdown hr { margin: 18px 0; border: 0; border-top: 1px solid var(--dsw-alias-border-l1); }
+      .dtm-markdown-table-wrap { margin: 0 0 14px; overflow-x: auto; border: 1px solid var(--dsw-alias-border-l1); border-radius: 7px; }
+      .dtm-markdown table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+      .dtm-markdown th, .dtm-markdown td { min-width: 90px; padding: 8px 10px; border-bottom: 1px solid var(--dsw-alias-border-l1); text-align: left; vertical-align: top; }
+      .dtm-markdown th { background: var(--dsw-alias-bg-layer-1); font-weight: 650; }
+      .dtm-markdown tr:last-child td { border-bottom: 0; }
       .dtm-missing { padding: 16px 0; font-size: 12px; }
       .dtm-info-grid { gap: 8px 16px; margin-top: 8px; }
       .dtm-info-term { font-size: 11px; }
@@ -975,6 +1171,8 @@ window.__ModuleLoader__.load({
         .dtm-toolbar { grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(120px, 0.45fr)); }
       }
       @media (max-width: 899px) {
+        .dtm-overview { grid-template-columns: minmax(0, 1fr); }
+        .dtm-metric-grid { grid-column: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .dtm-workspace { grid-template-columns: minmax(0, 1fr); }
       }
       @media (max-width: 620px) {
@@ -991,6 +1189,8 @@ window.__ModuleLoader__.load({
         .dtm-clear-button { grid-column: 1 / -1; justify-self: start; }
       }
       @container dtm (max-width: 899px) {
+        .dtm-overview { grid-template-columns: minmax(0, 1fr); }
+        .dtm-metric-grid { grid-column: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .dtm-workspace { grid-template-columns: minmax(0, 1fr); }
         .dtm-detail-panel { min-height: 250px; }
         .dtm-workspace.dtm-has-detail .dtm-list-panel { display: none; }
@@ -1002,10 +1202,14 @@ window.__ModuleLoader__.load({
         .dtm-actions { width: 100%; }
         .dtm-actions .dtm-button-primary { flex: 1; }
         .dtm-title { font-size: 19px; }
+        .dtm-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .dtm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .dtm-toolbar { grid-template-columns: minmax(0, 1fr); }
         .dtm-clear-button { grid-column: auto; }
         .dtm-info-grid, .dtm-edit-grid { grid-template-columns: minmax(0, 1fr); }
+        .dtm-inline-editor { align-items: stretch; flex-wrap: wrap; }
+        .dtm-inline-editor .dtm-input { flex-basis: 100%; }
+        .dtm-inline-editor-actions { width: 100%; }
         .dtm-file-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
         .dtm-alert { flex-direction: column; }
         .dtm-detail-content { padding: 14px; }
@@ -1052,9 +1256,20 @@ window.__ModuleLoader__.load({
       return Array.isArray(value) ? value : [];
     }
 
+    function sanitizeError(error) {
+      const raw = error && typeof error.message === 'string' && error.message
+        ? error.message
+        : String(error || 'Unknown error');
+      return raw
+        .replace(/\u001B\[[0-?]*[ -/]*[@-~]/g, '')
+        .replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 500) || 'Unknown error';
+    }
+
     function messageOf(error) {
-      if (error && typeof error.message === 'string' && error.message) return error.message;
-      return String(error || 'Unknown error');
+      return sanitizeError(error);
     }
 
     function validDate(value) {
@@ -1086,13 +1301,171 @@ window.__ModuleLoader__.load({
       return hours > 0 ? `${hours}:${mm}:${ss}` : `${minutes}:${ss}`;
     }
 
+    function plainTextPreview(value) {
+      return String(value || '')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/!\[([^\[\]]*)\]\([^\[\]\(\)\s]+\)/g, '$1')
+        .replace(/\[([^\[\]]+)\]\([^\[\]\(\)\s]+\)/g, '$1')
+        .replace(/^\s*#{1,6}\s+/gm, '')
+        .replace(/^\s*>\s?/gm, '')
+        .replace(/^\s*(?:[-+*]|\d+[.)])\s+/gm, '')
+        .replace(/^\s*\|?[\s:|-]+\|?\s*$/gm, ' ')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/__([^_]+)__/g, '$1')
+        .replace(/~~([^~]+)~~/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/\|/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 240);
+    }
+
+    function markdownInline(text) {
+      const nodes = [];
+      const pattern = /(!?\[[^\[\]]*\]\([^\[\]\(\)\s]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|`[^`\n]+`|\*[^*\n]+\*|_[^_\n]+_)/g;
+      let offset = 0;
+      for (const match of text.matchAll(pattern)) {
+        if (match.index > offset) nodes.push(text.slice(offset, match.index));
+        const token = match[0];
+        const key = `inline-${match.index}`;
+        if (token.startsWith('**') || token.startsWith('__')) {
+          nodes.push(h('strong', { key }, token.slice(2, -2)));
+        } else if (token.startsWith('~~')) {
+          nodes.push(h('del', { key }, token.slice(2, -2)));
+        } else if (token.startsWith('`')) {
+          nodes.push(h('code', { key }, token.slice(1, -1)));
+        } else if (token.startsWith('*') || token.startsWith('_')) {
+          nodes.push(h('em', { key }, token.slice(1, -1)));
+        } else {
+          const link = /^(!?)\[([^\[\]]*)\]\(([^\[\]\(\)\s]+)\)$/.exec(token);
+          const label = link?.[2] || token;
+          if (link?.[1] === '!') {
+            nodes.push(label);
+          } else if (link && /^https?:\/\//i.test(link[3])) {
+            nodes.push(h('a', { key, href: link[3], target: '_blank', rel: 'noreferrer noopener' }, label));
+          } else {
+            nodes.push(label);
+          }
+        }
+        offset = match.index + token.length;
+      }
+      if (offset < text.length) nodes.push(text.slice(offset));
+      return nodes;
+    }
+
+    function markdownTableCells(line) {
+      const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+      return trimmed.split('|').map((cell) => cell.trim());
+    }
+
+    function isMarkdownTableSeparator(line) {
+      const cells = markdownTableCells(line);
+      return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+    }
+
+    function MarkdownView(props) {
+      const lines = String(props.text || '').replace(/\r\n?/g, '\n').split('\n');
+      const blocks = [];
+      let paragraph = [];
+      let index = 0;
+      let key = 0;
+      const flushParagraph = () => {
+        if (!paragraph.length) return;
+        blocks.push(h('p', { key: `p-${key++}` }, markdownInline(paragraph.join(' '))));
+        paragraph = [];
+      };
+      while (index < lines.length) {
+        const line = lines[index];
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushParagraph();
+          index += 1;
+          continue;
+        }
+        if (/^\s*```/.test(line)) {
+          flushParagraph();
+          const code = [];
+          index += 1;
+          while (index < lines.length && !/^\s*```/.test(lines[index])) {
+            code.push(lines[index]);
+            index += 1;
+          }
+          if (index < lines.length) index += 1;
+          blocks.push(h('pre', { className: 'dtm-markdown-code', key: `code-${key++}` }, h('code', null, code.join('\n'))));
+          continue;
+        }
+        const heading = /^\s*(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+        if (heading) {
+          flushParagraph();
+          blocks.push(h(`h${heading[1].length}`, { key: `heading-${key++}` }, markdownInline(heading[2])));
+          index += 1;
+          continue;
+        }
+        if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+          flushParagraph();
+          blocks.push(h('hr', { key: `hr-${key++}` }));
+          index += 1;
+          continue;
+        }
+        if (/^\s*>/.test(line)) {
+          flushParagraph();
+          const quote = [];
+          while (index < lines.length && /^\s*>/.test(lines[index])) {
+            quote.push(lines[index].replace(/^\s*>\s?/, ''));
+            index += 1;
+          }
+          blocks.push(h('blockquote', { key: `quote-${key++}` }, h('p', null, markdownInline(quote.join(' ')))));
+          continue;
+        }
+        const list = /^\s*([-+*]|\d+[.)])\s+(.+)$/.exec(line);
+        if (list) {
+          flushParagraph();
+          const ordered = /^\d/.test(list[1]);
+          const items = [];
+          while (index < lines.length) {
+            const item = /^\s*([-+*]|\d+[.)])\s+(.+)$/.exec(lines[index]);
+            if (!item || /^\d/.test(item[1]) !== ordered) break;
+            items.push(item[2]);
+            index += 1;
+          }
+          blocks.push(h(ordered ? 'ol' : 'ul', { key: `list-${key++}` }, items.map((item, itemIndex) => h('li', { key: `item-${itemIndex}` }, markdownInline(item)))));
+          continue;
+        }
+        if (line.includes('|') && index + 1 < lines.length && isMarkdownTableSeparator(lines[index + 1])) {
+          flushParagraph();
+          const headers = markdownTableCells(line);
+          const rows = [];
+          index += 2;
+          while (index < lines.length && lines[index].includes('|') && lines[index].trim()) {
+            rows.push(markdownTableCells(lines[index]));
+            index += 1;
+          }
+          blocks.push(h('div', { className: 'dtm-markdown-table-wrap', key: `table-${key++}` },
+            h('table', null,
+              h('thead', null, h('tr', null, headers.map((cell, cellIndex) => h('th', { key: `th-${cellIndex}` }, markdownInline(cell))))),
+              h('tbody', null, rows.map((row, rowIndex) => h('tr', { key: `row-${rowIndex}` }, row.map((cell, cellIndex) => h('td', { key: `td-${cellIndex}` }, markdownInline(cell)))))),
+            ),
+          ));
+          continue;
+        }
+        paragraph.push(trimmed);
+        index += 1;
+      }
+      flushParagraph();
+      return h('div', { className: `dtm-markdown${props.className ? ` ${props.className}` : ''}` }, blocks);
+    }
+
     function formatLongDuration(value, t) {
       const totalSeconds = Math.max(0, Math.round((Number(value) || 0) / 1000));
       const hours = Math.floor(totalSeconds / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
-      if (hours > 0) return `${hours} ${t('hoursShort')} ${minutes} ${t('minutesUnit')}`;
-      if (minutes > 0) return `${minutes} ${t('minutesUnit')}`;
-      return `${totalSeconds} ${t('secondsShort')}`;
+      const seconds = totalSeconds % 60;
+      const parts = [];
+      if (hours > 0) parts.push(`${hours} ${t('hoursShort')}`);
+      if (minutes > 0 || hours > 0) parts.push(`${minutes} ${t('minutesUnit')}`);
+      if (seconds > 0 || parts.length === 0) parts.push(`${seconds} ${t('secondsShort')}`);
+      return parts.join(' ');
     }
 
     function formatNumber(value, language, fallback, hasStatus) {
@@ -1230,10 +1603,86 @@ window.__ModuleLoader__.load({
       return h('span', { className: `dtm-badge${props.tone ? ` dtm-badge-${props.tone}` : ''}` }, props.label);
     }
 
+    const CATEGORY_TRANSLATION_KEYS = {
+      '未分类': 'uncategorized',
+      '会议': 'categoryMeeting',
+      '访谈': 'categoryInterview',
+      '课程': 'categoryCourse',
+      '灵感': 'categoryInspiration',
+      '其他': 'categoryOther',
+    };
+
+    function categoryText(value, t) {
+      const key = CATEGORY_TRANSLATION_KEYS[value];
+      return key ? t(key) : value || t('uncategorized');
+    }
+
+    function categoryOptions(fixedCategories, current, t) {
+      const fixed = asArray(fixedCategories).filter((item) => typeof item === 'string');
+      const options = fixed.map((value) => h('option', { key: value, value }, categoryText(value, t)));
+      if (current && !fixed.includes(current)) {
+        options.push(h('option', { key: current, value: current, disabled: true }, `${t('legacyCategory')}: ${current}`));
+      }
+      return options;
+    }
+
+    function InlineMetadataEditor(props) {
+      const [draft, setDraft] = React.useState(props.initialValue);
+      const [submitting, setSubmitting] = React.useState(false);
+      const inputRef = React.useRef(null);
+      const busy = submitting || props.pending;
+      const inputId = `${props.id}-input`;
+      React.useEffect(() => {
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }, []);
+
+      async function submit(event) {
+        event.preventDefault();
+        if (busy) return;
+        setSubmitting(true);
+        const succeeded = await props.onSave(draft);
+        setSubmitting(false);
+        if (succeeded) props.onDone();
+      }
+
+      return h('form', {
+        className: 'dtm-inline-editor',
+        onSubmit: submit,
+        'aria-busy': busy,
+        onKeyDown: (event) => {
+          if (event.key === 'Escape' && !busy) {
+            event.preventDefault();
+            props.onCancel();
+          }
+        },
+      },
+        h('label', { className: 'dtm-sr-only', htmlFor: inputId }, props.label),
+        h('input', {
+          ref: inputRef,
+          id: inputId,
+          className: 'dtm-input',
+          type: 'text',
+          value: draft,
+          maxLength: props.maxLength,
+          placeholder: props.placeholder,
+          disabled: busy,
+          onChange: (event) => setDraft(event.target.value),
+        }),
+        h('div', { className: 'dtm-inline-editor-actions' },
+          h('button', { type: 'submit', className: 'dtm-button dtm-button-small', disabled: busy }, busy ? props.t('savingMetadata') : props.t('save')),
+          h('button', { type: 'button', className: 'dtm-button dtm-button-small', disabled: busy, onClick: props.onCancel }, props.t('cancel')),
+        ),
+      );
+    }
+
     function RecordRow(props) {
       const record = props.record;
       const t = props.t;
       const selected = props.selected;
+      const [editor, setEditor] = React.useState(null);
+      const noteTriggerRef = React.useRef(null);
+      const tagsTriggerRef = React.useRef(null);
       const audioKind = stateKind(record.audioState);
       const titleId = `dtm-${record.id}-title`;
       const metaId = `dtm-${record.id}-meta`;
@@ -1245,6 +1694,9 @@ window.__ModuleLoader__.load({
       const showAudio = record.hasAudio || audioKind === 'whitelist' || audioKind === 'error';
       const showTranscript = record.hasTranscript || record.hasTranscriptSummary;
       const showSummary = record.hasSummary;
+      const displayTitle = record.note || record.title || t('untitled');
+      const tags = stringList(record.tags);
+      const currentCategory = record.category || '未分类';
       const statusText = [
         record.hasAudio ? t('audioReady') : audioKind === 'whitelist' ? t('audioWhitelist') : t('audioMissing'),
         record.hasTranscript ? t('transcriptReady') : record.hasTranscriptSummary ? t('transcriptSummaryOnly') : t('transcriptNone'),
@@ -1252,36 +1704,107 @@ window.__ModuleLoader__.load({
         record.syncError ? `${t('syncError')}: ${record.syncError}` : '',
       ].filter(Boolean).join(', ');
       const describedBy = [metaId, statusId, ...(record.preview ? [previewId] : [])].join(' ');
+
+      function closeEditor(kind) {
+        setEditor(null);
+        setTimeout(() => {
+          const ref = kind === 'note' ? noteTriggerRef : tagsTriggerRef;
+          ref.current?.focus();
+        }, 0);
+      }
+
+      async function saveNote(value) {
+        return props.onSaveMetadata(record.id, { note: value });
+      }
+
+      async function saveTags(value) {
+        return props.onSaveMetadata(record.id, { tags: parseTags(value) });
+      }
+
       return h('li', { className: 'dtm-list-item' },
-        h('button', {
-          type: 'button',
-          className: `dtm-record${selected ? ' dtm-record-selected' : ''}`,
-          onClick: () => props.onSelect(record.id),
-          'aria-current': selected ? 'true' : undefined,
-          'aria-labelledby': titleId,
-          'aria-describedby': describedBy,
-        },
-          h('span', { className: 'dtm-record-title', id: titleId }, record.title || t('untitled')),
-          h('span', { className: 'dtm-record-meta', id: metaId },
-            h('time', { dateTime: record.startedAt || undefined }, formatDate(record.startedAt, props.language, t('unknownValue'))),
-            h('span', null, formatClockDuration(record.durationMs)),
-            h('span', { className: 'dtm-category' }, record.category || t('uncategorized')),
+        h('article', { className: `dtm-record${selected ? ' dtm-record-selected' : ''}`, 'aria-busy': props.pending },
+          h('button', {
+            type: 'button',
+            className: 'dtm-record-open',
+            onClick: () => props.onSelect(record.id),
+            'aria-current': selected ? 'true' : undefined,
+            'aria-labelledby': titleId,
+            'aria-describedby': describedBy,
+          }),
+          h('div', { className: 'dtm-record-content' },
+            h('div', { className: 'dtm-record-title-row' },
+              h('span', { className: editor === 'note' ? 'dtm-sr-only' : 'dtm-record-title', id: titleId }, displayTitle),
+              editor === 'note' ? h(InlineMetadataEditor, {
+                id: `dtm-${record.id}-note`,
+                label: t('editNote'),
+                initialValue: record.note || '',
+                maxLength: 120,
+                placeholder: t('notePlaceholder'),
+                pending: props.pending,
+                onSave: saveNote,
+                onDone: () => closeEditor('note'),
+                onCancel: () => closeEditor('note'),
+                t,
+              }) : h('button', {
+                ref: noteTriggerRef,
+                type: 'button',
+                className: 'dtm-button dtm-button-small dtm-note-button',
+                disabled: props.pending,
+                onClick: () => setEditor('note'),
+              }, record.note ? t('editNote') : t('addNote')),
+            ),
+            h('span', { className: 'dtm-record-meta', id: metaId },
+              h('time', { dateTime: record.startedAt || undefined }, formatDate(record.startedAt, props.language, t('unknownValue'))),
+              h('span', null, formatClockDuration(record.durationMs)),
+              h('select', {
+                className: 'dtm-category dtm-category-select',
+                value: currentCategory,
+                disabled: props.pending,
+                'aria-label': `${t('quickCategory')}: ${displayTitle}`,
+                onChange: (event) => { void props.onSaveMetadata(record.id, { category: event.target.value }); },
+              }, categoryOptions(props.fixedCategories, currentCategory, t)),
+            ),
+            h('span', { className: 'dtm-sr-only', id: statusId }, statusText),
+            editor === 'tags' ? h(InlineMetadataEditor, {
+              id: `dtm-${record.id}-tags`,
+              label: t('editTags'),
+              initialValue: tags.join(', '),
+              placeholder: t('tagsPlaceholder'),
+              pending: props.pending,
+              onSave: saveTags,
+              onDone: () => closeEditor('tags'),
+              onCancel: () => closeEditor('tags'),
+              t,
+            }) : h('button', {
+              ref: tagsTriggerRef,
+              type: 'button',
+              className: 'dtm-tags-trigger',
+              disabled: props.pending,
+              'aria-label': `${t('editTags')}: ${displayTitle}`,
+              onClick: () => setEditor('tags'),
+            },
+              tags.length ? tags.map((tag) => h('span', { className: 'dtm-tag', key: tag }, tag)) : h('span', { className: 'dtm-tags-empty' }, `+ ${t('addTags')}`),
+            ),
+            showAudio || showTranscript || showSummary ? h('span', { className: 'dtm-badges' },
+              showAudio ? h(Badge, { tone: audioTone, label: audioLabel }) : null,
+              showTranscript ? h(Badge, { tone: record.hasTranscript ? 'success' : 'warn', label: transcriptLabel }) : null,
+              showSummary ? h(Badge, { tone: 'success', label: t('summaryReady') }) : null,
+            ) : null,
+            record.preview ? h('span', { className: 'dtm-preview', id: previewId }, plainTextPreview(record.preview)) : null,
+            record.syncError ? h('span', { className: 'dtm-row-error' }, `${t('syncError')}: ${record.syncError}`) : null,
           ),
-          h('span', { className: 'dtm-sr-only', id: statusId }, statusText),
-          showAudio || showTranscript || showSummary ? h('span', { className: 'dtm-badges' },
-            showAudio ? h(Badge, { tone: audioTone, label: audioLabel }) : null,
-            showTranscript ? h(Badge, { tone: record.hasTranscript ? 'success' : 'warn', label: transcriptLabel }) : null,
-            showSummary ? h(Badge, { tone: 'success', label: t('summaryReady') }) : null,
-          ) : null,
-          record.preview ? h('span', { className: 'dtm-preview', id: previewId }, record.preview) : null,
-          record.syncError ? h('span', { className: 'dtm-row-error' }, `${t('syncError')}: ${record.syncError}`) : null,
         ),
       );
     }
 
     function missingText(record, tab, capabilities, t) {
-      const state = tab === 'summary' ? record.summaryState : tab === 'transcript' ? record.transcriptState : record.transcriptSummaryState;
+      const state = tab === 'summary' || tab === 'chapters' ? record.summaryState : tab === 'transcript' ? record.transcriptState : record.transcriptSummaryState;
       const kind = stateKind(state);
+      if (tab === 'chapters') {
+        if (kind === 'error' || kind === 'permission-denied') return t('summaryFailed');
+        if (kind === 'pending') return t('summaryPending');
+        return t('chaptersMissing');
+      }
       if (tab === 'summary') {
         if (capabilities.aiSummary === 'unavailable' || kind === 'unavailable') return t('summaryUnavailable');
         if (kind === 'error' || kind === 'permission-denied') return t('summaryFailed');
@@ -1306,6 +1829,60 @@ window.__ModuleLoader__.load({
       return t('transcriptSummaryMissing');
     }
 
+    function LocalAudio(props) {
+      const [blobUrl, setBlobUrl] = React.useState('');
+      const [streamFallback, setStreamFallback] = React.useState(false);
+      const canUseBlob = /^\/dingtalk-minutes\/audio\//.test(props.src || '')
+        && Number.isFinite(props.sizeBytes) && props.sizeBytes > 0 && props.sizeBytes <= 32 * 1024 * 1024;
+
+      React.useEffect(() => {
+        if (!canUseBlob) return undefined;
+        let active = true;
+        let objectUrl = '';
+        const controller = new AbortController();
+        setBlobUrl('');
+        setStreamFallback(false);
+        fetch(props.src, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal })
+          .then((response) => {
+            if (!response.ok) throw new Error(`Audio HTTP ${response.status}`);
+            return response.blob();
+          })
+          .then((blob) => {
+            if (!blob.size) throw new Error('Empty audio');
+            objectUrl = URL.createObjectURL(blob);
+            if (active) setBlobUrl(objectUrl);
+            else {
+              URL.revokeObjectURL(objectUrl);
+              objectUrl = '';
+            }
+          })
+          .catch(() => {
+            if (active) setStreamFallback(true);
+          });
+        return () => {
+          active = false;
+          controller.abort();
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+        };
+      }, [props.src, canUseBlob]);
+
+      const source = blobUrl || (!canUseBlob || streamFallback ? props.src : undefined);
+      return h('div', { className: 'dtm-audio-wrap' },
+        h('audio', {
+          className: 'dtm-audio',
+          controls: true,
+          preload: 'metadata',
+          src: source,
+          'aria-label': props.label,
+        }),
+        h('div', { className: 'dtm-audio-meta' }, `${props.durationLabel}: ${formatClockDuration(props.durationMs)}`),
+      );
+    }
+
+    function initialDetailTab(record) {
+      return record?.hasGeneratedSummary && record.summaryJob?.state !== 'pending' ? 'generatedSummary' : 'summary';
+    }
+
     function DetailContent(props) {
       const record = props.record;
       const t = props.t;
@@ -1313,8 +1890,13 @@ window.__ModuleLoader__.load({
       const tabButtons = React.useRef({});
       const tabs = [
         { id: 'summary', label: t('tabSummary'), text: record.summaryText },
+        { id: 'chapters', label: t('tabChapters'), text: record.chaptersText },
         { id: 'transcript', label: t('tabTranscript'), text: record.transcriptText },
         { id: 'transcriptSummary', label: t('tabTranscriptSummary'), text: record.transcriptSummaryText },
+        ...(record.hasGeneratedSummary ? [
+          { id: 'generatedSummary', label: t('tabGeneratedSummary'), text: record.generatedSummaryText },
+          { id: 'visualSummary', label: t('tabVisualSummary'), text: '' },
+        ] : []),
       ];
       const active = tabs.find((tab) => tab.id === props.activeTab) || tabs[0];
       const files = record.localFiles || {};
@@ -1323,10 +1905,20 @@ window.__ModuleLoader__.load({
         ['fileTranscript', files.transcript],
         ['fileTranscriptSummary', files.transcriptSummary],
         ['fileSummary', files.summary],
+        ['fileSummaryJson', files.summaryJson],
+        ['fileGeneratedSummary', files.aiSummary],
+        ['fileGeneratedSummaryJson', files.aiSummaryJson],
+        ['fileVisualSummary', files.visualSummary],
         ['fileMetadata', files.metadata],
       ].filter((row) => typeof row[1] === 'string' && row[1]);
       const speakers = stringList(record.speakers);
       const audioKind = stateKind(record.audioState);
+      const summaryPending = record.summaryJob?.state === 'pending';
+      const summaryUnavailable = !props.capabilities.summarySession;
+      const summaryDisabled = props.summaryLaunching || summaryPending || summaryUnavailable || !record.summarySourceKind;
+      let summaryButtonTitle = '';
+      if (summaryUnavailable) summaryButtonTitle = t('summarySessionUnavailable');
+      else if (!record.summarySourceKind) summaryButtonTitle = t('summarySourceMissing');
       let audioMissing = t('audioMissingDefault');
       if (props.capabilities.audioDownload === 'whitelist-required' || audioKind === 'whitelist') audioMissing = t('audioNeedsWhitelist');
       else if (audioKind === 'error') audioMissing = t('audioFailed');
@@ -1345,20 +1937,38 @@ window.__ModuleLoader__.load({
       }
 
       return h('div', { className: 'dtm-detail-content' },
-        h('h2', { className: 'dtm-detail-heading' }, record.title || t('untitled')),
+        h('div', { className: 'dtm-detail-title-row' },
+          h('h2', { className: 'dtm-detail-heading' }, record.title || t('untitled')),
+          h('button', {
+            type: 'button',
+            className: 'dtm-button dtm-button-primary dtm-summary-button',
+            disabled: summaryDisabled,
+            title: summaryButtonTitle || undefined,
+            onClick: props.onResummarize,
+          }, props.summaryLaunching ? t('startingSummary') : summaryPending ? t('summaryWaiting') : t('resummarize')),
+        ),
         h('p', { className: 'dtm-detail-subheading' },
           `${formatDate(record.startedAt, props.language, t('unknownValue'))} · ${formatClockDuration(record.durationMs)} · ${record.category || t('uncategorized')}`,
         ),
         record.syncError ? h(Alert, { type: 'error', title: t('syncError') }, record.syncError) : null,
+        h('section', { className: 'dtm-summary-status', 'aria-live': 'polite' },
+          h('p', { className: 'dtm-summary-source' }, `${t('summarySource')}: ${record.summarySourceKind || t('unknownValue')}`),
+          record.summarySourceKind && record.summarySourceKind !== '完整 ASR' ? h('p', { className: 'dtm-summary-fallback' }, t('summarySourceFallback')) : null,
+          !record.summarySourceKind ? h('p', { className: 'dtm-summary-fallback' }, t('summarySourceMissing')) : null,
+          summaryUnavailable ? h('p', { className: 'dtm-summary-fallback' }, t('summarySessionUnavailable')) : null,
+          summaryPending ? h('p', { className: 'dtm-summary-pending', role: 'status' }, t('summaryPending')) : null,
+          record.summaryJob?.state === 'error' ? h(Alert, { type: 'error', title: t('resummarize') }, record.summaryJob.error || t('summarySessionUnavailable')) : null,
+          record.hasGeneratedSummary && !summaryPending ? h('p', { className: 'dtm-summary-saved' }, `${t('summarySaved')} ${formatDate(record.generatedSummaryUpdatedAt, props.language, '')}`) : null,
+        ),
         h('section', { className: 'dtm-detail-section', 'aria-labelledby': `${uid}-audio-title` },
           h('h3', { className: 'dtm-section-title', id: `${uid}-audio-title` }, t('audioSection')),
-          record.hasAudio ? record.audioUrl ? h('audio', {
+          record.hasAudio ? record.audioUrl ? h(LocalAudio, {
             key: `${record.id}:${record.audioUrl}`,
-            className: 'dtm-audio',
-            controls: true,
-            preload: 'metadata',
             src: record.audioUrl,
-            'aria-label': t('audioSection'),
+            sizeBytes: record.audioSizeBytes,
+            durationMs: record.durationMs,
+            durationLabel: t('statsDuration'),
+            label: t('audioSection'),
           }) : h('p', { className: 'dtm-missing' }, t('audioUnavailable')) : h('p', { className: 'dtm-missing' }, audioMissing),
         ),
         h('section', { className: 'dtm-detail-section' },
@@ -1382,7 +1992,13 @@ window.__ModuleLoader__.load({
             'aria-labelledby': `${uid}-tab-${active.id}`,
             tabIndex: 0,
           },
-            active.text ? h('pre', { className: 'dtm-transcript' }, active.text) : h('p', { className: 'dtm-missing' }, missingText(record, active.id, props.capabilities, t)),
+            active.id === 'visualSummary'
+              ? record.visualSummaryUrl
+                ? h('img', { className: 'dtm-visual-summary', src: record.visualSummaryUrl, alt: `${record.title || t('untitled')} · ${t('tabVisualSummary')}` })
+                : h('p', { className: 'dtm-missing' }, t('visualSummaryMissing'))
+              : active.text
+                ? h(MarkdownView, { className: 'dtm-transcript', text: active.text })
+                : h('p', { className: 'dtm-missing' }, active.id === 'generatedSummary' ? t('generatedSummaryMissing') : missingText(record, active.id, props.capabilities, t)),
           ),
         ),
         h('section', { className: 'dtm-detail-section', 'aria-labelledby': `${uid}-info-title` },
@@ -1396,14 +2012,12 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dtm-edit-grid' },
               h('div', { className: 'dtm-field' },
                 h('label', { className: 'dtm-label', htmlFor: `${uid}-edit-category` }, t('category')),
-                h('input', {
+                h('select', {
                   id: `${uid}-edit-category`,
-                  className: 'dtm-input',
-                  type: 'text',
+                  className: 'dtm-select',
                   value: props.editCategory,
-                  placeholder: t('categoryPlaceholder'),
                   onChange: (event) => props.onEditCategory(event.target.value),
-                }),
+                }, categoryOptions(props.fixedCategories, props.editCategory, t)),
               ),
               h('div', { className: 'dtm-field' },
                 h('label', { className: 'dtm-label', htmlFor: `${uid}-edit-tags` }, t('tags')),
@@ -1414,6 +2028,18 @@ window.__ModuleLoader__.load({
                   value: props.editTags,
                   placeholder: t('tagsPlaceholder'),
                   onChange: (event) => props.onEditTags(event.target.value),
+                }),
+              ),
+              h('div', { className: 'dtm-field dtm-edit-note' },
+                h('label', { className: 'dtm-label', htmlFor: `${uid}-edit-note` }, t('note')),
+                h('input', {
+                  id: `${uid}-edit-note`,
+                  className: 'dtm-input',
+                  type: 'text',
+                  maxLength: 120,
+                  value: props.editNote,
+                  placeholder: t('notePlaceholder'),
+                  onChange: (event) => props.onEditNote(event.target.value),
                 }),
               ),
             ),
@@ -1537,6 +2163,80 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function RecordingBars(props) {
+      const daily = asArray(props.daily).slice(-14);
+      const maximum = Math.max(0, ...daily.map((day) => Number(day.durationMs) || 0));
+      return h('section', { className: 'dtm-card dtm-chart dtm-bars-card', 'aria-labelledby': `${props.uid}-bars` },
+        h('div', { className: 'dtm-chart-heading' },
+          h('h2', { className: 'dtm-chart-title', id: `${props.uid}-bars` }, props.t('recordingBars')),
+          h('span', { className: 'dtm-chart-meta' }, `${daily.length} / 14 ${props.t('statsActiveDays')}`),
+        ),
+        h('p', { className: 'dtm-sr-only' }, props.t('recordingBarsDescription')),
+        daily.length ? h('div', { className: 'dtm-bars', role: 'img', 'aria-label': daily.map((day) => `${day.day}: ${formatLongDuration(day.durationMs, props.t)}, ${day.count} ${props.t('recordingsUnit')}`).join('; ') },
+          daily.map((day) => {
+            const duration = Math.max(0, Number(day.durationMs) || 0);
+            const height = maximum > 0 ? Math.max(5, Math.round(duration / maximum * 100)) : 5;
+            return h('div', { className: 'dtm-bar-column', key: day.day, title: `${day.day} · ${formatLongDuration(duration, props.t)} · ${day.count} ${props.t('recordingsUnit')}` },
+              h('span', { className: 'dtm-bar-value' }, duration >= 3600000 ? `${Math.round(duration / 360000) / 10}h` : `${Math.round(duration / 60000)}m`),
+              h('span', { className: 'dtm-bar-track', 'aria-hidden': 'true' }, h('span', { className: 'dtm-bar-fill', style: { height: `${height}%` } })),
+              h('span', { className: 'dtm-bar-day' }, day.day.slice(5)),
+            );
+          }),
+        ) : h('p', { className: 'dtm-chart-empty' }, props.t('noChartData')),
+      );
+    }
+
+    function ActivityHeatmap(props) {
+      const daily = asArray(props.daily);
+      const byDay = new Map(daily.map((day) => [day.day, day]));
+      const latest = daily.length ? daily[daily.length - 1].day : dateInputValue(new Date());
+      const latestDate = new Date(`${latest}T12:00:00`);
+      const mondayOffset = (latestDate.getDay() + 6) % 7;
+      const start = new Date(latestDate);
+      start.setDate(latestDate.getDate() - mondayOffset - 63);
+      const days = Array.from({ length: 70 }, (_, index) => {
+        const date = new Date(start);
+        date.setDate(start.getDate() + index);
+        const key = dateInputValue(date);
+        return { day: key, ...(byDay.get(key) || { count: 0, durationMs: 0 }) };
+      });
+      return h('section', { className: 'dtm-card dtm-chart dtm-heatmap-card', 'aria-labelledby': `${props.uid}-heatmap` },
+        h('div', { className: 'dtm-chart-heading' },
+          h('h2', { className: 'dtm-chart-title', id: `${props.uid}-heatmap` }, props.t('activityHeatmap')),
+          h('span', { className: 'dtm-chart-meta' }, `${props.activeDays || 0} ${props.t('statsActiveDays')}`),
+        ),
+        h('p', { className: 'dtm-sr-only' }, props.t('activityHeatmapDescription')),
+        h('div', { className: 'dtm-heatmap', role: 'img', 'aria-label': daily.length ? daily.map((day) => `${day.day}: ${day.count} ${props.t('recordingsUnit')}, ${formatLongDuration(day.durationMs, props.t)}`).join('; ') : props.t('noChartData') },
+          days.map((day) => h('span', {
+            key: day.day,
+            className: `dtm-heat-cell dtm-heat-${Math.min(4, Number(day.count) || 0)}`,
+            title: `${day.day} · ${day.count} ${props.t('recordingsUnit')} · ${formatLongDuration(day.durationMs, props.t)}`,
+          }, day.count > 0 ? day.count : '')),
+        ),
+        h('div', { className: 'dtm-heat-legend', 'aria-hidden': 'true' }, h('span', null, '0'), [0, 1, 2, 3, 4].map((level) => h('span', { className: `dtm-heat-cell dtm-heat-${level}`, key: level })), h('span', null, '4+')),
+      );
+    }
+
+    function Overview(props) {
+      const analytics = props.analytics || {};
+      const metrics = [
+        ['statsAll', formatNumber(analytics.total, props.language, props.t('unknownValue'), props.ready)],
+        ['statsAudio', formatNumber(analytics.withAudio, props.language, props.t('unknownValue'), props.ready)],
+        ['statsTranscript', formatNumber(analytics.withTranscript, props.language, props.t('unknownValue'), props.ready)],
+        ['statsSummary', formatNumber(analytics.withSummary, props.language, props.t('unknownValue'), props.ready)],
+        ['statsGenerated', formatNumber(analytics.withGeneratedSummary, props.language, props.t('unknownValue'), props.ready)],
+        ['statsDuration', props.ready ? formatClockDuration(analytics.totalDurationMs) : props.t('unknownValue'), true],
+      ];
+      return h('section', { className: 'dtm-overview', 'aria-label': props.t('statsAll') },
+        h('div', { className: 'dtm-metric-grid' }, metrics.map((item) => h('div', { className: 'dtm-card dtm-stat', key: item[0] },
+          h('div', { className: `dtm-stat-value${item[2] ? ' dtm-stat-duration' : ''}`, title: item[2] && props.ready ? formatLongDuration(analytics.totalDurationMs, props.t) : undefined }, item[1]),
+          h('div', { className: 'dtm-stat-label' }, props.t(item[0])),
+        ))),
+        h(RecordingBars, { daily: analytics.daily, t: props.t, uid: props.uid }),
+        h(ActivityHeatmap, { daily: analytics.daily, activeDays: analytics.activeDays, t: props.t, uid: props.uid }),
+      );
+    }
+
     function DashboardView(props) {
       const rpc = props.rpc;
       const locale = props.locale;
@@ -1556,7 +2256,8 @@ window.__ModuleLoader__.load({
       const [statusLoading, setStatusLoading] = React.useState(true);
       const [records, setRecords] = React.useState([]);
       const [total, setTotal] = React.useState(0);
-      const [facets, setFacets] = React.useState({ categories: [], months: [] });
+      const [facets, setFacets] = React.useState({ categories: [], fixedCategories: [], months: [] });
+      const [analytics, setAnalytics] = React.useState(null);
       const [listError, setListError] = React.useState('');
       const [listLoading, setListLoading] = React.useState(true);
       const [searchInput, setSearchInput] = React.useState('');
@@ -1576,32 +2277,29 @@ window.__ModuleLoader__.load({
       const [detailReload, setDetailReload] = React.useState(0);
       const [activeTab, setActiveTab] = React.useState('summary');
       const [syncing, setSyncing] = React.useState(false);
-      const [deviceChecking, setDeviceChecking] = React.useState(false);
-      const [deviceCheck, setDeviceCheck] = React.useState(null);
       const [showSettings, setShowSettings] = React.useState(false);
-      const [appKey, setAppKey] = React.useState('');
-      const [appSecret, setAppSecret] = React.useState('');
-      const [sn, setSn] = React.useState('');
-      const [deviceModelChoice, setDeviceModelChoice] = React.useState('auto');
-      const [unionId, setUnionId] = React.useState('');
-      const [savingSettings, setSavingSettings] = React.useState(false);
+      const [loginAction, setLoginAction] = React.useState('');
+      const [connectionError, setConnectionError] = React.useState('');
       const [editCategory, setEditCategory] = React.useState('');
       const [editTags, setEditTags] = React.useState('');
-      const [savingMetadata, setSavingMetadata] = React.useState(false);
+      const [editNote, setEditNote] = React.useState('');
+      const [metadataPending, setMetadataPending] = React.useState({});
       const [notice, setNotice] = React.useState(null);
+      const [summaryLaunching, setSummaryLaunching] = React.useState(false);
+      const summaryPollInFlight = React.useRef(false);
 
       const mounted = React.useRef(false);
       const selectedIdRef = React.useRef(null);
       const statusSequence = React.useRef(0);
-      const deviceCheckSequence = React.useRef(0);
+      const loginPollInFlight = React.useRef(false);
       const listSequence = React.useRef(0);
       const detailSequence = React.useRef(0);
+      const metadataSaves = React.useRef(new Set());
       const statusInFlight = React.useRef(0);
       const listInFlight = React.useRef(0);
       const listPanelRef = React.useRef(null);
       const detailPanelRef = React.useRef(null);
       const narrowDetailWasOpen = React.useRef(false);
-      const settingsDirty = React.useRef(false);
 
       React.useEffect(() => {
         mounted.current = true;
@@ -1651,19 +2349,27 @@ window.__ModuleLoader__.load({
       }, []);
 
       React.useEffect(() => {
-        if (settingsDirty.current || !status || !status.settings) return;
-        setAppKey(status.settings.appKey || '');
-        setSn(status.settings.sn || '');
-        setUnionId(status.settings.unionId || '');
-        setDeviceModelChoice(status.settings.deviceModel || 'auto');
-      }, [status && status.settings]);
-
-      React.useEffect(() => {
         const open = narrow && Boolean(selectedId);
         if (open) detailPanelRef.current?.focus();
         else if (narrow && narrowDetailWasOpen.current) listPanelRef.current?.focus();
         narrowDetailWasOpen.current = open;
       }, [narrow, selectedId]);
+
+      const applyConnectionState = React.useCallback((value) => {
+        if (!mounted.current || !value || typeof value !== 'object' || Array.isArray(value)) return;
+        setStatus((current) => {
+          const base = current || {};
+          const next = { ...base, ...value };
+          if (value.auth && typeof value.auth === 'object' && !Array.isArray(value.auth)) {
+            next.auth = value.auth;
+          } else if (base.auth) next.auth = base.auth;
+          if (value.login && typeof value.login === 'object' && !Array.isArray(value.login)) {
+            next.login = value.login;
+          } else if (base.login) next.login = base.login;
+          return next;
+        });
+        setConnectionError('');
+      }, []);
 
       const refreshStatus = React.useCallback(async (silent) => {
         if (silent && statusInFlight.current) return null;
@@ -1671,7 +2377,7 @@ window.__ModuleLoader__.load({
         statusInFlight.current = sequence;
         if (!silent) setStatusLoading(true);
         try {
-          const value = await rpc('status', { request: { includeSettings: true } });
+          const value = await rpc('status', { request: {} });
           if (!mounted.current || sequence !== statusSequence.current) return null;
           setStatus(value || {});
           setStatusError('');
@@ -1707,16 +2413,20 @@ window.__ModuleLoader__.load({
           setTotal(Math.max(0, Number(value && value.total) || 0));
           setFacets({
             categories: asArray(nextFacets.categories).filter((item) => typeof item === 'string'),
+            fixedCategories: asArray(nextFacets.fixedCategories).filter((item) => typeof item === 'string'),
             months: asArray(nextFacets.months).filter((item) => typeof item === 'string'),
           });
+          setAnalytics(value && value.analytics && typeof value.analytics === 'object' ? value.analytics : null);
           setListError('');
           const currentId = selectedIdRef.current;
           if (!nextRecords.length) {
-            setSelectedId(null);
-            setDetail(null);
+            if (!settings.silent) {
+              setSelectedId(null);
+              setDetail(null);
+            }
           } else {
             const currentExists = nextRecords.some((record) => record.id === currentId);
-            if (currentId && !currentExists) {
+            if (currentId && !currentExists && !settings.silent) {
               setSelectedId(null);
               setDetail(null);
             } else if (!currentId && settings.selectFirst && !narrow) setSelectedId(nextRecords[0].id);
@@ -1760,6 +2470,38 @@ window.__ModuleLoader__.load({
         return () => clearInterval(timer);
       }, [refreshStatus, refreshList]);
 
+      const loginState = normalizeState(status && status.login && status.login.loginState);
+      React.useEffect(() => {
+        if (loginState !== 'waiting' && loginState !== 'validating') {
+          loginPollInFlight.current = false;
+          return undefined;
+        }
+        let cancelled = false;
+        async function pollLogin() {
+          if (cancelled || loginPollInFlight.current) return;
+          loginPollInFlight.current = true;
+          try {
+            const value = await rpc('loginStatus', {});
+            if (cancelled || !mounted.current) return;
+            applyConnectionState(value);
+            const nextState = normalizeState(value && value.login && value.login.loginState);
+            if (nextState === 'ready') {
+              await Promise.all([refreshStatus(false), refreshList({})]);
+              if (!cancelled && mounted.current && selectedIdRef.current) setDetailReload((current) => current + 1);
+            }
+          } catch (error) {
+            if (!cancelled && mounted.current) setConnectionError(messageOf(error));
+          } finally {
+            loginPollInFlight.current = false;
+          }
+        }
+        const timer = setInterval(() => { void pollLogin(); }, 2000);
+        return () => {
+          cancelled = true;
+          clearInterval(timer);
+        };
+      }, [loginState, rpc, applyConnectionState, refreshStatus, refreshList]);
+
       React.useEffect(() => {
         setActiveTab('summary');
         setDetail((current) => current && current.id === selectedId ? current : null);
@@ -1774,8 +2516,10 @@ window.__ModuleLoader__.load({
         rpc('get', { id: selectedId }).then((record) => {
           if (cancelled || !mounted.current || sequence !== detailSequence.current) return;
           setDetail(record || null);
-          setEditCategory(record && record.category ? record.category : '');
+          setActiveTab(initialDetailTab(record));
+          setEditCategory(record && record.category ? record.category : '未分类');
           setEditTags(stringList(record && record.tags).join(', '));
+          setEditNote(record && record.note ? record.note : '');
           setDetailError('');
         }).catch((error) => {
           if (!cancelled && mounted.current && sequence === detailSequence.current) setDetailError(messageOf(error));
@@ -1787,16 +2531,50 @@ window.__ModuleLoader__.load({
         };
       }, [selectedId, detailReload, rpc]);
 
-      const needsConfiguration = Boolean(status && (!status.configured || !status.snConfigured));
+      const selectedSummaryState = detail && detail.id === selectedId ? detail.summaryJob?.state : null;
       React.useEffect(() => {
-        if (needsConfiguration) setShowSettings(true);
-      }, [needsConfiguration]);
+        if (!selectedId || selectedSummaryState !== 'pending') return undefined;
+        let cancelled = false;
+        summaryPollInFlight.current = false;
+        async function pollSummary() {
+          if (cancelled || summaryPollInFlight.current || selectedIdRef.current !== selectedId) return;
+          summaryPollInFlight.current = true;
+          try {
+            const record = await rpc('get', { id: selectedId });
+            if (cancelled || !mounted.current || selectedIdRef.current !== selectedId) return;
+            setDetail(record || null);
+            if (record) setRecords((current) => current.map((item) => item.id === record.id ? { ...item, ...record } : item));
+            if (record?.summaryJob?.state === 'ready') {
+              setActiveTab('generatedSummary');
+              setNotice({ type: 'success', message: t('summarySaved') });
+            }
+            await refreshList({ silent: true });
+          } catch (error) {
+            if (!cancelled && mounted.current) setDetailError(messageOf(error));
+          } finally {
+            summaryPollInFlight.current = false;
+          }
+        }
+        const timer = setInterval(() => { void pollSummary(); }, 2500);
+        return () => {
+          cancelled = true;
+          clearInterval(timer);
+          summaryPollInFlight.current = false;
+        };
+      }, [selectedId, selectedSummaryState, rpc, refreshList, t]);
+
+      const needsConfiguration = Boolean(status && !status.configured);
+      const authState = normalizeState(status && status.auth && status.auth.state);
+      const needsConnection = needsConfiguration || ['missing', 'unauthenticated', 'expired', 'invalid', 'error'].includes(authState);
+      React.useEffect(() => {
+        if (needsConnection) setShowSettings(true);
+      }, [needsConnection]);
 
       const syncRunning = syncing || Boolean(status && status.sync && status.sync.running);
+      const loginActive = loginState === 'waiting' || loginState === 'validating';
       const capabilities = status && status.capabilities ? status.capabilities : {};
-      const counts = status && status.counts ? status.counts : {};
-      const hasFilters = Boolean(query || category || month);
-      const settingsVisible = showSettings || needsConfiguration || Boolean(statusError && !status);
+      const hasFilters = Boolean(query || category || month || dateRange !== '30d');
+      const settingsVisible = showSettings || Boolean(statusError && !status);
 
       function changeCategory(value) {
         setCategory(value);
@@ -1829,6 +2607,8 @@ window.__ModuleLoader__.load({
         setQuery('');
         setCategory('');
         setMonth('');
+        setDateRange('30d');
+        setCustomRange({ start: dateInputValue(Date.now() - 30 * 86400000), end: dateInputValue(new Date()) });
         setOffset(0);
         setSelectedId(null);
         setDetail(null);
@@ -1836,7 +2616,7 @@ window.__ModuleLoader__.load({
 
       async function handleSync() {
         if (syncRunning) return;
-        if (status && (!status.configured || !status.snConfigured)) {
+        if (!status || !status.configured) {
           setShowSettings(true);
           setNotice({ type: 'error', message: t('configureFirst') });
           return;
@@ -1867,81 +2647,113 @@ window.__ModuleLoader__.load({
         else setNotice({ type: 'error', message: t('refreshFailed') });
       }
 
-      async function handleCheckDevice() {
-        if (deviceChecking) return;
-        const sequence = ++deviceCheckSequence.current;
-        setDeviceChecking(true);
-        setDeviceCheck(null);
+      async function handleStartLogin() {
+        if (loginAction || loginActive) return;
+        setLoginAction('start');
+        setNotice(null);
+        setConnectionError('');
+        setShowSettings(true);
         try {
-          const result = await rpc('checkDevice', {});
-          if (!mounted.current || sequence !== deviceCheckSequence.current) return;
-          if (result && result.visible) {
-            const names = asArray(result.devices).map(device => {
-              const label = [device.deviceName, device.deviceModel].filter(Boolean).join(' · ');
-              return label || device.sn;
-            }).filter(Boolean).join(', ');
-            setDeviceCheck({
-              type: 'success', title: t('deviceCheckPassed'),
-              message: `${names ? `${names}. ` : ''}${t('deviceCheckNext')}`,
-            });
-          } else {
-            setDeviceCheck({ type: 'warning', title: t('deviceCheckEmpty'), message: t('deviceCheckEmptyHelp') });
+          const value = await rpc('startLogin', {});
+          if (!mounted.current) return;
+          applyConnectionState(value);
+          const nextState = normalizeState(value && value.login && value.login.loginState);
+          if (nextState === 'ready') {
+            await Promise.all([refreshStatus(false), refreshList({})]);
+            if (mounted.current && selectedIdRef.current) setDetailReload((current) => current + 1);
+          } else if (!value || !value.login) {
+            await refreshStatus(false);
           }
         } catch (error) {
-          if (mounted.current && sequence === deviceCheckSequence.current) {
-            setDeviceCheck({ type: 'error', title: t('deviceCheckFailed'), message: messageOf(error) });
-          }
+          if (mounted.current) setConnectionError(messageOf(error));
         } finally {
-          if (mounted.current && sequence === deviceCheckSequence.current) setDeviceChecking(false);
+          if (mounted.current) setLoginAction('');
         }
       }
 
-      async function handleSaveSettings(event) {
-        event.preventDefault();
-        if (savingSettings) return;
-        const modelChanged = deviceModelChoice !== (status && status.deviceModel ? status.deviceModel : 'auto');
-        if (![appKey, appSecret, sn, unionId].some((value) => value.trim()) && !modelChanged) {
-          setNotice({ type: 'error', message: t('credentialsEmpty') });
+      async function handleCancelLogin() {
+        if (loginAction || !loginActive) return;
+        setLoginAction('cancel');
+        setConnectionError('');
+        try {
+          const value = await rpc('cancelLogin', {});
+          if (!mounted.current) return;
+          applyConnectionState(value);
+          if (!value || !value.login) await refreshStatus(false);
+        } catch (error) {
+          if (mounted.current) setConnectionError(messageOf(error));
+        } finally {
+          if (mounted.current) setLoginAction('');
+        }
+      }
+
+      async function handleDisconnect() {
+        if (loginAction) return;
+        setLoginAction('disconnect');
+        setNotice(null);
+        setConnectionError('');
+        try {
+          const value = await rpc('disconnect', {});
+          if (!mounted.current) return;
+          applyConnectionState(value);
+          setNotice({ type: 'success', message: t('noticeDisconnected') });
+          await Promise.all([refreshStatus(false), refreshList({ silent: true })]);
+        } catch (error) {
+          if (mounted.current) setConnectionError(messageOf(error));
+        } finally {
+          if (mounted.current) setLoginAction('');
+        }
+      }
+
+      async function handleResummarize() {
+        if (!detail || summaryLaunching || detail.summaryJob?.state === 'pending') return;
+        if (!capabilities.summarySession) {
+          setNotice({ type: 'error', message: t('summarySessionUnavailable') });
           return;
         }
-        setSavingSettings(true);
+        if (!detail.summarySourceKind) {
+          setNotice({ type: 'error', message: t('summarySourceMissing') });
+          return;
+        }
+        setSummaryLaunching(true);
         setNotice(null);
-        deviceCheckSequence.current += 1;
-        setDeviceChecking(false);
-        setDeviceCheck(null);
         try {
-          const savedStatus = await rpc('configure', { request: { appKey, appSecret, sn, deviceModel: deviceModelChoice, unionId } });
+          const getSnapshot = props.workspaces?.list?.getSnapshot;
+          if (typeof getSnapshot !== 'function') throw new Error(t('workspaceUnavailable'));
+          const snapshot = getSnapshot.call(props.workspaces.list);
+          const workspaces = asArray(snapshot?.items);
+          const matches = workspaces.filter((workspace) => workspace?.title === 'DINGTALK' && typeof workspace?.workspaceId === 'string');
+          if (!matches.length) throw new Error(t('workspaceMissing'));
+          if (matches.length !== 1) throw new Error(t('workspaceMultiple'));
+          const result = await rpc('startSummary', {
+            request: {
+              id: detail.id,
+              workspaceId: matches[0].workspaceId,
+              clientTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            },
+          });
           if (!mounted.current) return;
-          setStatus(savedStatus || {});
-          settingsDirty.current = false;
-          if (savedStatus && savedStatus.settings) {
-            setAppKey(savedStatus.settings.appKey || '');
-            setSn(savedStatus.settings.sn || '');
-            setUnionId(savedStatus.settings.unionId || '');
-            setDeviceModelChoice(savedStatus.settings.deviceModel || 'auto');
-          }
-          setAppSecret('');
-          setNotice({ type: 'success', message: t('noticeCredentialsSaved') });
-          if (savedStatus && savedStatus.configured && savedStatus.snConfigured) setShowSettings(false);
-          await Promise.all([refreshStatus(false), refreshList({ silent: true })]);
+          const summaryJob = result?.record?.summaryJob || { state: 'pending', startedAt: new Date().toISOString(), error: null };
+          setDetail((current) => current && current.id === detail.id ? { ...current, summaryJob } : current);
+          setRecords((current) => current.map((record) => record.id === detail.id ? { ...record, summaryJob } : record));
+          setNotice({ type: 'success', message: t('summaryAccepted') });
+          if (typeof props.uiWorkspace?.openSession !== 'function') throw new Error(t('workspaceUnavailable'));
+          await props.uiWorkspace.openSession(result.sessionId);
         } catch (error) {
           if (mounted.current) setNotice({ type: 'error', message: messageOf(error) });
         } finally {
-          if (mounted.current) setSavingSettings(false);
+          if (mounted.current) setSummaryLaunching(false);
         }
       }
 
-      async function handleSaveMetadata(event) {
-        event.preventDefault();
-        if (!detail || savingMetadata) return;
-        const id = detail.id;
-        setSavingMetadata(true);
+      async function saveMetadata(id, patch) {
+        if (!id || metadataSaves.current.has(id)) return false;
+        metadataSaves.current.add(id);
+        setMetadataPending((current) => ({ ...current, [id]: true }));
         setNotice(null);
         try {
-          const updated = await rpc('update', {
-            request: { id, category: editCategory.trim(), tags: parseTags(editTags) },
-          });
-          if (!mounted.current) return;
+          const updated = await rpc('update', { request: { id, ...patch } });
+          if (!mounted.current) return false;
           if (updated) {
             setRecords((current) => current.map((record) => record.id === id ? { ...record, ...updated } : record));
             setDetail((current) => current && current.id === id ? { ...current, ...updated } : current);
@@ -1950,15 +2762,38 @@ window.__ModuleLoader__.load({
           const refreshed = await refreshList({});
           const remainsVisible = asArray(refreshed && refreshed.records).some((record) => record.id === id);
           if (mounted.current && selectedIdRef.current === id && remainsVisible) setDetailReload((value) => value + 1);
+          return true;
         } catch (error) {
           if (mounted.current) setNotice({ type: 'error', message: messageOf(error) });
+          return false;
         } finally {
-          if (mounted.current) setSavingMetadata(false);
+          metadataSaves.current.delete(id);
+          if (mounted.current) {
+            setMetadataPending((current) => {
+              const next = { ...current };
+              delete next[id];
+              return next;
+            });
+          }
         }
+      }
+
+      async function handleSaveMetadata(event) {
+        event.preventDefault();
+        if (!detail) return;
+        const patch = {};
+        const nextCategory = editCategory.trim() || '未分类';
+        const nextTags = parseTags(editTags);
+        if (nextCategory !== (detail.category || '未分类')) patch.category = nextCategory;
+        if (JSON.stringify(nextTags) !== JSON.stringify(stringList(detail.tags))) patch.tags = nextTags;
+        if (editNote !== (detail.note || '')) patch.note = editNote;
+        if (Object.keys(patch).length) await saveMetadata(detail.id, patch);
       }
 
       const pageStart = total > 0 && records.length ? offset + 1 : 0;
       const pageEnd = offset + records.length;
+      const categoryCounts = analytics && analytics.categoryCounts && typeof analytics.categoryCounts === 'object' ? analytics.categoryCounts : {};
+      const allCategoryCount = Object.values(categoryCounts).reduce((sum, value) => sum + (Number(value) || 0), 0);
       const initialLoading = !status && !records.length && statusLoading && listLoading;
 
       return h('div', { className: 'dtm-root' },
@@ -1968,7 +2803,10 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dtm-heading' },
               h('div', { className: 'dtm-brand' }, h(MinutesIcon, { size: 21 })),
               h('div', null,
-                h('h1', { className: 'dtm-title' }, t('title')),
+                h('div', { className: 'dtm-title-line' },
+                  h('h1', { className: 'dtm-title' }, t('title')),
+                  h('span', { className: 'dtm-version-badge', 'aria-label': `v${CURRENT_VERSION}` }, `v${CURRENT_VERSION}`),
+                ),
                 h('p', { className: 'dtm-subtitle' }, t('subtitle')),
               ),
             ),
@@ -1976,20 +2814,14 @@ window.__ModuleLoader__.load({
               updateInfo ? h('a', {
                 className: 'dtm-button dtm-update-pill', href: updateInfo.url, target: '_blank', rel: 'noreferrer',
               }, `${t('updateAvailable')} v${updateInfo.version}`) : null,
-              status && status.configured && status.snConfigured ? h('button', {
+              status ? h('button', {
                 type: 'button', className: 'dtm-button', onClick: () => setShowSettings((value) => !value),
+                'aria-expanded': settingsVisible, 'aria-controls': `${uid}-settings`,
               }, settingsVisible ? t('closeSettings') : t('settings')) : null,
-              status && status.configured && status.snConfigured ? h('button', {
-                type: 'button', className: 'dtm-button', onClick: handleCheckDevice, disabled: deviceChecking,
-              }, deviceChecking ? t('checkingDevice') : t('checkDevice')) : null,
               h('button', {
                 type: 'button', className: 'dtm-button', onClick: handleRefresh,
                 disabled: statusLoading && !status || listLoading && !records.length,
               }, statusLoading || listLoading ? t('refreshing') : t('refresh')),
-              h(DateRangePicker, {
-                range: dateRange, customRange,
-                onQuickRange: changeDateRange, onCustomRange: applyCustomRange, t,
-              }),
               h('button', {
                 type: 'button', className: 'dtm-button dtm-button-primary', onClick: handleSync,
                 disabled: syncRunning || !status && statusLoading,
@@ -2006,116 +2838,61 @@ window.__ModuleLoader__.load({
             onDismiss: () => setNotice(null),
             dismissLabel: t('dismiss'),
           }, notice.message) : null,
-          deviceCheck ? h(Alert, {
-            type: deviceCheck.type, title: deviceCheck.title,
-            onDismiss: () => setDeviceCheck(null), dismissLabel: t('dismiss'),
-          }, deviceCheck.message) : null,
           statusError ? h(Alert, {
             type: 'error', title: t('statusLoadFailed'), onRetry: () => refreshStatus(false), retryLabel: t('retry'),
           }, statusError) : null,
           listError ? h(Alert, {
             type: 'error', title: t('listLoadFailed'), onRetry: () => refreshList({ selectFirst: true }), retryLabel: t('retry'),
           }, listError) : null,
-          settingsVisible ? h('section', { className: 'dtm-card dtm-settings', 'aria-labelledby': `${uid}-settings-title` },
+          settingsVisible ? h('section', {
+            id: `${uid}-settings`,
+            className: 'dtm-card dtm-settings',
+            'aria-labelledby': `${uid}-settings-title`,
+            'aria-busy': Boolean(loginAction),
+          },
             h('h2', { className: 'dtm-section-title', id: `${uid}-settings-title` }, t('settingsTitle')),
             h('p', { className: 'dtm-section-description' }, t('settingsDescription')),
-            status && status.configured && !status.snConfigured ? h(Alert, { type: 'warning' }, t('snMissing')) : null,
-            h('form', { onSubmit: handleSaveSettings },
-              h('div', { className: 'dtm-settings-grid' },
-                h('div', { className: 'dtm-field' },
-                  h('label', { className: 'dtm-label', htmlFor: `${uid}-app-key` }, t('appKey')),
-                  h('input', {
-                    id: `${uid}-app-key`, className: 'dtm-input', type: 'text', value: appKey,
-                    placeholder: t('appKeyPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => { settingsDirty.current = true; setAppKey(event.target.value); },
-                  }),
-                ),
-                h('div', { className: 'dtm-field' },
-                  h('label', { className: 'dtm-label', htmlFor: `${uid}-app-secret` }, t('appSecret')),
-                  h('input', {
-                    id: `${uid}-app-secret`, className: 'dtm-input', type: 'password', value: appSecret,
-                    placeholder: t('appSecretPlaceholder'), autoComplete: 'new-password',
-                    onChange: (event) => { settingsDirty.current = true; setAppSecret(event.target.value); },
-                  }),
-                ),
-                h('div', { className: 'dtm-field' },
-                  h('label', { className: 'dtm-label', htmlFor: `${uid}-device-sn` }, t('deviceSn')),
-                  h('input', {
-                    id: `${uid}-device-sn`, className: 'dtm-input', type: 'text', value: sn,
-                    placeholder: t('deviceSnPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => { settingsDirty.current = true; setSn(event.target.value); },
-                  }),
-                ),
-              h('div', { className: 'dtm-field' },
-                h('label', { className: 'dtm-label', htmlFor: `${uid}-device-model` }, t('deviceModel')),
-                h('select', {
-                  id: `${uid}-device-model`, className: 'dtm-select', value: deviceModelChoice,
-                  onChange: (event) => { settingsDirty.current = true; setDeviceModelChoice(event.target.value); },
-                },
-                  h('option', { value: 'auto' }, t('deviceModelAuto')),
-                  h('option', { value: 'A1' }, t('deviceModelA1')),
-                  h('option', { value: 'A1Pro' }, t('deviceModelA1Pro')),
-                ),
-              ),
-              h('div', { className: 'dtm-field' },
-                h('label', { className: 'dtm-label', htmlFor: `${uid}-union-id` }, t('unionId')),
-                  h('input', {
-                    id: `${uid}-union-id`, className: 'dtm-input', type: 'text', value: unionId,
-                    placeholder: t('unionIdPlaceholder'), autoComplete: 'off', spellCheck: false,
-                    onChange: (event) => { settingsDirty.current = true; setUnionId(event.target.value); },
-                  }),
-                ),
-              ),
-              h('div', { className: 'dtm-settings-footer' },
-                h('button', { type: 'submit', className: 'dtm-button dtm-button-primary', disabled: savingSettings }, savingSettings ? t('savingCredentials') : t('saveCredentials')),
-                h('p', { className: 'dtm-security-note' }, t('credentialsSecurity')),
-              ),
+            h('p', { className: 'dtm-section-description', role: 'status', 'aria-live': 'polite' },
+              loginState === 'waiting' ? t('waitingForQr')
+                : loginState === 'validating' ? t('validatingLogin')
+                  : authState === 'expired' ? t('authExpired')
+                    : ['invalid', 'error'].includes(authState) ? t('authError')
+                      : loginState === 'ready' ? t('loginReady')
+                        : loginState === 'cancelled' ? t('loginCancelled')
+                          : ['valid', 'authenticated'].includes(authState) ? t('authValid') : t('authMissing'),
             ),
+            connectionError ? h(Alert, { type: 'error', title: t('connectionError') }, connectionError) : null,
+            status && status.auth && status.auth.error ? h(Alert, { type: 'error', title: t('authError') }, sanitizeError(status.auth.error)) : null,
+            status && status.login && status.login.error ? h(Alert, { type: 'error', title: t('connectionError') }, sanitizeError(status.login.error)) : null,
+            h('div', { className: 'dtm-settings-footer' },
+              loginActive ? h('button', {
+                type: 'button', className: 'dtm-button', onClick: handleCancelLogin,
+                disabled: Boolean(loginAction),
+              }, loginAction === 'cancel' ? t('cancellingLogin') : t('cancelLogin')) : h('button', {
+                type: 'button', className: 'dtm-button dtm-button-primary', onClick: handleStartLogin,
+                disabled: Boolean(loginAction),
+              }, loginAction === 'start' ? t('startingLogin') : status && status.configured ? t('reloginDingTalk') : t('connectDingTalk')),
+              status && status.configured ? h('button', {
+                type: 'button', className: 'dtm-button', onClick: handleDisconnect,
+                disabled: Boolean(loginAction),
+              }, loginAction === 'disconnect' ? t('disconnecting') : t('disconnectDingTalk')) : null,
+            ),
+            status && status.auth && (status.auth.expiresAt || status.auth.checkedAt) ? h('dl', { className: 'dtm-info-grid' },
+              status.auth.expiresAt ? h('div', null,
+                h('dt', { className: 'dtm-info-term' }, t('authExpiresAt')),
+                h('dd', { className: 'dtm-info-value' }, formatDate(status.auth.expiresAt, language, t('unknownValue'))),
+              ) : null,
+              status.auth.checkedAt ? h('div', null,
+                h('dt', { className: 'dtm-info-term' }, t('authCheckedAt')),
+                h('dd', { className: 'dtm-info-value' }, formatDate(status.auth.checkedAt, language, t('unknownValue'))),
+              ) : null,
+            ) : null,
             status && status.dataDir ? h('p', { className: 'dtm-path-note' }, `${t('dataDir')}: `, h('code', { className: 'dtm-code' }, status.dataDir)) : null,
           ) : null,
-          h('section', { className: 'dtm-stats', 'aria-label': t('statsAll') },
-            [
-              ['statsAll', formatNumber(counts.total, language, t('unknownValue'), Boolean(status))],
-              ['statsAudio', formatNumber(counts.withAudio, language, t('unknownValue'), Boolean(status))],
-              ['statsTranscript', formatNumber(counts.withTranscript, language, t('unknownValue'), Boolean(status))],
-              ['statsSummary', formatNumber(counts.withSummary, language, t('unknownValue'), Boolean(status))],
-              ['statsDuration', status ? formatLongDuration(counts.totalDurationMs, t) : t('unknownValue')],
-            ].map((item) => h('div', { className: 'dtm-card dtm-stat', key: item[0] },
-              h('div', { className: 'dtm-stat-value' }, item[1]),
-              h('div', { className: 'dtm-stat-label' }, t(item[0])),
-            )),
-          ),
+          h(Overview, { analytics, language, ready: Boolean(analytics), t, uid }),
           h('div', { className: 'dtm-capabilities' },
-            capabilities.audioDownload === 'whitelist-required' ? h(Alert, { type: 'warning' }, t('capabilityAudioWhitelist')) : null,
-            capabilities.fullTranscript === 'requires-union-id' ? h(Alert, { type: 'warning' }, t('capabilityTranscriptRequiresUnionId')) : null,
-            capabilities.fullTranscript === 'unknown' ? h(Alert, { type: 'warning' }, t('capabilityTranscriptUnknown')) : null,
-            capabilities.fullTranscript === 'permission-denied' ? h(Alert, { type: 'error' }, t('capabilityTranscriptPermissionDenied')) : null,
             capabilities.fullTranscript === 'unavailable' ? h(Alert, { type: 'warning' }, t('capabilityTranscriptUnavailable')) : null,
             capabilities.aiSummary === 'unavailable' ? h(Alert, { type: 'warning' }, t('capabilitySummaryUnavailable')) : null,
-          ),
-          h('div', { className: 'dtm-card dtm-toolbar', role: 'search' },
-            h('div', { className: 'dtm-field' },
-              h('label', { className: 'dtm-label', htmlFor: `${uid}-search` }, t('searchLabel')),
-              h('input', {
-                id: `${uid}-search`, className: 'dtm-input', type: 'search', value: searchInput,
-                placeholder: t('searchPlaceholder'), onChange: (event) => setSearchInput(event.target.value),
-              }),
-            ),
-            h('div', { className: 'dtm-field' },
-              h('label', { className: 'dtm-label', htmlFor: `${uid}-category` }, t('categoryLabel')),
-              h('select', { id: `${uid}-category`, className: 'dtm-select', value: category, onChange: (event) => changeCategory(event.target.value) },
-                h('option', { value: '' }, t('allCategories')),
-                facets.categories.map((item) => h('option', { key: item, value: item }, item)),
-              ),
-            ),
-            h('div', { className: 'dtm-field' },
-              h('label', { className: 'dtm-label', htmlFor: `${uid}-month` }, t('monthLabel')),
-              h('select', { id: `${uid}-month`, className: 'dtm-select', value: month, onChange: (event) => changeMonth(event.target.value) },
-                h('option', { value: '' }, t('allMonths')),
-                facets.months.map((item) => h('option', { key: item, value: item }, item)),
-              ),
-            ),
-            h('button', { type: 'button', className: 'dtm-button dtm-clear-button', onClick: clearFilters, disabled: !hasFilters && !searchInput }, t('clearFilters')),
           ),
           h('div', { className: 'dtm-sync-meta', 'aria-live': 'polite' },
             h('span', null, `${t('lastSync')}: ${status && status.sync && status.sync.lastFinishedAt ? formatDate(status.sync.lastFinishedAt, language, t('unknownValue')) : t('lastSyncNever')}`),
@@ -2124,6 +2901,37 @@ window.__ModuleLoader__.load({
           ),
           initialLoading ? h('div', { className: 'dtm-card' }, h(EmptyState, { loading: true, title: t('loading'), description: t('subtitle') })) : h('div', { className: `dtm-workspace${narrow && selectedId ? ' dtm-has-detail' : ''}` },
             h('section', { ref: listPanelRef, tabIndex: -1, className: 'dtm-card dtm-list-panel', 'aria-labelledby': `${uid}-records-title` },
+              h('div', { className: 'dtm-list-filters', role: 'search' },
+                h('div', { className: 'dtm-field' },
+                  h('label', { className: 'dtm-label', htmlFor: `${uid}-search` }, t('searchLabel')),
+                  h('input', {
+                    id: `${uid}-search`, className: 'dtm-input', type: 'search', value: searchInput,
+                    placeholder: t('searchPlaceholder'), onChange: (event) => setSearchInput(event.target.value),
+                  }),
+                ),
+                h('div', { className: 'dtm-category-chips', role: 'group', 'aria-label': t('categoryLabel') },
+                  h('button', {
+                    type: 'button', className: `dtm-category-chip${!category ? ' dtm-category-chip-active' : ''}`,
+                    'aria-pressed': !category, onClick: () => changeCategory(''),
+                  }, `${t('allCategories')} ${allCategoryCount}`),
+                  facets.categories.map((item) => h('button', {
+                    key: item, type: 'button',
+                    className: `dtm-category-chip${category === item ? ' dtm-category-chip-active' : ''}`,
+                    'aria-pressed': category === item, onClick: () => changeCategory(item),
+                  }, `${categoryText(item, t)} ${Number(categoryCounts[item]) || 0}`)),
+                ),
+                h('div', { className: 'dtm-filter-row' },
+                  h('select', { className: 'dtm-select', value: month, onChange: (event) => changeMonth(event.target.value), 'aria-label': t('monthLabel') },
+                    h('option', { value: '' }, t('allMonths')),
+                    facets.months.map((item) => h('option', { key: item, value: item }, item)),
+                  ),
+                  h(DateRangePicker, {
+                    range: dateRange, customRange,
+                    onQuickRange: changeDateRange, onCustomRange: applyCustomRange, t,
+                  }),
+                ),
+                hasFilters || searchInput ? h('button', { type: 'button', className: 'dtm-button dtm-button-small dtm-clear-button', onClick: clearFilters }, t('clearFilters')) : null,
+              ),
               h('div', { className: 'dtm-panel-header' },
                 h('h2', { className: 'dtm-panel-title', id: `${uid}-records-title` }, t('recordsTitle')),
                 h('span', { className: 'dtm-muted dtm-count' }, `${formatNumber(total, language, t('unknownValue'), true)} ${t('recordCount')}`),
@@ -2133,6 +2941,9 @@ window.__ModuleLoader__.load({
                 record,
                 selected: record.id === selectedId,
                 onSelect: setSelectedId,
+                fixedCategories: facets.fixedCategories,
+                pending: Boolean(metadataPending[record.id]),
+                onSaveMetadata: saveMetadata,
                 language,
                 t,
               }))) : listLoading ? h(EmptyState, { loading: true, title: t('loading'), description: t('subtitle') }) : h(EmptyState, {
@@ -2174,9 +2985,14 @@ window.__ModuleLoader__.load({
                       onTabChange: setActiveTab,
                       editCategory,
                       editTags,
+                      editNote,
+                      fixedCategories: facets.fixedCategories,
                       onEditCategory: setEditCategory,
                       onEditTags: setEditTags,
-                      savingMetadata,
+                      onEditNote: setEditNote,
+                      savingMetadata: Boolean(metadataPending[detail.id]),
+                      summaryLaunching,
+                      onResummarize: handleResummarize,
                       onSaveMetadata: handleSaveMetadata,
                       language,
                       t,
@@ -2202,7 +3018,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'connection', 'uiResponsive'],
+      inject: ['slots', 'locale', 'connection', 'uiResponsive', 'workspaces', 'uiWorkspace'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NAMESPACE, {
           zh: dictionaries.zh,
@@ -2210,7 +3026,9 @@ window.__ModuleLoader__.load({
         }));
 
         const rpc = (endpoint, payload) => callHost(ctx, endpoint, payload);
-        const Dashboard = (ownerProps) => h(DashboardView, { ...ownerProps, rpc, locale: ctx.locale });
+        const Dashboard = (ownerProps) => h(DashboardView, {
+          ...ownerProps, rpc, locale: ctx.locale, workspaces: ctx.workspaces, uiWorkspace: ctx.uiWorkspace,
+        });
 
         ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main',

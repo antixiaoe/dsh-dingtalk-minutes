@@ -5,73 +5,55 @@
 ![录音、转写与总结归档到本机的工作流程示意图](docs/preview.png)
 
 > 非官方社区插件，与钉钉、阿里巴巴或 DeepSeek 无隶属或背书关系。图片为工作流程示意，不是实际会议数据截图。
+>
+> **验收状态：**真实个人账号已完成 3 条听记的列表、详情、音频、逐字稿和 AI 摘要同步，档案状态均为 ready；真实桌面 MP3 播放和重新登录仍待验收。真实 DSH 新会话已分别使用合成“钉钉 AI 摘要”回退来源和真实 5,702 字符完整 ASR 完成总结及三种产物落盘；长文多分块的真实模型会话仍未验证。
 
-一个 DeepSeek Harness 本地插件：按设备 SN 轮询钉钉 A1 录音，把能够读取的录音元数据、原始音频、听记概要、完整 ASR 和 AI 小助理总结保存到本机，并在 Harness 左侧提供可搜索、可分类的仪表盘。
+一个 DeepSeek Harness 本地插件：把个人钉钉 AI 听记中的云端音频、可读取的逐字稿和 AI 摘要归档到本机，并在 Harness 左侧提供可搜索、可分类的仪表盘。
 
-## 已实现
+## 功能
 
-- 企业内部应用 AppKey/AppSecret 鉴权，凭证写入 DSH 本机凭据存储，不写入插件配置或源码。
-- `POST /v1.0/dvi/device/list` 检测设备对企业应用的可见性，只返回脱敏 SN、设备名和绑定时间，不返回 userId。
-- 设备型号支持自动识别、A1 和 A1 Pro；A1 Pro 可通过 `POST /v1.0/dvi/a1/devices/info/query` 读取真实 `deviceModel`，不返回 unionId。
-- 设置页回显已保存的 AppKey、SN、UnionId 和型号，AppSecret 永不回显；后台刷新不会覆盖尚未保存的编辑。
-- 右侧日期气泡支持月份切换、自定义起止日期和范围高亮，并提供今天、近 7 天、近 30 天（默认）快捷选项；仅在 npm 存在更高版本时显示新版本气泡。
-- `POST /v1.0/dvi/device/audio/list` 分页发现录音，按 `fileId` 去重，周期性滚动对账。
-- `GET /v1.0/dvi/transcripts/summary` 保存听记概要 Markdown。
-- `GET /v1.0/minutes/flashMinutes/{taskUuid}/textInfos` 在提供操作者 UnionId 且接口获授权时，分页保存完整 ASR、发言人和原始时间字段。
-- `POST /v1.0/minutes/smartdevice/aisummary` 按原始顺序保存多条 AI 总结及标题。
-- `POST /v1.0/dvi/device/audio/download` 获取签名下载地址并流式保存音频；权限不足时明确标为组织白名单限制。
-- 本地全文搜索、月份/分类筛选、自定义分类和标签、详情查看和音频播放。
-- Agent 工具 `dingtalk_minutes`：`status`、`check-device`、`sync`、`search`、`get`、`organize`。凭据配置只允许在仪表盘中由用户操作。
-- 原子写入索引、内容分文件保存、重复同步不覆盖本地分类、全量重试可重新检测音频白名单。
+- 在专用 Chrome 窗口中扫码连接个人钉钉账号，不再使用企业 AppKey/AppSecret、设备 SN、操作者 UnionId、OpenAPI 权限或音频白名单。
+- 通过闪记网页账号的 WebSocket/LWP 接口同步个人听记列表、详情、可读取的完整 ASR、发言人和 AI 摘要。钉钉返回的结构化 JSON 全文纪要会转换为“AI 总结原文”排版，展示标题、标签、议题概览、章节详情和待办，而不是直接显示技术字段；既有档案在读取时同样转换。
+- 将可用的云端 MP3 下载到本机。Chrome 仅用于扫码登录，以及详情未返回 MP3 地址时的可选回退取址；日常同步使用 WS/LWP。
+- 将不透明的 `oauth_k1` 会话和必需 Cookie 保存在 DSH 凭据存储中，不进入本地档案、状态响应或 Agent 输出。
+- 本地全文搜索，按月份、分类或日历日期范围筛选；日历支持月份切换、自定义起止日期、范围高亮及今天、近 7 天、近 30 天快捷选项。
+- 卡片上直接选择固定分类：未分类、会议、访谈、课程、灵感、其他；旧自定义分类继续显示和筛选，主动修改该记录时切换为固定分类。
+- 卡片展示并可点击编辑逗号分隔标签；标题右侧可添加或编辑最长 120 字符的单行备注。有备注时卡片显示备注，详情始终保留钉钉原标题；备注可清空并参与本地全文搜索。
+- 分类、标签和备注都是本地整理数据，后续同步不会覆盖，也不会上传钉钉。
+- 响应式仪表盘采用“上方统计洞察 + 左侧搜索/分类快筛/记录列表 + 右侧详情”；六个小指标、近期录音时长柱状图和每日活跃热力图统一跟随当前筛选，按录音开始时间而非同步时间聚合。
+- 详情可主动点击**重新总结**：插件在唯一名为 `DINGTALK` 的工作区新建会话并自动提交证据约束提示词，通过 Agent 工具分块读取来源，保存 `ai-summary.json`、`ai-summary.md` 和确定性生成的 `visual-summary.svg`。原始 `summary.md` 不会被覆盖。
+- 重新总结优先使用完整 ASR，缺失时依次回退到转写概要、钉钉 AI 摘要，并明确标注来源；回退结果不冒充完整录音理解。只有用户主动点击后，所选记录内容才进入当前 DSH 模型上下文。
+- 仅在 npm 存在更高版本时显示新版本气泡。
+- Agent 工具 `dingtalk_minutes` 默认仅提供不含会议正文的 `status`，以及绑定当前任务的 `read-summary-source`、`save-summary`。全库 `sync`、`search`、`get`、`organize` 默认拒绝，只有管理员明确配置 `allowAgentArchiveAccess: true` 才开放；开启后，任何能调用此工具的会话（包括会读取不可信逐字稿的总结会话）都可读取或修改档案，需自行评估提示注入风险。登录、取消登录和断开连接只能由用户在仪表盘中操作。
+- 既有企业版 `a1-*` 档案仍可读取，但 0.4.0 不再刷新这些记录，也不再使用原企业凭据。
 
-## 重要限制
+个人 A1 Pro 不能加入企业，因此新版本以个人网页账号流程替代原企业设备集成。本插件属于使用未公开网页接口的个人互操作方案，不是稳定的官方 OpenAPI 集成；钉钉接口变化可能导致同步失效，需要适配后才能恢复。
 
-1. **完整 ASR 与听记概要不是一回事。** 公开 A1 文件接口只提供听记概要。插件另接官方生成 SDK 中的完整听记接口，需配置操作者 UnionId，并受操作者可见范围、接口开放资格和 `minutesId` 是否已生成限制；该接口的公开权限文档不完整，必须真机验收。失败时不会用概要冒充逐字稿。
-2. **原始音频下载需要白名单。** 钉钉官方 FAQ 说明 A1 音频下载接口需要业务为组织加白。未开通时，其他可读取内容仍会同步，音频状态显示为“需要白名单”。开通后点击“立即同步”或执行全量重试。
-3. **A1 Pro 兼容性需实测。** 当前公开目录的设备枚举为 `A1`/`B1`，插件按官方要求发送 `deviceType=A1`。A1 Pro 是否复用同一接口需要用真实 SN 验证。
-4. 自动同步只在 DeepSeek Harness Host 运行时执行，不是系统级后台服务。
-5. 小助理查询参数名为 `openFileId`，录音列表参数名为 `fileId`。插件会尝试用列表 ID 查询，但钉钉未公开保证两个 ID 域完全等价；若返回 `query.file.error`，记录保持待关联状态，需要总结完成事件提供准确映射。
+## 环境要求
 
-## 钉钉侧准备
+- Node.js 22 或更新版本。
+- DSH `^0.4.0-rc.1`。当前个人听记流程和必需的工作区 Client 注入均在此版本系列验收；本版本不再声明支持 DSH 0.3。
+- 登录和可选 MP3 回退取址需要 Google Chrome。当前启动器使用 macOS 路径 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`；其他安装位置和平台需要适配，尚未验证。
+- 对目标 AI 听记具有可见权限的个人钉钉账号。
 
-在钉钉开放平台创建或选择**企业内部应用**，并申请以下权限：
+## 安装
 
-| 权限 | 用途 |
-| --- | --- |
-| `Dvi.A1Device.Read` | A1 系列企业设备详情与真实型号识别 |
-| `Dvi.AudioDevice.Read` | 检测设备 SN 对企业应用是否可见 |
-| `Dvi.Device.Audio.Read` | 分页读取设备录音列表 |
-| `Dvi.Audio.Analysis.Read` | 读取听记概要 |
-| `Minutes.Content.Read` | 读取 AI 小助理总结 |
-
-完整听记 `textInfos` 和音频下载接口的公开权限目录不完整，请在钉钉开发者后台或 API Explorer 中确认实际权限。完整听记还需在面板填写有该听记可见权限的操作者 UnionId。
-
-原始音频还需向钉钉申请 A1 音频下载业务白名单。请在插件面板填写 AppKey、AppSecret 和设备 SN；不要把 AppSecret 写进 `cordis.patch.yml` 或聊天消息。
-
-官方资料：
-
-- [分页查询指定设备的音频文件列表](https://open.dingtalk.com/document/development/api-queryaudiofile.md)
-- [获取文件转写的概要信息](https://open.dingtalk.com/document/development/api-gettranscriptsummary.md)
-- [查询 DingTalk A1 小助理分析](https://open.dingtalk.com/document/development/api-querysmartdeviceaisummary.md)
-- [官方生成 SDK：完整听记与小助理接口](https://unpkg.com/@alicloud/dingtalk@2.2.60/src/minutes_1_0/client.ts)
-- [A1 音频下载白名单说明](https://open.dingtalk.com/document/development/common-live.md)
-- [官方生成 SDK 中的下载接口](https://raw.githubusercontent.com/alibabacloud-go/dingtalk/master/dvi_1_0/client.go)
-
-## 安装与使用
-
-### 从 npm 安装
-
-- 在 DeepSeek Harness 中打开 **插件 → 添加插件**，输入 `dsh-dingtalk-minutes`，安装并启用。
-- 普通 `dsh web` 也可执行：`dsh plugin --profile web add dsh-dingtalk-minutes`。
-- 本地源码开发时，可通过 **Plugins → Add plugin** 选择本 README 所在目录。
+- **公开发布前：**使用 `dsh plugin --profile desktop add /path/to/dsh-dingtalk-minutes-0.4.3.tgz` 安装验收压缩包；本地源码开发也可通过 **Plugins → Add plugin** 选择本 README 所在目录。npm 包名尚未发布，公开发布步骤见[发布指南](PUBLISHING.md)。
+- **npm 正式发布后：**在 DeepSeek Harness 中打开 **插件 → 添加插件**，输入 `dsh-dingtalk-minutes` 安装并启用；普通 `dsh web` 可执行 `dsh plugin --profile web add dsh-dingtalk-minutes`。
 
 启用后点击左侧导航的**钉钉听记**。
 
-1. 在设置卡中填写 AppKey、AppSecret、设备 SN，选择自动识别、A1 或 A1 Pro 并保存；需要完整 ASR 时再填写操作者 UnionId。
-2. 点击**检测设备**确认 SN 对企业应用可见；插件会自动处理 accessToken，无需手工生成。
-3. 点击**立即同步**执行全量对账。后台自动同步滚动查询最近 90 天（可配置），因为钉钉按设备录音开始时间而非上传时间过滤；滚动对账可避免设备离线后晚上传的录音被短增量窗口漏掉。
-4. 在列表中搜索或按月份、分类筛选；选择一条记录查看概要、AI 总结和可用音频。
-5. 在详情中编辑分类和逗号分隔标签。后续同步不会覆盖这些本地整理信息。
+## 连接与同步
+
+1. 在设置卡中点击**连接钉钉**。插件启动自己管理的 Chrome 窗口并打开闪记听记页面。
+2. 使用个人钉钉扫码，在插件验证会话期间保持窗口开启；也可在仪表盘取消。插件只关闭自己启动的 Chrome，不接管或关闭已有浏览器。
+3. 点击**立即同步**，对账个人听记列表并下载可用文本和 MP3。自动同步只在插件启用且 DSH Host 运行时执行，不是系统级后台服务。
+4. 搜索或筛选列表，打开记录查看 AI 总结原文、章节标题/摘要/起止时间、可用的完整逐字稿、元数据和已下载音频。章节读取既有 `summary.json`，旧记录无需重新同步。
+5. 在卡片上直接选择分类，点击标签区域编辑标签，或点击标题右侧的备注按钮添加/编辑备注。卡片有备注时显示备注；打开详情仍可查看钉钉原标题，也可继续编辑这些本地字段。Enter 保存内联输入，Escape 取消；后续同步保留本地整理信息。
+6. 需要重新整理时，在详情点击**重新总结**。插件要求工作区列表中恰好有一个标题为 `DINGTALK` 的工作区，随后新建空会话并提交提示词，不复用已有会话或覆盖草稿。`prompt accepted` 只表示会话已受理；详情会持续等待，只有 Agent 调用保存工具且三种本地产物写入成功后才显示完成。
+7. 在**重新总结**和**图文总结**标签中查看新结果。长会议通过工具分块读取；每条核心结论、主题、决策、行动项和开放问题必须引用来源中的连续原文。如果查看 DSH 会话导致听记面板卸载，重新打开已有生成结果的记录时会直接选中**重新总结**，不会误认为回存丢失；**AI 总结原文**仍保留为独立标签。提示词设计和公开参考见[总结提示词说明](docs/SUMMARY_PROMPT.md)。
+
+重新登录以 `.dingtalk.com` 的 `account` Cookie 中 `oauth_k1` token 的实际过期时间为准（如果钉钉提供）。会话型 Cookie 可能没有过期时间；插件会将其记录为未知，通过只读连接验证和后续服务端鉴权判断是否有效，而不是编造固定有效期。钉钉可能随时改变有效期或使会话失效。过期后从仪表盘重新连接，既有本地档案仍可阅读。**断开连接**会删除已保存的个人会话凭据，但保留本地档案。
 
 ## 本地文件
 
@@ -79,18 +61,38 @@
 
 ```text
 index.json
+browser-profile/          # 含敏感登录状态的专用 Chrome 配置目录
 records/
-  a1-<stable-id>/
+  personal-<hashed-uuid>/
     metadata.json
-    audio.m4a              # 成功下载时存在
-    transcript-summary.md  # 钉钉听记概要
-    summary.md             # AI 小助理总结
-    summary.json           # 多条小助理总结的原始字段
-    transcript.md          # 完整 ASR；接口获授权且听记已生成时存在
-    transcript.json        # 有分段 ASR 时保存
+    audio.mp3             # 成功下载云端 MP3 时存在
+    summary.md            # 可用的 AI 摘要
+    summary.json          # 结构化摘要和关键词
+    transcript.md         # 可用的完整 ASR
+    transcript.json       # ASR 分段、发言人和时间字段
+    transcript-summary.md # 可用的转写概要
+    ai-summary.json       # 主动重新总结的结构化结果和证据
+    ai-summary.md         # 主动重新总结的 Markdown
+    visual-summary.svg    # 插件确定性生成的图文总结
+  a1-<legacy-id>/         # 既有企业档案：可读，不再刷新
 ```
 
-索引与文本包含会议内容，请按敏感资料保护该目录。音频 HTTP 路由要求已认证的 Harness Peer，并支持 Range 播放；插件不会另开匿名 HTTP 服务。
+个人记录 ID 是钉钉 UUID 的稳定哈希，原始 UUID 不作为目录名；个人音频统一保存为 `audio.mp3`。旧企业记录保留原路径和格式。
+
+档案和专用浏览器配置目录包含敏感会议或登录数据，请保护整个 `dataDir`。音频和图文总结 HTTP 路由要求已认证的 Harness Peer，只允许已知记录 ID。每个音频最大 512 MiB，同时检查声明长度和实际流入字节；超限会中止流并删除临时文件，不覆盖既有音频。空临时文件也会在替换前拒绝。音频支持 Range 播放，SVG 使用 no-store、限制性 CSP 和 `<img>` 展示。插件不会另开匿名公开媒体服务。
+
+## 网络访问
+
+| 目标 | 用途 |
+| --- | --- |
+| `shanji.dingtalk.com` | 个人网页登录、听记页面及可选的浏览器 MP3 回退取址。 |
+| `webalfa-cm3.dingtalk.com` | 已认证的 WS/LWP 列表、详情和逐字稿请求。 |
+| `mozi-conf-tingwu.oss-cn-beijing.aliyuncs.com` | 通过 HTTPS 下载云端 MP3。 |
+| `registry.npmjs.org` | 仅读取公开最新版本元数据，不携带账号、会议或档案内容。 |
+| `127.0.0.1` 临时端口 | 仅通过回环地址连接插件自己启动的 Chrome DevTools Protocol。 |
+| 当前 DSH 模型提供方 | 仅在用户主动点击“重新总结”后，通过新建 DSH 会话处理所选记录；普通登录和插件同步不调用模型。若显式开启全库 Agent 权限且 Agent 调用这些动作，返回的记录字段也会进入该会话的模型上下文。实际提供方与网络目的地由用户的 DSH 模型配置决定。 |
+
+插件没有遥测或分析服务，也不会在登录或同步过程中把会议内容发送给 DeepSeek。详见[安全说明](SECURITY.md)和[隐私说明](PRIVACY.md)。
 
 ## 配置
 
@@ -101,28 +103,34 @@ records/
       config:
         dataDir: ''
         autoSync: true
+        allowAgentArchiveAccess: false
         pollIntervalMinutes: 5
-        initialLookbackDays: 90
         requestTimeoutMs: 20000
-        audioUrlTemplate: ''
 ```
 
-`audioUrlTemplate` 仅用于已经获得授权的特殊下载服务，可包含 `{fileId}`；通常留空，使用官方下载接口。
+0.1.x 的 `initialLookbackDays`、`audioUrlTemplate`、企业凭据、设备型号设置和音频白名单处理均不属于 0.4.0 个人流程。
+
+## 重要限制
+
+- 网页接口未公开且可能随时变化。摘要、完整逐字稿或 MP3 是否可同步，取决于钉钉是否已生成并向当前账号提供。
+- AI 摘要不是逐字稿；仪表盘和本地档案会区分内容类型，不用摘要冒充 ASR。
+- 重新总结依赖声明范围 `^0.4.0-rc.1` 中具备的 DSH `sessionController` 和工作区 Client 能力，本版本不声明支持其他 DSH 大版本。运行时缺少 Host 能力时，总结操作会明确报错，不会把来源文本改发到其他位置。
+- 零个或多个 `DINGTALK` 工作区都会取消发起，避免选择错误位置。新会话仍受当前模型提供方的上下文长度、工具调用和隐私策略约束；引文校验能防止伪造连续引文，但不能保证所有推断正确，重要结论仍需人工复核。
+- 总结任务失败不会清空上一份成功结果；旧 jobId 不能覆盖新任务。原始钉钉摘要、完整 ASR 和转写概要保持独立。
+- 会话缺失或过期会阻止远端刷新，但不会删除本地记录。
+- 真实桌面 MP3 播放、会话过期、退出/吊销和重新登录仍待验收。旧企业实现同样未经过真实组织或设备验收。
+- 自动化测试使用模拟钉钉响应和临时目录，不能证明线上服务兼容性。
 
 ## 开发验证
 
 需要 Node.js 22 或更新版本。
 
 ```bash
-node --test tests/*.test.js
-node --check index.js
-node --check client.js
+npm run check
+npm test
+npm pack --dry-run
 ```
 
-测试使用模拟钉钉响应，不会访问真实组织数据。真实验收需要企业应用权限、设备 SN，以及可选的音频下载白名单。
+安装后可让 Agent 调用 `dingtalk_minutes` 的 `status`。`remoteReady` 表示严格仪表盘 RPC 是否注册；顶层 `configured` 与 `auth.authenticated`、`auth.authState`、`auth.expiresAt` 只描述个人会话状态，不返回令牌或 Cookie。
 
-### 运行自检
-
-安装后可让 Agent 调用 `dingtalk_minutes` 的 `status`。返回中的 `remoteReady` 应为 `true`，否则仪表盘 RPC 尚未注册成功；`configured`、`snConfigured`、`unionIdConfigured` 只表示凭据是否存在，不会返回密钥内容。
-
-更多资料：[安全与隐私](SECURITY.md) · [兼容性证据](COMPATIBILITY.md) · [更新记录](CHANGELOG.md) · [公开发布指南](PUBLISHING.md)。
+更多资料：[兼容性证据](COMPATIBILITY.md) · [更新记录](CHANGELOG.md) · [公开发布指南](PUBLISHING.md)。

@@ -1,10 +1,10 @@
 {
   "name": "dsh-dingtalk-minutes",
-  "version": "0.1.5",
+  "version": "0.4.3",
   "type": "module",
   "main": "./index.js",
   "icon": "icon.svg",
-  "description": "Sync DingTalk A1 recordings, transcripts, and AI summaries to a local searchable dashboard.",
+  "description": "Sync personal DingTalk AI Minutes cloud audio, transcripts, and AI summaries to a local searchable dashboard.",
   "license": "MIT",
   "author": "antixiaoe",
   "repository": {
@@ -53,11 +53,12 @@
     "docs",
     "screenshots.json",
     "tests",
+    "market",
     "icon.svg"
   ],
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -70,19 +71,20 @@
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-responsive"
+        "@deepseek-ai/dsh-client-ui-responsive",
+        "@deepseek-ai/dsh-client-ui-workspace"
       ]
     }
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.1",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.5 || ^0.4.0-rc.1",
-    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.5 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.4.0-rc.1",
     "@deepseek-ai/schemastery": "^3.20.1"
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check index.js && node --check client.js && node --check typert.js && node --check lib/store.js && node --check lib/dingtalk.js && node --check lib/sync.js && node --check lib/audio.js",
+    "check": "node --check index.js && node --check client.js && node --check typert.js && node --check lib/store.js && node --check lib/personal.js && node --check lib/personal-auth.js && node --check lib/lwp.js && node --check lib/websocket.js && node --check lib/chrome.js && node --check lib/sync.js && node --check lib/audio.js && node --check lib/dingtalk-summary.js && node --check lib/summary-document.js && node --check lib/summary-prompt.js && node --check lib/summary-session.js && node --check lib/summary-host.js",
     "prepack": "npm run check && npm test"
   },
   "publishConfig": {

@@ -3,4 +3,3 @@
       name: 'dsh-dingtalk-minutes'
       config:
         pollIntervalMinutes: 5
-        initialLookbackDays: 90

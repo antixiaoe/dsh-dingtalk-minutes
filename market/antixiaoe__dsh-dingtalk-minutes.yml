@@ -2,5 +2,5 @@ url: https://github.com/antixiaoe/dsh-dingtalk-minutes
 name: antixiaoe/dsh-dingtalk-minutes
 category: voice
 description:
-  en: Sync DingTalk A1 recordings and available transcripts and AI summaries to a local searchable archive.
-  zh: 将钉钉 A1 录音及可读取的转写和 AI 总结同步到本机可搜索、可分类的档案。
+  en: Archive personal DingTalk AI Minutes cloud audio, available transcripts, and AI summaries in a local searchable dashboard.
+  zh: 将个人钉钉 AI 听记的云端音频、可读取的逐字稿和 AI 摘要归档到本机可搜索、可分类的仪表盘。

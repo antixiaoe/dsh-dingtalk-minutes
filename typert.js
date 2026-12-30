@@ -59,17 +59,23 @@ function remoteMethod(method, parameters = []) {
   }
 }
 
+const methods = ['status', 'list', 'get', 'sync', 'startLogin', 'loginStatus', 'cancelLogin', 'disconnect', 'update', 'startSummary', 'cancelSummary']
+
 const invocations = [
   remoteMethod('status', [parameter('status', 'request')]),
   remoteMethod('list', [parameter('list', 'request')]),
   remoteMethod('get', [parameter('get', 'id', 'id')]),
   remoteMethod('sync', [parameter('sync', 'request')]),
-  remoteMethod('checkDevice'),
-  remoteMethod('configure', [parameter('configure', 'request')]),
+  remoteMethod('startLogin'),
+  remoteMethod('loginStatus'),
+  remoteMethod('cancelLogin'),
+  remoteMethod('disconnect'),
   remoteMethod('update', [parameter('update', 'request')]),
+  remoteMethod('startSummary', [parameter('startSummary', 'request')]),
+  remoteMethod('cancelSummary', [parameter('cancelSummary', 'request')]),
 ]
 
-const members = ['status', 'list', 'get', 'sync', 'checkDevice', 'configure', 'update'].map(name => ({
+const members = methods.map(name => ({
   kind: 'method',
   name,
   signature: `${name}(...args: unknown[]): Promise<unknown> | unknown`,

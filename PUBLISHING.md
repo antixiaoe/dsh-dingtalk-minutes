@@ -1,6 +1,6 @@
 # Public publishing checklist
 
-This repository is a release candidate; no public release has been performed by the development agent.
+This repository is a release candidate; no public release has been performed by the development agent. On 2026-12-30 the public npm registry returned 404 for `dsh-dingtalk-minutes`, so installation by package name is unavailable until the maintainer publishes it. The GitHub repository was publicly accessible and more than one day old, but had no repository topics; the required `dsh-plugin` topic and other release steps remain incomplete. A real personal account has synchronized three records with ready audio, transcripts, and AI summaries. Real desktop audible MP3 playback, cookie expiry/logout/revocation, and reauthentication remain pending. Real DSH sessions have saved all three artifacts from both a synthetic DingTalk-AI-summary fallback and a real 5,702-character full-ASR source; long multi-chunk model sessions remain open. The former enterprise implementation was not verified against a real organization or device either.
 
 ## 1. Confirm the repository and maintainer identity
 
@@ -16,7 +16,7 @@ npm test
 npm pack --dry-run
 ```
 
-Confirm that the archive includes the Host/Client runtime, patch, locales, icon, detail documents, screenshots manifest, license, and documentation. Confirm that it excludes `.env`, credentials, `node_modules`, local archives, and real meeting data.
+Confirm that the archive includes the Host/Client runtime, personal login and WS/LWP modules, patch, locales, icon, detail documents, screenshots manifest, market metadata, license, and documentation. Confirm that it excludes `.env`, DSH credentials, `node_modules`, local archives, `browser-profile`, and real meeting or login data. Extract the packed artifact into a temporary directory and run its shipped `npm test` there as well, so missing package-only files cannot be hidden by the development checkout. A profile-local package manager may warn that Cordis/DSH/Schemastery peers are not dependencies of that profile; verify actual activation with the DSH-provided Host runtime rather than either ignoring the warning without testing or treating the warning alone as proof that installation failed.
 
 ## 3. Publish the source and npm package
 
@@ -39,9 +39,11 @@ See `market/antixiaoe__dsh-dingtalk-minutes.yml` and verify the current schema a
 
 Do **not** open a plugin-entry PR against `dsh-market/dsh-market`; that repository is the market application, not the plugin catalog.
 
-## 5. Post-release checks
+## 5. Post-release checks and pending acceptance
 
 - Confirm `npm view dsh-dingtalk-minutes version repository dsh.bundle` returns the release metadata.
-- Install the packed tarball and then the public npm package into a disposable compatible DSH profile.
-- Verify the dashboard, credentials, search, category editing, and status tool without using real sensitive meeting content.
-- Keep the A1 Pro, audio-allowlist, UnionId, and visual-verification limitations in COMPATIBILITY.md until those checks are actually performed.
+- Install the packed tarball and then the public npm package into a disposable compatible DSH profile on Node.js 22 or newer.
+- Verify the dashboard, filter-aware overview/charts, search, fixed-category quick selection, legacy-category filtering, card tag editing, note display/clearing, original-title detail behavior, local legacy-record readability, and all seven Agent actions without exposing real sensitive meeting content. Confirm full-archive Agent actions are denied by default and work only after an intentional `allowAgentArchiveAccess` opt-in.
+- Use synthetic meeting content to verify unique-DINGTALK-workspace selection, fresh-session prompt submission, accepted-versus-saved states, chunked reading, evidence rejection, stale-job protection, generated Markdown/JSON/SVG persistence, original-summary preservation, and responsive layouts at desktop, 900/899, 620, and 390px.
+- Keep real desktop audible MP3 playback, cookie expiry/logout/revocation, reauthentication, long multi-chunk model sessions, upgrade behavior, and any still-open rendered-browser limitations in COMPATIBILITY.md until accepted. The tested personal account's QR login, three-record live synchronization, cloud MP3 download, and full-ASR summary save are verified; automated mocks alone were not treated as evidence for those results.
+- When acceptance is scheduled, use an authorized personal test account; verify direct and Chrome-fallback MP3 retrieval, owned-Chrome cleanup, credential redaction, read-only legacy archives, and retention after disconnect. Do not publish tokens, cookies, signed URLs, browser profiles, or meeting content as test artifacts.

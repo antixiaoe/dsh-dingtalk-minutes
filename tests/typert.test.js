@@ -5,7 +5,7 @@ import { TYPERT } from '../typert.js'
 test('self-contained strict Remote descriptors cover every dashboard operation', () => {
   assert.equal(TYPERT.package, 'dsh-dingtalk-minutes')
   assert.equal(TYPERT.face, 'host')
-  assert.deepEqual(TYPERT.invocations.map(item => item.method), ['status', 'list', 'get', 'sync', 'checkDevice', 'configure', 'update'])
+  assert.deepEqual(TYPERT.invocations.map(item => item.method), ['status', 'list', 'get', 'sync', 'startLogin', 'loginStatus', 'cancelLogin', 'disconnect', 'update', 'startSummary', 'cancelSummary'])
   for (const descriptor of TYPERT.invocations) {
     assert.equal(descriptor.namespace, 'dingtalkMinutes')
     assert.equal(descriptor.result.mode, 'strict')
