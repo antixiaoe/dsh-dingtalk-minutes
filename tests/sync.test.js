@@ -44,7 +44,7 @@ async function fixture(t, behavior = {}) {
     },
     async downloadAudio() {
       calls.audio++
-      if (behavior.audioError) throw new Error('audio unavailable')
+      if (behavior.audioError) throw behavior.audioError === true ? new Error('audio unavailable') : behavior.audioError
       return {
         response: new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'audio/mpeg' } }),
         fingerprint: 'audio-v1',
@@ -105,6 +105,23 @@ test('retries pending transcript and audio independently on the next run', async
   const refreshed = store.raw(record.id)
   assert.equal(refreshed.transcript.state, 'ready')
   assert.equal(refreshed.audio.state, 'ready')
+})
+
+test('sanitizes a response-body timeout and retries audio on the next run', async t => {
+  const state = { audioError: new DOMException('The operation was aborted due to timeout', 'TimeoutError') }
+  const { store, engine } = await fixture(t, state)
+  const first = await engine.run({})
+  assert.equal(first.errors, 1)
+  const record = Object.values(store.index.records)[0]
+  assert.equal(record.audio.state, 'error')
+  assert.equal(record.audio.error, '音频下载超时，请检查网络后重试')
+  assert.doesNotMatch(record.syncError, /The operation|timeout/)
+
+  state.audioError = false
+  const second = await engine.run({})
+  assert.equal(second.audioDownloaded, 1)
+  assert.equal(store.raw(record.id).audio.state, 'ready')
+  assert.equal(store.raw(record.id).audio.error, undefined)
 })
 
 test('preserves good local text and audio when a later detail refresh fails', async t => {

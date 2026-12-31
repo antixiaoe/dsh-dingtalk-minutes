@@ -216,6 +216,53 @@ test('downloads MP3 without forwarding account credentials', async () => {
   assert.equal(calls[1].url, AUDIO_URL)
 })
 
+test('keeps audio streaming alive beyond the ordinary API timeout', async () => {
+  let downloadSignal
+  const controller = new AbortController()
+  const { client } = clientWith(() => ({ data: { media: { url: AUDIO_URL } } }), {
+    timeoutMs: 5,
+    audioTimeoutMs: 1000,
+    fetch: async (_url, init) => {
+      downloadSignal = init.signal
+      const body = new ReadableStream({
+        start(stream) {
+          const onAbort = () => {
+            clearTimeout(timer)
+            stream.error(downloadSignal.reason)
+          }
+          const timer = setTimeout(() => {
+            downloadSignal.removeEventListener('abort', onAbort)
+            stream.enqueue(new Uint8Array([1, 2, 3]))
+            stream.close()
+          }, 20)
+          downloadSignal.addEventListener('abort', onAbort, { once: true })
+        },
+      })
+      return new Response(body, { headers: { 'content-type': 'audio/mpeg' } })
+    },
+  })
+  const downloaded = await client.downloadAudio(normalizePersonalMinute(listItem()), { signal: controller.signal })
+  assert.deepEqual([...new Uint8Array(await downloaded.response.arrayBuffer())], [1, 2, 3])
+  assert.equal(downloadSignal.aborted, false)
+  controller.abort()
+  assert.equal(downloadSignal.aborted, true)
+})
+
+test('reports an audio-specific timeout as a retryable sanitized error', async () => {
+  const { client } = clientWith(() => ({ data: { media: { url: AUDIO_URL } } }), {
+    audioTimeoutMs: 5,
+    fetch: async (_url, { signal }) => new Promise((_resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+    }),
+  })
+  await assert.rejects(
+    client.downloadAudio(normalizePersonalMinute(listItem())),
+    error => error.code === 'AUDIO_DOWNLOAD_TIMEOUT'
+      && error.retryable === true
+      && error.message === '音频下载超时，请检查网络后重试'
+  )
+})
+
 test('uses the audio-only browser fallback when detail has no media URL', async () => {
   const { client } = clientWith(() => ({ data: { summary: '摘要' } }), {
     audioUrlProvider: async () => AUDIO_URL,

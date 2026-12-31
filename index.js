@@ -60,6 +60,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     allowAgentArchiveAccess: Schema.boolean().default(false).description('Explicitly allow Agent search/get/sync/organize access to the entire archive. Keep off to isolate summary sessions from other records.'),
     pollIntervalMinutes: Schema.number().min(1).max(1440).default(5),
     requestTimeoutMs: Schema.number().min(1000).max(120000).default(20000),
+    audioDownloadTimeoutMinutes: Schema.number().min(1).max(60).default(10).description('Maximum time for each MP3 download, including response-body streaming.'),
   })
 
   constructor(ctx, config) {
@@ -77,6 +78,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
     })
     this.syncEngine = new SyncEngine(this.store, () => this.login.session(), {
       timeoutMs: config.requestTimeoutMs,
+      audioTimeoutMs: (config.audioDownloadTimeoutMinutes ?? 10) * 60 * 1000,
       audioUrlProvider: (record, options) => this.login.getAudioUrl(record, options),
     })
   }
@@ -170,7 +172,7 @@ export default class DingTalkMinutesService extends TypertRemoteService {
       },
       counts: this.store.counts(),
       remoteReady: remote?.result?.mode === 'strict',
-      version: '0.4.3',
+      version: '0.4.4',
     }
   }
 

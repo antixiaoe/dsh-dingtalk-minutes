@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.4 — 2026-12-31
+
+- Separate MP3 downloads from the ordinary 20-second API timeout. Each audio download now has a default 10-minute deadline covering both response headers and body streaming, configurable from 1 to 60 minutes with `audioDownloadTimeoutMinutes`, so larger recordings or slower connections are not aborted after 20 seconds.
+- Convert audio-specific header/body timeout errors into a concise retryable Chinese message instead of exposing `The operation was aborted due to timeout`. A later synchronization retries the failed audio while preserving existing valid audio and the 512 MiB streamed-size limit.
+- Refocus the bilingual README and catalog descriptions on the DingTalk A1 Pro automatic-local-archiving workflow, personal-account setup, and searchable local library. Move detailed acceptance evidence out of the product introduction while retaining compatibility, privacy, and platform limitations.
+
 ## 0.4.3 — 2026-12-30
 
 - Open the saved **Regenerated** tab when returning to a record after the dashboard was unmounted by opening its DSH summary session. Previously, completion was automatic only while the panel remained mounted; reopening the record always selected the original AI minutes and made a successful background save appear missing. A still-pending job does not present an older generated result as the new one.

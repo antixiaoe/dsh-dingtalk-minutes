@@ -2,6 +2,10 @@
 
 Checked on 2026-12-29. Automated tests and earlier Host-integration checks are not evidence that the undocumented personal DingTalk web interfaces work live.
 
+## Version 0.4.4: audio download timeout fix
+
+On 2026-12-31, a real desktop synchronization reported `原始音频：The operation was aborted due to timeout`. Source inspection found that the ordinary 20-second API timeout also governed MP3 response-body streaming. Version 0.4.4 gives each audio download an independent default 10-minute deadline, configurable from 1 to 60 minutes, while retaining the existing external abort and 512 MiB streamed-size limits. Header and body timeout paths now produce a sanitized retryable Chinese error; the next synchronization retries the failed audio without replacing an earlier valid file. Synthetic regressions verify delayed response-body delivery beyond the ordinary API timeout, audio-specific timeout mapping, and successful retry. `npm run check`, all 103 automated tests, and `git diff --check` pass for this local candidate. The 149,486-byte tarball was packed successfully and installed into the desktop profile; `dsh plugin --profile desktop list` reports `dsh-dingtalk-minutes@0.4.4`. The running desktop was not restarted, so activation of the new code and a real personal-account retry of the previously failing MP3 remain unverified. No `v0.4.4` tag, npm publication, or GitHub Release is claimed.
+
 ## Version 0.4.3: generated-summary reopen fix
 
 On 2026-12-30, a real user-initiated summary session using 5,702 characters of full ASR completed successfully after about three and a half minutes. The archive index marked the job `ready`, and `ai-summary.json`, `ai-summary.md`, and `visual-summary.svg` all existed. The corresponding DSH session storage also remained on disk. Diagnostics inspected only record IDs, task timestamps/state, source kind/length, artifact existence, and session-file metadata—not meeting or session content. The missing feedback was therefore a dashboard navigation/refresh problem, not a failed save. Version 0.4.3 selects the saved **Regenerated** tab when the record is reopened after panel unmounting, while a pending job continues to select the original tab rather than presenting an older result as new. Real desktop display of this fix requires the user to restart after installation.
@@ -89,7 +93,7 @@ These checks were verified for earlier enterprise-era packages and provide Host-
 - The earlier `dingtalk_minutes` Agent registration and status/search operations, dashboard list/detail calls, local organization, and authenticated audio-range handling.
 - Node.js syntax and simulated automated tests for the corresponding earlier code. The current personal implementation has different modules and acceptance requirements.
 
-Those earlier checks covered DSH `0.3.0-rc.5` and `0.4.0-rc.1` only for the former 0.1.x enterprise baseline. The current 0.4.3 personal workflow declares only `^0.4.0-rc.1`; DSH 0.3 support is not claimed with the new mandatory workspace Client injection. Node.js 22 or newer is required, including its global WebSocket support. Compatibility with later DSH major versions must be tested before widening the range.
+Those earlier checks covered DSH `0.3.0-rc.5` and `0.4.0-rc.1` only for the former 0.1.x enterprise baseline. The current 0.4.4 personal workflow declares only `^0.4.0-rc.1`; DSH 0.3 support is not claimed with the new mandatory workspace Client injection. Node.js 22 or newer is required, including its global WebSocket support. Compatibility with later DSH major versions must be tested before widening the range.
 
 ## Former enterprise flow: never live-verified
 

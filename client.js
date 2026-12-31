@@ -4,7 +4,7 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const NAMESPACE = 'dingtalk.minutes';
-    const CURRENT_VERSION = '0.4.3';
+    const CURRENT_VERSION = '0.4.4';
     const PAGE_SIZE = 25;
     const POLL_MS = 15000;
 
