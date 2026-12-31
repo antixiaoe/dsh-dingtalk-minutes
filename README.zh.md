@@ -38,8 +38,8 @@
 
 ## 安装
 
-- **公开发布前：**使用 `dsh plugin --profile desktop add /path/to/dsh-dingtalk-minutes-0.4.3.tgz` 安装验收压缩包；本地源码开发也可通过 **Plugins → Add plugin** 选择本 README 所在目录。npm 包名尚未发布，公开发布步骤见[发布指南](PUBLISHING.md)。
-- **npm 正式发布后：**在 DeepSeek Harness 中打开 **插件 → 添加插件**，输入 `dsh-dingtalk-minutes` 安装并启用；普通 `dsh web` 可执行 `dsh plugin --profile web add dsh-dingtalk-minutes`。
+- **公开 GitHub 源码：**执行 `dsh plugin --profile desktop add git+https://github.com/antixiaoe/dsh-dingtalk-minutes.git#v0.4.3` 安装固定版本，或在 **插件 → 添加插件** 中输入仓库地址。全新 DSH profile 已从公开 `v0.4.3` 标签安装并成功激活。
+- **验收压缩包：**执行 `dsh plugin --profile desktop add /path/to/dsh-dingtalk-minutes-0.4.3.tgz` 安装；本地源码开发也可通过 **插件 → 添加插件** 选择本 README 所在目录。npm 包名当前未发布，社区目录提交状态见[发布指南](PUBLISHING.md)。
 
 启用后点击左侧导航的**钉钉听记**。
 

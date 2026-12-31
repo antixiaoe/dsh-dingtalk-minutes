@@ -1,10 +1,10 @@
 # Public publishing checklist
 
-This repository is a release candidate; no public release has been performed by the development agent. On 2026-12-30 the public npm registry returned 404 for `dsh-dingtalk-minutes`, so installation by package name is unavailable until the maintainer publishes it. The GitHub repository was publicly accessible and more than one day old, but had no repository topics; the required `dsh-plugin` topic and other release steps remain incomplete. A real personal account has synchronized three records with ready audio, transcripts, and AI summaries. Real desktop audible MP3 playback, cookie expiry/logout/revocation, and reauthentication remain pending. Real DSH sessions have saved all three artifacts from both a synthetic DingTalk-AI-summary fallback and a real 5,702-character full-ASR source; long multi-chunk model sessions remain open. The former enterprise implementation was not verified against a real organization or device either.
+The reviewed `v0.4.3` source and annotated tag are public on `main`, and a clean DSH profile has installed and activated that public Git tag through `git+ssh`. On 2026-12-30 the public npm registry returned 404 for `dsh-dingtalk-minutes`, so installation by package name remains unavailable; no npm package or GitHub Release has been published. The catalog fork `antixiaoe/awesome-dsh-plugin` and its pushed `add-dsh-dingtalk-minutes` branch contain only the new plugin YAML, and a compare form has been prepared, but the upstream PR has not been submitted. On 2026-12-31 the public repository API still returned `description: null` and an empty topics list: metadata entered in the web dialog is not applied until it saves successfully, so the required `dsh-plugin` topic is not yet claimed. A real personal account has synchronized three records with ready audio, transcripts, and AI summaries. Real desktop audible MP3 playback, cookie expiry/logout/revocation, and reauthentication remain pending. Real DSH sessions have saved all three artifacts from both a synthetic DingTalk-AI-summary fallback and a real 5,702-character full-ASR source; long multi-chunk model sessions remain open. The former enterprise implementation was not verified against a real organization or device either.
 
 ## 1. Confirm the repository and maintainer identity
 
-The manifest and LICENSE name `antixiaoe`, and the manifest points to `https://github.com/antixiaoe/dsh-dingtalk-minutes`. Confirm that this exact repository exists, is public, and is the release source before publishing. The repository field lets the community catalog associate the npm package with the GitHub listing.
+The manifest and LICENSE name `antixiaoe`, and the manifest points to `https://github.com/antixiaoe/dsh-dingtalk-minutes`. This exact public repository is the release source; its reviewed `7253a7b` commit and annotated `v0.4.3` tag were pushed on 2026-12-31. The repository field lets the community catalog associate an optionally published npm package with the GitHub listing.
 
 The current community submission rules require a real, maintained public repository that is at least one day old and has the `dsh-plugin` topic. A placeholder or README-only repository is not eligible. npm publication is recommended for one-click installation but is not a catalog prerequisite; a GitHub source repository or Release tarball can also be listed.
 
@@ -18,14 +18,14 @@ npm pack --dry-run
 
 Confirm that the archive includes the Host/Client runtime, personal login and WS/LWP modules, patch, locales, icon, detail documents, screenshots manifest, market metadata, license, and documentation. Confirm that it excludes `.env`, DSH credentials, `node_modules`, local archives, `browser-profile`, and real meeting or login data. Extract the packed artifact into a temporary directory and run its shipped `npm test` there as well, so missing package-only files cannot be hidden by the development checkout. A profile-local package manager may warn that Cordis/DSH/Schemastery peers are not dependencies of that profile; verify actual activation with the DSH-provided Host runtime rather than either ignoring the warning without testing or treating the warning alone as proof that installation failed.
 
-## 3. Publish the source and npm package
+## 3. Publish source and optional distribution artifacts
 
-- Push the release to a public GitHub repository whose default branch contains `package.json` and `cordis.patch.yml`.
-- Add GitHub topics `dsh-plugin`, `deepseek-harness`, and `dsh`.
-- Publish with `npm publish --access public` using the maintainer's own npm authentication.
-- Create a tagged GitHub Release with the changelog and the packed tarball as a fallback installation artifact.
+- [x] Push the release to a public GitHub repository whose default branch contains `package.json` and `cordis.patch.yml`.
+- [ ] Save GitHub topics `dsh-plugin`, `deepseek-harness`, and `dsh`, then verify them through the public repository API. The dialog has been filled, but saving has not succeeded yet.
+- [ ] Optionally publish with `npm publish --access public` using the maintainer's own npm authentication. This requires a separate npm login; it has not been performed.
+- [ ] Optionally create a tagged GitHub Release with the changelog and packed tarball as a fallback installation artifact. No Release has been published.
 
-New npm versions may be subject to a pnpm minimum-release-age waiting period. Document that delay rather than advising users to bypass supply-chain protections.
+The supported GitHub-source installation path is already verified and does not require npm or a Release asset. New npm versions may be subject to a pnpm minimum-release-age waiting period. Document that delay rather than advising users to bypass supply-chain protections.
 
 ## 4. Submit the community catalog entry
 
@@ -36,6 +36,8 @@ The current guide uses one new file at `data/plugins/OWNER__REPO.yml` in a fork 
 Use `category: voice` for this recording/ASR plugin. The optional catalog `icon` must be a GitHub-hosted HTTPS PNG/JPEG/WebP bitmap; the DSH `icon.svg` cannot be used as that catalog icon. `screenshots.json` is a separate optional 1–8 image gallery in the plugin repository. This release candidate supplies a PNG workflow illustration and does not claim it is a real UI screenshot.
 
 See `market/antixiaoe__dsh-dingtalk-minutes.yml` and verify the current schema against the target repository immediately before submitting. Do not edit generated README files.
+
+The current submission branch is `add-dsh-dingtalk-minutes` in `antixiaoe/awesome-dsh-plugin`, at commit `144015c2` (`Add DingTalk Minutes plugin`). It changes only `data/plugins/antixiaoe__dsh-dingtalk-minutes.yml` and has been pushed to the fork. The upstream compare form contains the checklist and verification evidence but has **not** been submitted. Submit only after the public API confirms the `dsh-plugin` topic; then record the PR number, URL, and CI result here. Local execution of the external catalog generator was not authorized, so no local generator success is claimed.
 
 Do **not** open a plugin-entry PR against `dsh-market/dsh-market`; that repository is the market application, not the plugin catalog.
 

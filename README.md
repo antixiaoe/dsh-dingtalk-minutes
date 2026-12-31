@@ -38,8 +38,8 @@ A personal A1 Pro cannot join an enterprise; the personal web-account flow repla
 
 ## Install
 
-- **Before public release:** install the reviewed tarball with `dsh plugin --profile desktop add /path/to/dsh-dingtalk-minutes-0.4.3.tgz`, or choose this source directory through **Plugins → Add plugin** for local development. The npm package name is not yet published; see the [publishing checklist](PUBLISHING.md).
-- **After public npm release:** open **Plugins → Add plugin**, enter `dsh-dingtalk-minutes`, and install and enable it. For ordinary `dsh web`, run `dsh plugin --profile web add dsh-dingtalk-minutes`.
+- **Public GitHub source:** run `dsh plugin --profile desktop add git+https://github.com/antixiaoe/dsh-dingtalk-minutes.git#v0.4.3` for the pinned release, or choose **Plugins → Add plugin** and enter the repository URL. A clean DSH profile has installed and activated the public `v0.4.3` source tag successfully.
+- **Reviewed tarball:** install `dsh-dingtalk-minutes-0.4.3.tgz` with `dsh plugin --profile desktop add /path/to/dsh-dingtalk-minutes-0.4.3.tgz`, or choose this source directory through **Plugins → Add plugin** for local development. The npm package name is not currently published; community catalog submission is tracked in the [publishing checklist](PUBLISHING.md).
 
 Open **DingTalk minutes** in the left sidebar after activation.
 
